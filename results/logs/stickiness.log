@@ -1,0 +1,7 @@
+E=0.105: regular=0.834 excursions=27275 mean tau=18.3 long=0 sticky time frac=0.000 ± 0.000 median flight=nan gamma=nan(n=0) lambda=0.0276 slow-detect(>40 Lyap times)=0.187
+E=0.115: regular=0.668 excursions=28257 mean tau=32.9 long=214 sticky time frac=0.119 ± 0.020 median flight=1348 gamma=1.60(n=214) lambda=0.0390 slow-detect(>40 Lyap times)=0.202
+E=0.125: regular=0.436 excursions=35824 mean tau=26.8 long=224 sticky time frac=0.133 ± 0.017 median flight=1243 gamma=1.27(n=224) lambda=0.0494 slow-detect(>40 Lyap times)=0.186
+E=0.135: regular=0.355 excursions=32834 mean tau=29.3 long=154 sticky time frac=0.099 ± 0.015 median flight=4836 gamma=1.17(n=154) lambda=0.0675 slow-detect(>40 Lyap times)=0.119
+E=0.145: regular=0.200 excursions=35345 mean tau=26.6 long=106 sticky time frac=0.105 ± 0.028 median flight=6563 gamma=1.13(n=106) lambda=0.0852 slow-detect(>40 Lyap times)=0.107
+E=0.155: regular=0.143 excursions=41889 mean tau=24.7 long=82 sticky time frac=0.050 ± 0.016 median flight=916 gamma=1.36(n=82) lambda=0.1058 slow-detect(>40 Lyap times)=0.070
+E=0.163: regular=0.049 excursions=40899 mean tau=26.0 long=166 sticky time frac=0.116 ± 0.021 median flight=5879 gamma=1.36(n=166) lambda=0.1192 slow-detect(>40 Lyap times)=0.110
