@@ -1,0 +1,29 @@
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  dJ = np.array([(K1 * w).sum().real, (K2 * w).sum().real])
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  # k1 = 0 terms (e.g. the (0,3) resonance, den = 0 exactly at I = 0) do not
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  # k1 = 0 terms (e.g. the (0,3) resonance, den = 0 exactly at I = 0) do not
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:38: RuntimeWarning: invalid value encountered in multiply
+  # k1 = 0 terms (e.g. the (0,3) resonance, den = 0 exactly at I = 0) do not
+E=0.0833: 2067/2145 nodes ok
+E=0.1050: 2067/2107 nodes ok
+E=0.1250: 2067/2107 nodes ok
+E=0.1450: 2067/2107 nodes ok
+E=0.1630: 2067/2145 nodes ok
+
+real	53m44.687s
+user	0m0.015s
+sys	0m0.046s

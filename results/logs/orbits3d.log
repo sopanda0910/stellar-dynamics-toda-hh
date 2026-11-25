@@ -1,0 +1,60 @@
+  E=0.125: Loop, anticlockwise                  island 6 size=1678 m=1 wx/wy=1.0000
+  E=0.125: Loop, clockwise                      island 34 size=1472 m=1 wx/wy=1.0000
+  E=0.125: 5-island resonance                   island 15 size=337 m=5 wx/wy=1.2500
+  E=0.125: Libration (lower island)             island 21 size=323 m=1 wx/wy=1.0000
+  E=0.125: Libration (upper island)             island 56 size=321 m=1 wx/wy=1.0000
+  E=0.125: chaotic #0: 1 episodes [('5-island resonance', 1210)]
+  E=0.125: chaotic #1: 2 episodes [('5-island resonance', 3910), ('5-island resonance', 130)]
+  E=0.125: chaotic #2: 1 episodes [('5-island resonance', 140)]
+  E=0.125: chaotic #3: 0 episodes []
+  E=0.125: chaotic #4: 1 episodes [('5-island resonance', 130)]
+  E=0.125: chaotic #5: 7 episodes [('Libration (lower island)', 130), ('Libration (upper island)', 460), ('Libration (upper island)', 200), ('Libration (upper island)', 280), ('Libration (lower island)', 170), ('5-island resonance', 300)]
+  E=0.125: chaotic #6: 1 episodes [('5-island resonance', 140)]
+  E=0.125: chaotic #7: 0 episodes []
+  E=0.125: chaotic #8: 3 episodes [('5-island resonance', 170), ('5-island resonance', 190), ('Libration (upper island)', 140)]
+  E=0.125: chaotic #9: 1 episodes [('Libration (upper island)', 270)]
+  E=0.125: chaotic #10: 4 episodes [('Libration (lower island)', 310), ('5-island resonance', 140), ('5-island resonance', 1170), ('5-island resonance', 140)]
+  E=0.125: chaotic #11: 1 episodes [('5-island resonance', 570)]
+  E=0.125: chaotic #12: 3 episodes [('Libration (upper island)', 240), ('Libration (upper island)', 280), ('Libration (lower island)', 280)]
+  E=0.125: chaotic #13: 1 episodes [('Libration (upper island)', 460)]
+  E=0.125: chaotic #14: 1 episodes [('5-island resonance', 810)]
+  E=0.125: chaotic #15: 2 episodes [('Libration (lower island)', 130), ('5-island resonance', 2340)]
+  E=0.125: chaotic #16: 1 episodes [('5-island resonance', 270)]
+  E=0.125: chaotic #17: 1 episodes [('Libration (upper island)', 230)]
+  E=0.125: chaotic #18: 0 episodes []
+  E=0.125: chaotic #19: 2 episodes [('5-island resonance', 1310), ('5-island resonance', 150)]
+  E=0.125: chaotic #20: 3 episodes [('Libration (upper island)', 190), ('Libration (upper island)', 250), ('5-island resonance', 350)]
+  E=0.125: chaotic #21: 0 episodes []
+  E=0.125: chaotic #22: 2 episodes [('5-island resonance', 140), ('5-island resonance', 180)]
+  E=0.125: chaotic #23: 3 episodes [('5-island resonance', 310), ('Libration (lower island)', 140), ('Libration (lower island)', 190)]
+  E=0.155: 2-island resonance, clockwise        island 24 size=647 m=2 wx/wy=1.0000
+  E=0.155: 2-island resonance, anticlockwise    island 3 size=645 m=2 wx/wy=1.0000
+  E=0.155: Libration (lower island)             island 12 size=19 m=1 wx/wy=1.0000
+  E=0.155: Libration (upper island)             island 43 size=19 m=1 wx/wy=1.0000
+  E=0.155: 3-island resonance                   island 42 size=7 m=3 wx/wy=1.5000
+  E=0.155: 12-island resonance                  island 30 size=6 m=12 wx/wy=1.6268
+  E=0.155: chaotic #0: 3 episodes [('2-island resonance, clockwise', 170), ('3-island resonance', 130), ('3-island resonance', 200)]
+  E=0.155: chaotic #1: 2 episodes [('3-island resonance', 140), ('3-island resonance', 200)]
+  E=0.155: chaotic #2: 1 episodes [('3-island resonance', 170)]
+  E=0.155: chaotic #3: 2 episodes [('2-island resonance, clockwise', 290), ('2-island resonance, clockwise', 230)]
+  E=0.155: chaotic #4: 1 episodes [('3-island resonance', 280)]
+  E=0.155: chaotic #5: 1 episodes [('2-island resonance, clockwise', 1200)]
+  E=0.155: chaotic #6: 0 episodes []
+  E=0.155: chaotic #7: 1 episodes [('2-island resonance, clockwise', 130)]
+  E=0.155: chaotic #8: 2 episodes [('3-island resonance', 180), ('3-island resonance', 160)]
+  E=0.155: chaotic #9: 0 episodes []
+  E=0.155: chaotic #10: 0 episodes []
+  E=0.155: chaotic #11: 3 episodes [('2-island resonance, clockwise', 170), ('2-island resonance, clockwise', 150), ('3-island resonance', 140)]
+  E=0.155: chaotic #12: 1 episodes [('3-island resonance', 190)]
+  E=0.155: chaotic #13: 3 episodes [('2-island resonance, clockwise', 140), ('3-island resonance', 170), ('3-island resonance', 190)]
+  E=0.155: chaotic #14: 1 episodes [('2-island resonance, clockwise', 200)]
+  E=0.155: chaotic #15: 1 episodes [('3-island resonance', 190)]
+  E=0.155: chaotic #16: 3 episodes [('2-island resonance, clockwise', 400), ('12-island resonance', 130), ('3-island resonance', 150)]
+  E=0.155: chaotic #17: 1 episodes [('2-island resonance, clockwise', 180)]
+  E=0.155: chaotic #18: 0 episodes []
+  E=0.155: chaotic #19: 0 episodes []
+  E=0.155: chaotic #20: 0 episodes []
+  E=0.155: chaotic #21: 0 episodes []
+  E=0.155: chaotic #22: 2 episodes [('2-island resonance, clockwise', 130), ('3-island resonance', 140)]
+  E=0.155: chaotic #23: 1 episodes [('2-island resonance, clockwise', 160)]
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\explorer3d\orbits3d.json 5.27 MB

@@ -8,6 +8,9 @@ For one energy E:
      -> results/longorbits_hh_E<E>.npz  (orbit index, t, y, py per crossing)
 
 Usage: python scripts/make_data.py E [M] [T_LONG]
+Runtime (one core, from results/logs/make_data_*.log): ~5 min for the chaos map
+(skipped if cached) + ~8 min for 16 orbits x T=1e5; ~2.4e5 crossings per energy.
+Documented in docs/sections/stickiness.md.
 """
 import sys
 import time

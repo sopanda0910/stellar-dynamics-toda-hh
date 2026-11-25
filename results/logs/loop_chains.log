@@ -1,0 +1,18 @@
+   rho-gap across 1/5: HH 6.53e-03 at y=0.0660; Toda pendulum 9.50e-04 at y=0.2282
+E=0.1050 K=(1,-4) rho=1/5: Toda predicts y=0.2282, width 5.68e-03 | HH plateau(s) [], width 0.00e+00
+E=0.1050: HH chain rho=1/4 at y in [0.2039, 0.2063] (6 orbits)
+E=0.1050: HH chain rho=1/6 at y in [0.0077, 0.0087] (3 orbits)
+E=0.1050: HH chain rho=1/8 at y in [-0.0709, -0.0407] (64 orbits)
+   rho-gap across 1/5: HH 3.17e-02 at y=-0.0114; Toda pendulum 5.04e-03 at y=0.1407
+E=0.1250 K=(1,-4) rho=1/5: Toda predicts y=0.1407, width 1.26e-02 | HH plateau(s) [], width 0.00e+00
+E=0.1250: HH chain rho=1/4 at y in [0.0492, 0.0541] (10 orbits)
+E=0.1250: HH chain rho=1/8 at y in [-0.1247, -0.1026] (42 orbits)
+   rho-gap across 1/8: HH 3.56e-02 at y=0.0051; Toda pendulum 4.13e-04 at y=-0.0199
+E=0.1450 K=(1,-7) rho=1/8: Toda predicts y=-0.0199, width 5.24e-04 | HH plateau(s) [], width 0.00e+00
+   rho-gap across 1/5: HH 1.46e-01 at y=0.0057; Toda pendulum 1.04e-02 at y=0.0956
+E=0.1450 K=(1,-4) rho=1/5: Toda predicts y=0.0956, width 1.99e-02 | HH plateau(s) [], width 0.00e+00
+E=0.1450: HH chain rho=1/4 at y in [-0.0541, -0.0410] (23 orbits)
+
+real	10m3.870s
+user	0m0.000s
+sys	0m0.046s

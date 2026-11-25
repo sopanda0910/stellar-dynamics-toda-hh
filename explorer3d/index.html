@@ -1,0 +1,332 @@
+<title>Hénon–Heiles Orbit Tori</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: instrument panel. Controls bar on top, 3D scene as the main pane,
+   orbit catalogue beside it (stacks under it on phones). Deliberately dark-only:
+   phase-space curves read best on a deep ground. */
+:root {
+  color-scheme: dark;
+  --ground: #0c0f14;
+  --panel: #141922;
+  --panel-2: #1b2230;
+  --line: #2a3344;
+  --ink: #e6e9ef;
+  --ink-dim: #9aa3b2;
+  --accent: #7fb2ff;
+  --sea: #8a93a3;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--ground); color: var(--ink); font-family: var(--font-ui); font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 12px; }
+h1 { font-size: 1.25rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink-dim); margin: 0; max-width: 75ch; line-height: 1.45; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+.group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button {
+  font: inherit; color: var(--ink-dim); background: transparent; border: 0; padding: 6px 11px; cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); }
+.seg button:focus-visible, .btn:focus-visible, .card:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn {
+  font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+input[type=range] { width: min(260px, 60vw); accent-color: var(--accent); }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; height: calc(100% - 120px); min-height: 520px; }
+#plot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 480px; min-width: 0; }
+aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-y: auto; }
+.cat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cards { display: flex; flex-direction: column; gap: 6px; }
+.card {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center;
+  text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+}
+.card[aria-pressed="true"] { border-color: var(--ink-dim); background: var(--panel-2); }
+.card .sw { width: 12px; height: 12px; border-radius: 3px; }
+.card .nm { font-weight: 500; overflow-wrap: anywhere; }
+.badge { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-dim);
+  border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.card .meta { grid-column: 2 / 4; color: var(--ink-dim); font-size: 12px; }
+.note { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; line-height: 1.5; }
+.note h2 { font-size: 13px; margin: 0 0 4px; font-weight: 600; }
+.note p { margin: 0 0 6px; color: var(--ink-dim); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-dim); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+.status { color: var(--ink-dim); padding: 24px; }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); height: auto; }
+  #plot { height: 70vh; }
+  aside { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<header>
+  <h1>Hénon–Heiles orbit tori</h1>
+  <p class="sub">The motion is two-dimensional, so the default view plots the orbit in the (x, y) plane with time running up the third axis. Slide or play the time window to step through it. Trapped orbits repeat the same pattern level after level; chaotic ones keep changing shape. The θ<sub>p</sub> view (θ<sub>p</sub> = direction of motion) turns each trapped orbit into a closed torus.</p>
+</header>
+
+<div class="bar">
+  <div class="group"><span class="label">Energy</span><div class="seg" id="energy"></div></div>
+  <div class="group"><span class="label">Axes</span>
+    <div class="seg" id="view">
+      <button type="button" data-v="t" aria-pressed="true">x, y, time</button>
+      <button type="button" data-v="theta" aria-pressed="false">x, y, θ<sub>p</sub></button>
+      <button type="button" data-v="py" aria-pressed="false">x, y, p<sub>y</sub></button>
+    </div>
+  </div>
+  <div class="group"><span class="label">Window start</span>
+    <input type="range" id="tstart" min="0" max="1" step="0.001" value="0" aria-label="Start of the time window">
+  </div>
+  <div class="group"><span class="label">Window length</span>
+    <input type="range" id="tlen" min="0" max="1" step="0.001" value="1" aria-label="Length of the time window">
+    <span class="mono" id="tlabel"></span>
+    <button type="button" class="btn" id="play">Play</button>
+  </div>
+</div>
+
+<main>
+  <div id="plot"><div class="status" id="status">Loading orbits…</div></div>
+  <aside>
+    <div class="cat-head"><span class="label">Orbits at this energy</span>
+      <button type="button" class="btn" id="clear">Clear</button></div>
+    <div class="cards" id="cards"></div>
+    <div class="note" id="note"></div>
+  </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
+<script>
+(() => {
+  const PALETTE = ["#ff9f5a", "#6fd3a8", "#7fb2ff", "#e78bd8", "#f2d35b", "#9f8cff", "#5fd0e0", "#ff7a7a"];
+  const SEA = getComputedStyle(document.documentElement).getPropertyValue("--sea").trim() || "#8a93a3";
+  // time window [t0, t0 + len] in absolute time units, set from the two sliders
+  const state = { data: null, ei: 0, view: "t", start: 0, lenFrac: 1, shown: new Set(), sel: null };
+  const MIN_LEN = 15;
+  const $ = (id) => document.getElementById(id);
+
+  const chainColor = (E, id) => id ? PALETTE[(id - 1) % PALETTE.length] : SEA;
+
+  function tmax() {
+    const lev = state.data.energies[state.ei];
+    const vis = [...state.shown].map((i) => lev.orbits[i]);
+    return vis.length ? Math.max(...vis.map((o) => o.x.length * o.dt)) : 0;
+  }
+  function windowT() {
+    const T = tmax();
+    const len = MIN_LEN + state.lenFrac * Math.max(T - MIN_LEN, 0);
+    const t0 = state.start * Math.max(T - len, 0);
+    return [t0, t0 + len];
+  }
+
+  function coords(o, k0, k1) {
+    const X = [], Y = [], Z = [], S = [];
+    const tp = (k) => Math.atan2(o.py[k], o.px[k]);
+    for (let k = k0; k < k1; k++) {
+      let z = state.view === "theta" ? tp(k) : state.view === "py" ? o.py[k] : o.t0 + k * o.dt;
+      // break the line where theta_p wraps from +pi to -pi
+      if (state.view === "theta" && k > k0 && Math.abs(z - tp(k - 1)) > Math.PI) {
+        X.push(null); Y.push(null); Z.push(null); S.push(null);
+      }
+      X.push(o.x[k]); Y.push(o.y[k]); Z.push(z); S.push(o.s ? o.s[k] : null);
+    }
+    return { X, Y, Z, S };
+  }
+
+  function traces() {
+    const lev = state.data.energies[state.ei];
+    const out = [];
+    const [ta, tb] = windowT();
+    lev.orbits.forEach((o, i) => {
+      if (!state.shown.has(i)) return;
+      const k0 = Math.max(0, Math.floor((ta - o.t0) / o.dt));
+      const k1 = Math.min(o.x.length, Math.ceil((tb - o.t0) / o.dt));
+      if (k1 - k0 < 2) return;
+      const { X, Y, Z, S } = coords(o, k0, k1);
+      if (o.kind === "hopping" || o.kind === "chaotic") {
+        // one trace per resonance label, gaps elsewhere, so colour = what it is stuck to
+        const labels = [...new Set(S.filter((v) => v !== null))];
+        labels.forEach((L) => {
+          const x = [], y = [], z = [];
+          for (let k = 0; k < X.length; k++) {
+            // include the first point of the next segment so coloured pieces join up
+            const on = S[k] === L || (k > 0 && S[k - 1] === L && S[k] !== null);
+            x.push(on ? X[k] : null); y.push(on ? Y[k] : null); z.push(on ? Z[k] : null);
+          }
+          const nm = L ? lev.chains.find((c) => c.id === L).name : "open sea";
+          out.push({ type: "scatter3d", mode: "lines", x, y, z, connectgaps: false,
+            name: `${o.name} · ${nm}`, hoverinfo: "name",
+            line: { color: chainColor(lev.E, L), width: L ? 3 : 2 }, opacity: L ? 0.95 : 0.55 });
+        });
+      } else {
+        out.push({ type: "scatter3d", mode: "lines", x: X, y: Y, z: Z, connectgaps: false,
+          name: o.name, hoverinfo: "name",
+          line: { color: chainColor(lev.E, o.chain), width: 2.5 }, opacity: 0.85 });
+      }
+    });
+    return out;
+  }
+
+  const AX = { theta: "θ_p  (direction of motion)", py: "p_y", t: "time" };
+  function layout() {
+    const ax = (title) => ({ title: { text: title, font: { color: "#9aa3b2", size: 12 } },
+      color: "#9aa3b2", gridcolor: "#2a3344", zerolinecolor: "#3a4458", backgroundcolor: "#141922",
+      showbackground: true, tickfont: { family: "IBM Plex Mono, monospace", size: 10 } });
+    return {
+      paper_bgcolor: "#141922", plot_bgcolor: "#141922", showlegend: false,
+      margin: { l: 0, r: 0, t: 0, b: 0 }, uirevision: state.view + state.ei,
+      scene: { xaxis: ax("x"), yaxis: ax("y"), zaxis: ax(AX[state.view]),
+        aspectmode: "manual", aspectratio: { x: 1, y: 1, z: state.view === "t" ? 1.6 : 0.9 },
+        camera: { eye: { x: 1.5, y: -1.5, z: 0.9 } } },
+      font: { family: "IBM Plex Sans, sans-serif", color: "#e6e9ef" },
+    };
+  }
+
+  let pending = false;
+  function draw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      Plotly.react("plot", traces(), layout(), { responsive: true, displaylogo: false });
+      updateTime();
+    });
+  }
+
+  function updateTime() {
+    if (!state.shown.size) { $("tlabel").textContent = ""; return; }
+    const [a, b] = windowT();
+    $("tlabel").textContent = `t = ${Math.round(a)}–${Math.round(b)}`;
+  }
+
+  function kindLabel(o) {
+    return { trapped: "trapped", hopping: "hops", chaotic: "chaotic" }[o.kind];
+  }
+
+  function renderCards() {
+    const lev = state.data.energies[state.ei];
+    const box = $("cards");
+    box.innerHTML = "";
+    lev.orbits.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "card"; b.id = `orbit-${state.ei}-${i}`;
+      b.setAttribute("aria-pressed", state.shown.has(i) ? "true" : "false");
+      const col = o.kind === "hopping"
+        ? `linear-gradient(135deg, ${chainColor(lev.E, o.episodes[0][2])} 50%, ${chainColor(lev.E, o.episodes[1][2])} 50%)`
+        : chainColor(lev.E, o.chain);
+      let meta = "";
+      if (o.kind === "trapped") {
+        const c = lev.chains.find((c) => c.id === o.chain);
+        meta = `ω<sub>x</sub>/ω<sub>y</sub> = ${(c.wx / c.wy).toFixed(4)} · islands cover ${(c.area * 100).toFixed(1)}% of the section`;
+      } else if (o.kind === "hopping") {
+        meta = `${Math.round(o.x.length * o.dt)} time units shown`;
+      } else meta = "reference: no resonance";
+      b.innerHTML = `<span class="sw" style="background:${col}"></span><span class="nm">${o.name}</span>` +
+        `<span class="badge">${kindLabel(o)}</span><span class="meta mono">${meta}</span>`;
+      b.addEventListener("click", () => {
+        if (state.shown.has(i)) state.shown.delete(i); else state.shown.add(i);
+        state.sel = i;
+        b.setAttribute("aria-pressed", state.shown.has(i) ? "true" : "false");
+        renderNote(); draw();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderNote() {
+    const lev = state.data.energies[state.ei];
+    const o = state.sel !== null ? lev.orbits[state.sel] : null;
+    let html = "";
+    if (o) {
+      html += `<h2>${o.name}</h2><p>${o.note}</p>`;
+      if (o.kind === "hopping") {
+        html += `<div class="legend">` + o.episodes.map((e) => {
+          const c = lev.chains.find((c) => c.id === e[2]);
+          return `<span><i style="background:${chainColor(lev.E, e[2])}"></i>${c.name}: t ${e[0]}–${e[1]}</span>`;
+        }).join("") + `<span><i style="background:${SEA}"></i>open sea</span></div>`;
+        html += `<p style="margin-top:6px">Turn on the matching trapped orbits to see which torus it is hugging.</p>`;
+      }
+    } else {
+      html = `<h2>E = ${lev.E}</h2><p>${Math.round(lev.regular_fraction * 100)}% of the section is regular here. Click orbits to overlay them; drag to rotate, scroll to zoom.</p>`;
+    }
+    $("note").innerHTML = html;
+  }
+
+  function setEnergy(i) {
+    state.ei = i; state.sel = null;
+    const lev = state.data.energies[i];
+    // start with the loop and the first hopping orbit together
+    state.shown = new Set();
+    const loop = lev.orbits.findIndex((o) => o.kind === "trapped");
+    const hop = lev.orbits.findIndex((o) => o.kind === "hopping");
+    if (hop >= 0) {
+      state.shown.add(hop); state.sel = hop;
+      const ids = lev.orbits[hop].episodes.map((e) => e[2]);
+      lev.orbits.forEach((o, k) => { if (o.kind === "trapped" && ids.includes(o.chain)) state.shown.add(k); });
+    } else if (loop >= 0) state.shown.add(loop);
+    [...$("energy").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+    renderCards(); renderNote(); draw();
+  }
+
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.view = b.dataset.v;
+    [...$("view").children].forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    draw();
+  });
+  $("tstart").addEventListener("input", (e) => { state.start = +e.target.value; draw(); });
+  $("tlen").addEventListener("input", (e) => { state.lenFrac = +e.target.value; draw(); });
+  $("clear").addEventListener("click", () => { state.shown.clear(); state.sel = null; renderCards(); renderNote(); draw(); });
+
+  let raf = null;
+  $("play").addEventListener("click", () => {
+    if (raf) { cancelAnimationFrame(raf); raf = null; $("play").textContent = "Play"; return; }
+    $("play").textContent = "Pause";
+    // slide a window through the orbit; a full-length window is shortened first
+    if (state.lenFrac > 0.6) { state.lenFrac = 0.08; $("tlen").value = state.lenFrac; }
+    if (state.start >= 0.999) state.start = 0;
+    let last = performance.now();
+    const step = (now) => {
+      state.start = Math.min(1, state.start + (now - last) / 15000);
+      last = now;
+      $("tstart").value = state.start;
+      Plotly.react("plot", traces(), layout());
+      updateTime();
+      if (state.start < 1) raf = requestAnimationFrame(step);
+      else { raf = null; $("play").textContent = "Play"; }
+    };
+    raf = requestAnimationFrame(step);
+  });
+
+  fetch("orbits3d.json").then((r) => {
+    if (!r.ok) throw new Error(`orbit data did not load (HTTP ${r.status})`);
+    return r.json();
+  }).then((d) => {
+    state.data = d;
+    $("status").remove();
+    d.energies.forEach((lev, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "mono"; b.textContent = `E = ${lev.E}`;
+      b.addEventListener("click", () => setEnergy(i));
+      $("energy").appendChild(b);
+    });
+    setEnergy(0);
+  }).catch((err) => { $("status").textContent = `${err.message}. Reload the page to try again.`; });
+})();
+</script>

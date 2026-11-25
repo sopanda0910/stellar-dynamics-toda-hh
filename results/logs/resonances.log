@@ -1,0 +1,30 @@
+
+E=0.0300: Hessian asymmetry 3.1e-10; h_0 shifts Omega_slow by 0.0146 (median)
+  K=(0, 3): I_r=-0.0000 |h_K|=4.68e-06 G=+4.042e+01 half-width dp=9.63e-04  dJ=[0.      0.00289]
+
+E=0.0500: Hessian asymmetry 3.5e-11; h_0 shifts Omega_slow by 0.0240 (median)
+  K=(0, 3): I_r=-0.0000 |h_K|=2.01e-05 G=+3.916e+01 half-width dp=2.03e-03  dJ=[0.      0.00608]
+
+E=0.0833: Hessian asymmetry 1.5e-11; h_0 shifts Omega_slow by 0.0384 (median)
+  K=(0, 3): I_r=+0.0000 |h_K|=8.25e-05 G=+3.692e+01 half-width dp=4.23e-03  dJ=[0.      0.01269]
+  K=(0, 6): I_r=+0.0000 |h_K|=1.03e-08 G=+1.477e+02 half-width dp=2.36e-05  dJ=[0.      0.00014]
+
+E=0.1050: Hessian asymmetry 1.0e-05; h_0 shifts Omega_slow by 0.0468 (median)
+  K=(0, 3): I_r=+0.0000 |h_K|=1.53e-04 G=+3.546e+01 half-width dp=5.87e-03  dJ=[0.      0.01762]
+  K=(0, 6): I_r=+0.0000 |h_K|=3.35e-08 G=+1.418e+02 half-width dp=4.35e-05  dJ=[0.      0.00026]
+  K=(1, -4): I_r=+1.4989 |h_K|=7.50e-09 G=+9.998e+01 half-width dp=2.45e-05  dJ=[ 2.e-05 -1.e-04]
+  K=(1, 5): I_r=-1.4989 |h_K|=7.50e-09 G=+9.998e+01 half-width dp=2.45e-05  dJ=[2.0e-05 1.2e-04]
+
+E=0.1250: Hessian asymmetry 5.4e-06; h_0 shifts Omega_slow by 0.0537 (median)
+  K=(0, 3): I_r=-0.0000 |h_K|=2.41e-04 G=+3.413e+01 half-width dp=7.51e-03  dJ=[0.      0.02253]
+  K=(1, 5): I_r=-1.6222 |h_K|=2.19e-07 G=+9.566e+01 half-width dp=1.35e-04  dJ=[0.00014 0.00068]
+  K=(1, -4): I_r=+1.6222 |h_K|=2.19e-07 G=+9.566e+01 half-width dp=1.35e-04  dJ=[ 0.00014 -0.00054]
+  K=(0, 6): I_r=-0.0000 |h_K|=7.95e-08 G=+1.365e+02 half-width dp=6.83e-05  dJ=[0.      0.00041]
+
+E=0.1450: Hessian asymmetry 3.6e-06; h_0 shifts Omega_slow by 0.0600 (median)
+  K=(0, 3): I_r=+0.0000 |h_K|=3.51e-04 G=+3.285e+01 half-width dp=9.24e-03  dJ=[0.      0.02773]
+  K=(1, -4): I_r=+1.7552 |h_K|=9.56e-07 G=+9.155e+01 half-width dp=2.89e-04  dJ=[ 0.00029 -0.00116]
+  K=(1, 5): I_r=-1.7552 |h_K|=9.56e-07 G=+9.155e+01 half-width dp=2.89e-04  dJ=[0.00029 0.00144]
+  K=(0, 6): I_r=+0.0000 |h_K|=1.62e-07 G=+1.314e+02 half-width dp=9.94e-05  dJ=[0.     0.0006]
+  K=(1, 8): I_r=-1.1154 |h_K|=1.49e-09 G=+2.223e+02 half-width dp=7.32e-06  dJ=[1.e-05 6.e-05]
+  K=(1, -7): I_r=+1.1154 |h_K|=1.49e-09 G=+2.223e+02 half-width dp=7.32e-06  dJ=[ 1.e-05 -5.e-05]

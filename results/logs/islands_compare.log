@@ -1,0 +1,6 @@
+E=0.0300: island on y=0:  measured [0.0795, 0.1609] (width 0.0814)  predicted [0.0708, 0.1677] (width 0.0970);  X point y: HH -0.0412, Toda-predicted -0.0383
+E=0.0500: island on y=0:  measured [0.1002, 0.2096] (width 0.1094)  predicted [0.0889, 0.2184] (width 0.1295);  X point y: HH -0.0700, Toda-predicted -0.0621
+E=0.0833: island on y=0:  measured [0.1236, 0.2751] (width 0.1516)  predicted [0.1088, 0.2864] (width 0.1776);  X point y: HH -0.1203, Toda-predicted -0.0989
+E=0.1050: island on y=0:  measured [0.1376, 0.3101] (width 0.1725)  predicted [0.1174, 0.3249] (width 0.2074);  X point y: HH -0.1540, Toda-predicted -0.1211
+E=0.1250: island on y=0:  measured [0.1725, 0.3323] (width 0.1599)  predicted [0.1232, 0.3580] (width 0.2348);  X point y: HH -0.1854, Toda-predicted -0.1406
+E=0.1450: island on y=0:  measured [0.2153, 0.3170] (width 0.1017)  predicted [0.1272, 0.3896] (width 0.2624);  X point y: HH -0.2166, Toda-predicted -0.1591

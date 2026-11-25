@@ -1,0 +1,49 @@
+E=0.0833 Toda, 0th order: J1: interpolation error / range: median 2.7e-06, 90% 1.7e-04
+E=0.0833 Toda, 1st order: J1': interpolation error / range: median 1.3e-05, 90% 1.1e-03
+E=0.0833 Gustavson order 4              regular=0.983 captured(<0.01)=0.010 median spread=2.00e-01
+E=0.0833 Gustavson order 6              regular=0.983 captured(<0.01)=0.146 median spread=4.16e-02
+E=0.0833 Gustavson order 8              regular=0.983 captured(<0.01)=0.247 median spread=1.76e-02
+E=0.0833 Gustavson order 10             regular=0.983 captured(<0.01)=0.596 median spread=9.44e-03
+E=0.0833 Toda, 0th order: J1            regular=0.983 captured(<0.01)=0.066 median spread=3.50e-01
+E=0.0833 Toda, 1st order: J1'           regular=0.983 captured(<0.01)=0.041 median spread=5.70e-02
+E=0.0833 Hénon's I (raw)                regular=0.983 captured(<0.01)=0.072 median spread=4.42e-02
+E=0.1050 Toda, 0th order: J1: interpolation error / range: median 2.5e-06, 90% 1.5e-04
+E=0.1050 Toda, 1st order: J1': interpolation error / range: median 1.2e-05, 90% 7.8e-04
+E=0.1050 Gustavson order 4              regular=0.821 captured(<0.01)=0.014 median spread=2.19e-01
+E=0.1050 Gustavson order 6              regular=0.821 captured(<0.01)=0.092 median spread=5.97e-02
+E=0.1050 Gustavson order 8              regular=0.821 captured(<0.01)=0.044 median spread=3.07e-02
+E=0.1050 Gustavson order 10             regular=0.821 captured(<0.01)=0.144 median spread=2.58e-02
+E=0.1050 Toda, 0th order: J1            regular=0.821 captured(<0.01)=0.087 median spread=2.61e-01
+E=0.1050 Toda, 1st order: J1'           regular=0.821 captured(<0.01)=0.035 median spread=6.92e-02
+E=0.1050 Hénon's I (raw)                regular=0.821 captured(<0.01)=0.048 median spread=5.64e-02
+E=0.1250 Toda, 0th order: J1: interpolation error / range: median 2.6e-06, 90% 1.4e-04
+E=0.1250 Toda, 1st order: J1': interpolation error / range: median 9.5e-06, 90% 7.0e-04
+E=0.1250 Gustavson order 4              regular=0.436 captured(<0.01)=0.025 median spread=2.15e-01
+E=0.1250 Gustavson order 6              regular=0.436 captured(<0.01)=0.096 median spread=6.98e-02
+E=0.1250 Gustavson order 8              regular=0.436 captured(<0.01)=0.051 median spread=3.42e-02
+E=0.1250 Gustavson order 10             regular=0.436 captured(<0.01)=0.117 median spread=3.40e-02
+E=0.1250 Toda, 0th order: J1            regular=0.436 captured(<0.01)=0.120 median spread=1.93e-01
+E=0.1250 Toda, 1st order: J1'           regular=0.436 captured(<0.01)=0.054 median spread=6.66e-02
+E=0.1250 Hénon's I (raw)                regular=0.436 captured(<0.01)=0.045 median spread=5.22e-02
+E=0.1450 Toda, 0th order: J1: interpolation error / range: median 2.2e-06, 90% 1.1e-04
+E=0.1450 Toda, 1st order: J1': interpolation error / range: median 6.5e-06, 90% 6.3e-04
+E=0.1450 Gustavson order 4              regular=0.197 captured(<0.01)=0.000 median spread=2.31e-01
+E=0.1450 Gustavson order 6              regular=0.197 captured(<0.01)=0.053 median spread=8.27e-02
+E=0.1450 Gustavson order 8              regular=0.197 captured(<0.01)=0.015 median spread=3.57e-02
+E=0.1450 Gustavson order 10             regular=0.197 captured(<0.01)=0.046 median spread=5.53e-02
+E=0.1450 Toda, 0th order: J1            regular=0.197 captured(<0.01)=0.050 median spread=1.17e-01
+E=0.1450 Toda, 1st order: J1'           regular=0.197 captured(<0.01)=0.024 median spread=6.43e-02
+E=0.1450 Hénon's I (raw)                regular=0.197 captured(<0.01)=0.041 median spread=4.62e-02
+E=0.1630 Toda, 0th order: J1: interpolation error / range: median 1.8e-06, 90% 1.0e-04
+E=0.1630 Toda, 1st order: J1': interpolation error / range: median 5.5e-06, 90% 4.0e-04
+E=0.1630 Gustavson order 4              regular=0.047 captured(<0.01)=0.013 median spread=1.39e-01
+E=0.1630 Gustavson order 6              regular=0.047 captured(<0.01)=0.089 median spread=5.60e-02
+E=0.1630 Gustavson order 8              regular=0.047 captured(<0.01)=0.316 median spread=1.69e-02
+E=0.1630 Gustavson order 10             regular=0.047 captured(<0.01)=0.051 median spread=2.34e-02
+E=0.1630 Toda, 0th order: J1            regular=0.047 captured(<0.01)=0.013 median spread=4.01e-01
+E=0.1630 Toda, 1st order: J1'           regular=0.047 captured(<0.01)=0.013 median spread=1.79e-01
+E=0.1630 Hénon's I (raw)                regular=0.047 captured(<0.01)=0.000 median spread=4.60e-02
+
+real	1m14.584s
+user	0m0.015s
+sys	0m0.000s

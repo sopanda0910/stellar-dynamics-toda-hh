@@ -14,6 +14,8 @@ Toda/
   .venv/              Windows venv: numpy, scipy, matplotlib, pytest, ipykernel
 ```
 
+**Full documentation: `docs/GUIDE.md`** (physics, every script, how to read every figure, results, caveats).
+
 Run tests: `.venv/Scripts/python -m pytest tests` · SoS figure: `.venv/Scripts/python scripts/sos_compare.py 0.05 0.0833`
 
 **Agama** cannot load on Windows here (Smart App Control blocks self-compiled DLLs), so
@@ -42,12 +44,12 @@ exactly the `h_k(J)` of the note — and (b) the galactic application later.
 |------|--------|-------|
 | Vectorised integrator + SALI/mLCE | `todahh/fastint.py` | Yoshida-4 symplectic, all orbits in lock-step; tangent map of the same scheme; Hermite-interpolated section crossings; escape guard. dt=0.02 → \|ΔE\| ≲ 1e-8. ~2.5k orbits × T=2000 in ~40 s. |
 | Grid driver / chaos map | `todahh/grid.py` | `chaos_map(E, pot, n, t_end)` → log SALI, mLCE, chaotic mask, regular area fraction. Chaotic ⇔ SALI_min < 1e-8. |
-| Periodic orbits | `todahh/periodic.py` | Newton on P^n with DOP853 (rtol 1e-12); Greene residue → stable / unstable / parabolic (Toda resonant tori). `scan_periodic` seeds from a coarse grid. |
+| Periodic orbits | `todahh/periodic.py` | Newton on P^n with DOP853 (rtol 1e-12); monodromy M by central finite differences of P^n (h=1e-6), not variational equations; Greene residue → stable / unstable / parabolic (Toda resonant tori). `scan_periodic` seeds from a coarse grid. |
 | Frequency analysis | `todahh/freq.py` | NAFF (Hann window, ~1e-8 accuracy on test signals); Laskar frequency-diffusion indicator. |
 
 Findings so far:
-- HH regular fraction (T=2000, 60² grid): E=1/12 → 0.995, 1/8 → 0.45, 0.154 → 0.15. **Not converged in T**
-  at intermediate E (1/8: 0.67 at T=500 → 0.45 at T=2000) because of sticky orbits — use T ≥ 2000 and quote the T-dependence.
+- HH regular fraction (T=2000, 110² grid): E=1/12 → 0.995, 1/8 → 0.45, 0.154 → 0.15. **Not converged in T**
+  at intermediate E (1/8: 0.69 at T=500 → 0.45 at T=2000) because of sticky orbits — use T ≥ 2000 and quote the T-dependence.
 - HH period-1 orbits at E=1/12: 2 stable loops (R=0.338), 3 unstable (R=−0.130), stable triple (R=0.170; the
   member along the y-axis lies in the section plane and is not seen).
 - Toda at E=1/12: a continuum of R≈0 fixed points with T=5.9497 — a resonant torus. In HH it breaks into the
@@ -57,8 +59,9 @@ Findings so far:
   0.26 (0.14), 0.04 (0.165); T=500 is systematically higher — sticky orbits.
 - Grid-seeded `scan_periodic` misses orbits at higher E; use `continue_family` from E=1/12 instead
   (`scripts/periodic_families.py`, `figures/periodic_families_hh.png`). Results: loop family stable until a
-  period-doubling at E≈0.150 (R crosses 1); unstable triple hyperbolic throughout; stable triple loses stability
-  ≈0.135, regains ≈0.153, lost again ≈0.163, period → ∞ as E → 1/6 (approaches the saddles); all R → 0, T → 2π as E → 0.
+  period-doubling at E≈0.147 (R crosses 1); unstable triple hyperbolic throughout; stable triple loses stability
+  ≈0.135, regains ≈0.153, lost again ≈0.162, period → ∞ as E → 1/6 (approaches the saddles); all R → 0, T → 2π as E → 0.
+  ⚠ The last stable-triple point (E=0.1657, R=0.835, T jumps by 1.1) may be on another branch — unverified.
 - **New Phase 3 test:** the pendulum predicts the libration frequency about each island centre, hence the residue
   R(E) of the stable orbit. Compare predicted vs measured R(E) curves — sharper than comparing island areas.
 
@@ -96,7 +99,7 @@ at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stick
 - Interior cells of the sea: dispersion D falls from 1.7–4.3 (m=1, correlated successive crossings) to 1.0–1.15
   by m≈32–64 for E ≥ 0.115 → counts consistent with Poisson once thinned: the bulk sea is ergodic and well mixed.
   D(m=1) shrinks with E (4.3 → 1.7, E 0.115 → 0.155) = faster decorrelation; rises again at 0.163 (3.6).
-- Local dispersion across the 16 orbits: ≈1.1–1.5 far from islands, 1.4–18 within 3 px of islands → the sea is
+- Local dispersion across the 16 orbits: ≈1.1–1.5 far from islands for E ≥ 0.125 (2.8 at E=0.115), 1.4–18 within 3 px of islands → the sea is
   non-Poisson exactly at island edges (sticky layers). Strongest at E=0.163 (D≈18) and 0.145.
 
 **Real-space orbits** — interactive explorer (`explorer/index.html` + `maps.json`, built by
@@ -113,6 +116,40 @@ at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stick
 3. Frequencies `Ω = ∂H/∂J` from the spline; verify against NAFF (note's check 1).
 4. Angles: `θ = θ₀ + Ωt` along an orbit; plot θ₂ vs θ₁, slope Ω₂/Ω₁ (note's check 2).
 
+### Phase 2 — status: done (`todahh/toda_torus.py`, `scripts/toda_actions.py`, `tests/test_phase2.py`)
+
+**Method used (replaces steps 1–3 above).** H and I commute, so their flows φᴴ_t, φᴵ_s sweep out the torus.
+The (t, s) with φᴴ_t φᴵ_s z₀ = z₀ form the *period lattice*; a basis vₖ = (Tₖ, Sₖ) gives, with no sections,
+splines or numerical derivatives:
+- Jₖ = (1/2π)[∫ 2K dt + ∫ p·∂I/∂p ds] along the cycle vₖ;
+- ∂Jₖ/∂E = Tₖ/2π, ∂Jₖ/∂I = Sₖ/2π (exact), hence Ω = ∂H/∂J and Ωᴵ = ∂I/∂J from [Ω, Ωᴵ] = 2π V⁻¹;
+- the note's angle ODE dw/dθₖ = [w, Jₖ] = (Tₖ Xᴴ + Sₖ Xᴵ)/2π, so the angle grid is a combined flow;
+- h_k by FFT of Δ on that grid (`TodaTorus.fourier`; converged to 10 digits at 32×32).
+
+Basis: canonical "fast/slow" (Ω_fast ≈ 1, Ω_slow = smallest), continued from torus to torus in I.
+Lattice vectors are found from near-returns of each flow + Gauss–Newton; near the resonant torus all
+near-returns are multiples of one periodic orbit, so the cell's rational points are tested for a finer lattice.
+
+**Checks (all pass, `tests/test_phase2.py`).** ∂J/∂(E,I) vs finite differences of J between neighbouring tori:
+agree to 7–9 digits. NAFF lines of x+ip_x = k·Ω to 1e-7–1e-10. Angles of points along an orbit (recovered
+independently by Newton) are straight lines with slope Ω to 1e-10. h₀ = orbit time-average of Δ to 1e-7.
+⚠ The note's formula Ωᵢ = 2δE/(Jᵢ₊ − Jᵢ₋) is **not** Ωᵢ: at fixed I both actions change. E.g. at E=1/12 it gives
+(1.04, 2.54) where the true Ω = (1.008, 0.088); Ω must come from inverting the full Jacobian ∂(J)/∂(E,I).
+
+**Findings** (`figures/toda_actions.png`, `results/toda_tori_E*.npz`, E = 0.05 … 0.163):
+- Toda has **no separatrix** at these energies: all tori at given E are one family, I ∈ [−I_max, I_max], from the
+  ccw loop orbit to the cw loop orbit (the section's closed ovals vs C-shaped arcs is only section geometry).
+- J₁ ≈ E/ω (0.049 → 0.155) ≈ constant across the family; J₂ runs from 0 (one loop) to J₁ (the other),
+  ≈ (J₁ + L)/2 with L an angular momentum (to leading order I ≈ −12 L).
+- Ω_fast ≈ 1.00–1.02 at the u = +1 end, 1.06–1.17 at u = −1 (the continued basis; a basis effect). The section rotation number ρ = Ω_slow/ω_x is nearly linear in I, zero at I = 0 and only
+  |ρ| ≤ 0.055 (E=0.05) … 0.13 (E=0.163) at the loop orbits → Toda's own resonances are 1/q with q ≳ 8.
+- **I = 0 is a fully resonant torus** (Ω_slow = 0; every orbit periodic, the 3 line orbits included). On it only the
+  harmonics h_(0,3m) of Δ are non-zero (3-fold symmetry; others vanish to 1e-15), h_(0,3) ≈ 7e-5 at E=1/12.
+  So HH must break it into **3 stable + 3 unstable** orbits — the stable/unstable triple families of Phase 1.
+  This is the first island Phase 3 should predict.
+- The HH loop orbit's residue (R = 0.338 at E=1/12 ⇒ ρ ≈ 0.20) is far from Toda's ρ ≈ 0.08 there: Δ shifts the
+  slow frequency by O(100%). Phase 3 must include the h₀(J) frequency shift, not only resonant terms.
+
 ## Phase 3 — perturbation theory for HH (toda.pdf, "after checks pass")
 
 1. `h_k(J)` = FFT amplitude of `Delta(x(t), y(t))` along a Toda orbit at frequency `k·Ω`.
@@ -126,6 +163,131 @@ at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stick
 4. Energy scan: run the comparison for E = 0.02 … 0.16 and find where it breaks down.
    Benchmark against Gustavson's (1966) Birkhoff normal form for HH, i.e. perturbation theory
    about the harmonic oscillator instead of Toda — **does Toda do better, and by how much?**
+
+### Phase 3 — status: toda.pdf steps done (`scripts/resonances.py`, `islands_compare.py`, `islands_phase.py`, `phase3_summary.py`)
+
+**Method.** First-order averaged Hamiltonian H̄(J) = H_T(J) + h₀(J). An HH orbit of energy E sits near the
+torus with H̄ = E (Toda energy E_T = E − h₀). Tori are built on an (E_T, u = I/I_max) grid around that
+surface; splines give Ω, Ω̄ = Ω + ∂h₀/∂J and the Hessian ∂Ω̄/∂J (symmetric to 1e-5…1e-10: built-in check).
+Resonances = zeros of K·Ω̄ (the note's k·Ω plot, `figures/resonances_kOmega.png`, dashed = bare Toda Ω).
+Pendulum H = ½G p² + 2|h_K| cos(K·θ + arg h_K), G = K·(∂Ω̄/∂J)·K, half-width Δp = 2√(2|h_K|/|G|).
+
+**Resonances found** (h_k vanish by symmetry unless allowed; the 3-fold symmetry leaves few):
+- K = (0,3) at I = 0, every E: the triple-orbit island. |h_K| = 4.7e-6 (E=0.03) … 3.5e-4 (E=0.145), G ≈ 40 → 33.
+- K = (1,−4) and its mirror (1,5) near the loop orbits for E ≥ 0.105, |h_K| = 7.5e-9 (E=0.105) … ~1e-6 (thin chains).
+  This resonance exists **only because of the h₀ shift** — bare Toda k·Ω never reaches zero there.
+- Secondary resonances inside islands (e.g. HH's 5-island chain at E=0.125) are not first-order
+  resonances of Toda tori; they need the pendulum's own action-angle variables (second order).
+
+**Comparison with the HH section** (`figures/phase3_summary.png`, `results/islands_phase.txt`, `loop_rotation.txt`).
+Measured island = separatrix of the HH unstable triple orbit (its unstable manifold, plus the stable one
+by reversibility), crossing the line y = 0 through the island centre.
+
+| E | HH island width | pendulum, max width | pendulum with phase | loop ρ: HH | Toda | Toda+h₀ |
+|---|---|---|---|---|---|---|
+| 0.03 | 0.081 | 0.097 | 0.079 (−3%) | 0.069 | 0.036 | 0.067 |
+| 0.05 | 0.109 | 0.130 | 0.102 (−7%) | 0.116 | 0.056 | 0.108 |
+| 0.083 | 0.152 | 0.178 | 0.142 (−7%) | 0.198 | 0.085 | 0.172 |
+| 0.105 | 0.173 | 0.207 | 0.159 (−8%) | 0.258 | 0.101 | 0.211 |
+| 0.125 | 0.160 | 0.235 | 0.173 (+8%) | 0.325 | 0.115 | 0.244 |
+| 0.145 | 0.102 | 0.262 | 0.193 (fails) | 0.432 | 0.127 | 0.276 |
+
+- The island **size** is predicted to 3–8% up to E = 0.125, and its **location** exactly: at the island centre
+  Re h_K/|h_K| = −1.000 at every E, i.e. the theory puts the stable points on the three line orbits (HH's stable
+  triple family) and the X points between them. The 'max width' column overestimates by a constant ~18%
+  because the line y = 0 is not at fixed resonant angle — the phase must be used.
+- It fails at E = 0.145: the stable triple orbit goes unstable at E ≈ 0.135 (Phase 1) and the island breaks up.
+- The h₀ frequency shift is essential: bare Toda frequencies miss the loop rotation number by a factor 2–3;
+  first order gets it to 4% (E=0.03) … 25% (E=0.125). The residual grows like a second-order error.
+- X point (zeroth order, Toda's I = 0 point): 7% off at E = 0.03, 27% at E = 0.145.
+
+Lattice robustness fixes made on the way (all in `toda_torus.py`, regression test added): Euclid-based lattice
+from any set of exact periods; rational-point test that only accepts genuinely new vectors; cell-area check
+against the neighbouring torus with a short-return window search as fallback.
+
+## Main question — Toda vs oscillator perturbation theory (head to head)
+
+Does treating HH as "Toda + Δ" describe HH better than standard perturbation theory about the harmonic
+oscillator (Birkhoff–Gustavson normal form, order N = degree kept)? First order in Δ = O(r⁴) is formally
+comparable to Gustavson N = 4–6.
+
+**1. Approximate integrals** (`scripts/compare_integrals.py`; Toda actions from exact tori on a node grid
+over each HH section, `scripts/toda_section_nodes.py` + `scripts/toda_first_order.py`; interpolation error
+~1e-5 of the range). Score: spread of the integral along a regular HH orbit ÷ spread between tori (range of
+per-orbit means). Normalising by the range of all values instead rewards badly conserved integrals.
+First order: J₁′ = J₁ + Σ_{k≠0} k₁ h_k/(k·Ω) (the (0,3) resonance has k₁ = 0 and drops out).
+
+| median spread (regular orbits) | E=1/12 | 0.105 | 0.125 | 0.145 | 0.163 |
+|---|---|---|---|---|---|
+| Gustavson N=4 | 0.20 | 0.22 | 0.22 | 0.23 | 0.14 |
+| Gustavson N=6 | 0.042 | 0.060 | 0.070 | 0.083 | 0.056 |
+| Gustavson N=8 | 0.018 | 0.031 | 0.034 | 0.036 | 0.017 |
+| Gustavson N=10 | 0.009 | 0.026 | 0.034 | 0.055 | 0.023 |
+| Toda J₁ (0th) | 0.35 | 0.26 | 0.19 | 0.12 | 0.40 |
+| Toda J₁′ (1st) | 0.057 | 0.069 | 0.067 | 0.064 | 0.18 |
+| Hénon's I (raw) | 0.044 | 0.056 | 0.052 | 0.046 | 0.046 |
+
+- Toda first order ≈ Gustavson N=6, 2–4× worse than N=8–10. Beats N=4 by 3×.
+- Inside the triple-orbit islands the zeroth-order J₁ is the best integral of all at E = 0.105–0.125 (spread ~1e-4;
+  at E=1/12 Gustavson N=10 is better at the island centres, 1.4e-5 vs 7.5e-5) — it *is* the
+  action of the (0,3)-resonant normal form; the oscillator theory has to build that resonance from scratch.
+- Hénon's raw I (also a zeroth-order Toda integral) beats J₁: J₁ depends on the Toda energy E − Δ(z), which
+  oscillates along HH orbits.
+- J₁ varies little between tori (it is the fast action, ≈ E/Ω₁), so it is a weak discriminator of tori.
+
+**2. Stability and islands** (`scripts/stability_compare.py`, `figures/stability_compare.png`). Oscillator:
+periodic orbits of the normal form K_N (seeded by mapping HH's orbits into normal-form coordinates with the
+same Lie series) and their residues; island/X point from the level sets of G_N. Toda: first-order pendulum.
+
+| | Gustavson N=8–10 | Toda 1st order |
+|---|---|---|
+| loop residue | tracks HH to E≈0.11, then low | low; ρ 25% off by 0.125 |
+| stable-triple residue | tracks HH, slightly low; N=10 reaches R≈1 near 0.15 (HH: 0.135) | low: ρ ×1.2 at E=0.03, ×2 by 0.105 |
+| unstable-triple residue | almost exact | |R| too small |
+| X-point position | N=8 exact at E=1/12, 5% at 0.125 | 7–27% off (0th order) |
+| triple-island width | N=10 within ~2% to 0.105; N=8 5% (E=0.03) … 27% (0.105) low | 3–8% to E=0.125 (±1 grid step ≈ few %) |
+| period of stable triple | close | short by 0.4% (E=0.03), 4% (1/12), 7% (0.105), 11% (0.125), 17% (0.145) |
+- N=4 has no triple-orbit structure (degenerate, R ≡ 0); N=6 turns the stable triple orbit into a saddle
+  with two satellite islands (no central island in G₆). (The edge finder still returns small N=6 "widths" for
+  E ≤ 0.095 — unclear what they are; not used.)
+- Why Toda fails on stability: G = K·∂Ω̄/∂J·K is ~45% the h₀ correction (bare Toda twist 22 → 40 at E=0.03),
+  so G is not converged at first order. Width ∝ √(|h|/G) happens to come out right; libration frequency
+  ∝ √(G|h|) does not. A second-order Toda theory is the fair next step.
+- Normal-form series is asymptotic: N=10 is worse than N=8 for the X point and stability above E≈0.12.
+
+**3. Weak loop resonances** (`scripts/loop_chains.py`, `figures/loop_chains.png`): (1,−4) ↔ ρ = 1/5 chain,
+(1,−7) ↔ 1/8 at 0.145. HH has the 1/5 chain (seen as a jump of ρ: the line p_y = 0 passes through its X
+points) at y ≈ 0.065 (E=0.105), −0.01 (0.125); Toda first order puts it at 0.23, 0.14 — misplaced because the
+first-order loop rotation number is too low. Width in rotation-number units (jump of ρ across 1/5 in HH vs
+pendulum width × dρ/dy): E=0.105 HH 6.5e-3 vs Toda 9.5e-4 (×7 too small); E=0.125 3.2e-2 vs 5.0e-3 (×6, but
+the HH jump there borders the chaotic sea); at 0.145 the HH "chain" is inside the sea. Part of the deficit is
+the misplacement: Toda evaluates |h_(1,−4)| on a torus nearer the loop, where it is smaller. HH also has 1/4 (thin) and 1/8 (wide at 0.105) chains.
+At first order 1/4 is zero by symmetry ((1,−3) forbidden); 1/8 ((1,−7)) is allowed but negligible (|h| = 1.5e-9 at E=0.145,
+~600× below (1,−4), and below the 1e-9 cut at lower E). The oscillator normal form (1:1 resonance only) predicts no chains at all.
+
+**Verdict so far.** Toda wins where its own resonant structure is HH's: the triple-orbit island (location
+exact, width 3–8%, J₁ conserved to 1e-4 inside) and against low-order (N ≤ 6) oscillator theory. Against
+N = 8–10 oscillator theory it loses on integrals (2–4×), residues and frequencies, because first order is not
+enough when Δ shifts the slow twist by ~100%.
+
+## Loose ends closed
+
+- **Truncation path, figure** (`figures/toda_to_hh_scaling.png`): N ≥ 4 points are zero chaotic fraction (N=5:
+  2–4 pixels of ~7500 at E ≥ 0.15) — now drawn and labelled.
+- **Terms needed vs energy** (`scripts/truncation_onset.py`, `figures/toda_to_hh_order.png`): onset (chaotic
+  fraction > 1e-3): N=3 E<1/12; N=4 none up to E=1 (1 pixel at 0.75; isotropic r⁴/2 dominates → near-central,
+  near-integrable); N=5 ≈0.2; N=6 ≈0.3–0.45; N=8 between 0.3 and 0.6 (0.0073 at 0.6). Smooth path Φ_HH + (s−3)P₄: 10% of the quartic term cuts chaos at
+  E=0.125 from 57% to 16%, 20% → 1%, 40% → 0 (at E=0.163: 95% → 61% → 18% → 0.4% → 0).
+- **δ collapse**: chaotic fraction vs δ = max|Φ−Φ_Toda|/E collapses for the mixing and fractional-order paths
+  (same shape as HH, different strength), *not* for truncations at high E (shape changes; escape channels only for
+  N=5; the truncation points are also at much higher E, a confound): distance from Toda alone does not set the chaos.
+  Explanation (polar expansion): Toda = r²/2 + (1/3)r³ sin3θ + r⁴/2 + (1/3)r⁵ sin3θ + (2/9 r⁶ − (1/45) r⁶ cos6θ) + …;
+  δ lumps central content (adds twist, suppresses chaos) with anisotropic content (drives it). → harmonic channels below.
+- **Stickiness rise at E=0.163** (`scripts/sticky_attribution.py`): not the stable triple orbit (its islands are
+  gone by 0.145). Both loop orbits (the y>0 one and its time-reversed partner, the y<0 crescent) period-double at
+  E≈0.147; their islands become period-2 pairs. Sticky time in loop islands 0.031 → 0.048, partner 0.016 → 0.055
+  (E 0.155 → 0.163) while their area falls 0.128 → 0.040: sticky time per unit island area ×7. 16 orbits: ±0.02.
+  (Classifier follows period-2 chains and uses time reversal; loop and partner areas agree at every E — a check.)
 
 ---
 
