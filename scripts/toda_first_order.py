@@ -23,9 +23,21 @@ from todahh.toda_torus import TodaTorus  # noqa: E402
 N_FOURIER = 32
 
 
-def first_order(z, n=N_FOURIER, kmax=None):
-    T = TodaTorus(np.asarray(z, float))
-    c, k1, k2 = T.fourier(n=n)
+def first_order(z, n=N_FOURIER, kmax=None, scale=None):
+    """scale = (a, kappa): use the integrable member kappa Phi_T(a x) as the
+    reference (scripts/structural_toda.py). In rescaled variables
+    X = a x, P = p / sqrt(kappa) HH is Toda + Delta'', Delta'' = Phi_HH(X/a)/kappa - Phi_T(X);
+    actions/frequencies are returned in those Toda units (integral spreads,
+    which are ratios, are unaffected)."""
+    z = np.asarray(z, float)
+    fn = None
+    if scale is not None:
+        a, k = scale
+        z = np.array([a * z[0], a * z[1], z[2] / np.sqrt(k), z[3] / np.sqrt(k)])
+        from todahh.potentials import phi_hh, phi_toda
+        fn = lambda X, Y: phi_hh(X / a, Y / a) / k - phi_toda(X, Y)
+    T = TodaTorus(z)
+    c, k1, k2 = T.fourier(fn=fn, n=n)
     K1, K2 = np.meshgrid(k1, k2, indexing="ij")
     den = K1 * T.Omega[0] + K2 * T.Omega[1]
     use = (K1 != 0) | (K2 != 0)

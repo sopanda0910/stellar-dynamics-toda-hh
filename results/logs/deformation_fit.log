@@ -1,0 +1,56 @@
+E=0.0300 eps=0.0207: best a=0.8175 kappa=1.4429 D=2.271e-02
+E=0.0300 eps=0.0259: best a=0.9100 kappa=1.1509 D=1.502e-02
+E=0.0300 eps=0.0311: best a=0.9936 kappa=0.9573 D=9.942e-03
+E=0.0300 eps=0.0345: best a=1.0452 kappa=0.8603 D=9.566e-03
+E=0.0300 eps=0.0397: best a=1.1176 kappa=0.7471 D=1.311e-02
+E=0.0300 eps=0.0466: best a=1.2074 kappa=0.6366 D=1.942e-02
+E=0.0300 eps=0.0552: best a=1.3103 kappa=0.5375 D=2.721e-02
+==> E=0.0300: deformation-optimal a=1.0452 kappa=0.8603 (eps=0.0345) D=9.566e-03 | potential-fit member D=9.735e-03 (a=1.0437, kappa=0.8593)
+E=0.0500 eps=0.0385: best a=0.8519 kappa=1.2915 D=2.874e-02
+E=0.0500 eps=0.0481: best a=0.9460 kappa=1.0286 D=2.056e-02
+E=0.0500 eps=0.0577: best a=1.0302 kappa=0.8540 D=1.650e-02
+E=0.0500 eps=0.0641: best a=1.0818 kappa=0.7671 D=1.721e-02
+E=0.0500 eps=0.0738: best a=1.1549 kappa=0.6662 D=2.117e-02
+E=0.0500 eps=0.0866: best a=1.2446 kappa=0.5671 D=2.778e-02
+E=0.0500 eps=0.1026: best a=1.3472 kappa=0.4787 D=3.590e-02
+==> E=0.0500: deformation-optimal a=1.0302 kappa=0.8540 (eps=0.0577) D=1.650e-02 | potential-fit member D=1.781e-02 (a=1.0782, kappa=0.7641)
+E=0.0833 eps=0.0796: best a=0.9244 kappa=1.0347 D=3.682e-02
+E=0.0833 eps=0.0995: best a=1.0213 kappa=0.8222 D=3.077e-02
+E=0.0833 eps=0.1195: best a=1.1072 kappa=0.6817 D=3.044e-02
+E=0.0833 eps=0.1327: best a=1.1601 kappa=0.6122 D=3.247e-02
+E=0.0833 eps=0.1526: best a=1.2339 kappa=0.5312 D=3.680e-02
+E=0.0833 eps=0.1792: best a=1.3242 kappa=0.4520 D=4.312e-02
+E=0.0833 eps=0.2124: best a=1.4265 kappa=0.3813 D=5.058e-02
+==> E=0.0833: deformation-optimal a=1.1072 kappa=0.6817 (eps=0.1195) D=3.044e-02 | potential-fit member D=3.517e-02 (a=1.1482, kappa=0.6038)
+E=0.1050 eps=0.1198: best a=0.9872 kappa=0.8629 D=4.250e-02
+E=0.1050 eps=0.1497: best a=1.0868 kappa=0.6852 D=3.974e-02
+E=0.1050 eps=0.1796: best a=1.1749 kappa=0.5680 D=4.185e-02
+E=0.1050 eps=0.1996: best a=1.2287 kappa=0.5101 D=4.446e-02
+E=0.1050 eps=0.2295: best a=1.3038 kappa=0.4427 D=4.894e-02
+E=0.1050 eps=0.2695: best a=1.3950 kappa=0.3765 D=5.492e-02
+E=0.1050 eps=0.3194: best a=1.4973 kappa=0.3174 D=6.172e-02
+==> E=0.1050: deformation-optimal a=1.0868 kappa=0.6852 (eps=0.1497) D=3.974e-02 | potential-fit member D=5.049e-02 (a=1.2066, kappa=0.4974)
+E=0.1250 eps=0.1744: best a=1.0625 kappa=0.7014 D=4.969e-02
+E=0.1250 eps=0.2180: best a=1.1659 kappa=0.5570 D=5.061e-02
+E=0.1250 eps=0.2616: best a=1.2569 kappa=0.4621 D=5.437e-02
+E=0.1250 eps=0.2907: best a=1.3123 kappa=0.4151 D=5.734e-02
+E=0.1250 eps=0.3343: best a=1.3893 kappa=0.3604 D=6.184e-02
+E=0.1250 eps=0.3924: best a=1.4815 kappa=0.3064 D=6.745e-02
+E=0.1250 eps=0.4651: best a=1.5848 kappa=0.2583 D=7.361e-02
+==> E=0.1250: deformation-optimal a=1.0625 kappa=0.7014 (eps=0.1744) D=4.969e-02 | potential-fit member D=6.944e-02 (a=1.2735, kappa=0.3981)
+E=0.1450 eps=0.2617: best a=1.1654 kappa=0.5389 D=6.054e-02
+E=0.1450 eps=0.3271: best a=1.2743 kappa=0.4286 D=6.446e-02
+E=0.1450 eps=0.3925: best a=1.3695 kappa=0.3559 D=6.921e-02
+E=0.1450 eps=0.4361: best a=1.4272 kappa=0.3199 D=7.233e-02
+E=0.1450 eps=0.5015: best a=1.5065 kappa=0.2777 D=7.673e-02
+E=0.1450 eps=0.5888: best a=1.6014 kappa=0.2362 D=8.181e-02
+E=0.1450 eps=0.6978: best a=1.7065 kappa=0.1990 D=8.726e-02
+==> E=0.1450: deformation-optimal a=1.1654 kappa=0.5389 (eps=0.2617) D=6.054e-02 | potential-fit member D=9.760e-02 (a=1.3567, kappa=0.2982)
+E=0.1630 eps=0.3765: best a=1.2687 kappa=0.4194 D=7.320e-02
+E=0.1630 eps=0.4707: best a=1.3827 kappa=0.3340 D=7.830e-02
+E=0.1630 eps=0.5648: best a=1.4815 kappa=0.2776 D=8.320e-02
+E=0.1630 eps=0.6276: best a=1.5412 kappa=0.2495 D=8.616e-02
+E=0.1630 eps=0.7217: best a=1.6225 kappa=0.2166 D=9.017e-02
+E=0.1630 eps=0.8472: best a=1.7196 kappa=0.1843 D=9.478e-02
+E=0.1630 eps=1.0041: best a=1.8269 kappa=0.1553 D=9.965e-02
+==> E=0.1630: deformation-optimal a=1.2687 kappa=0.4194 (eps=0.3765) D=7.320e-02 | potential-fit member D=1.471e-01 (a=1.4096, kappa=0.2208)

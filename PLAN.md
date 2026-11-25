@@ -282,7 +282,51 @@ enough when Δ shifts the slow twist by ~100%.
   (same shape as HH, different strength), *not* for truncations at high E (shape changes; escape channels only for
   N=5; the truncation points are also at much higher E, a confound): distance from Toda alone does not set the chaos.
   Explanation (polar expansion): Toda = r²/2 + (1/3)r³ sin3θ + r⁴/2 + (1/3)r⁵ sin3θ + (2/9 r⁶ − (1/45) r⁶ cos6θ) + …;
-  δ lumps central content (adds twist, suppresses chaos) with anisotropic content (drives it). → harmonic channels below.
+  δ lumps central content (adds twist, suppresses chaos) with anisotropic content (drives it).
+- **Angular channels of Δ** (`todahh/harmonics.py`, `scripts/harmonic_channels.py`, `figures/harmonic_channels*.png`,
+  `docs/sections/harmonics.md`). Exact split by Jacobi–Anger: Φ_T = (I₀(4r)−1)/8 + (I₃(4r)/4) sin3θ + Σ_{m≥2}…;
+  Δ = D₀ (central, −r⁴/2−…) + D₃ (sin3θ, −r⁵/3…) + D₆₊ (cos6θ+, +r⁶/45…); Φ = Φ_T + λ₀D₀ + λ₃D₃ + λ₆D₆₊.
+  Chaotic fraction (HH = 0.6% / 57% / 82% at E = 1/12 / 0.125 / 0.15):
+  · HH with λ₀ ≤ 0.75 (≥25% of Toda's central part restored): **0 at all three E**. Toda's confinement + HH's
+    anisotropy (0,1,1) shows no chaos up to E = 0.15.
+  · Toda + λ₃D₃ or + λ₆D₆₊ alone: 0 at every λ, E. Toda + λ₀D₀: 14% (λ₀=0.75, E=1/12), 32% (0.5, 0.125), then unbound.
+  · HH with Toda's sin3θ part partly restored: more chaos (0.6% → 8% → 30% → 58% for λ₃ = 1 → 0.25 at E=1/12), unbound
+    above E ≈ 0.08–0.12.
+  · Removing D₆₊ from HH: 57% → 40% (0.125), 82% → 69% (0.15): secondary.
+  (First reading, "Toda's central part adds twist that detunes resonances", was tested and is WRONG in direction — next item.)
+- **Twist test** (`scripts/twist_test.py`, `figures/twist_test.png`, `docs/sections/twist.md`; 96 potential×E pairs).
+  Span of section rotation numbers ρ_loop (loop-orbit residue) vs chaos: no chaos > 1e-3 anywhere with ρ_loop < 0.19,
+  > 9% everywhere with ρ_loop > 0.27; in between anisotropy strength decides. Chaos-free potentials have the SMALL span
+  (Toda 0.08–0.13; Toda central + HH anisotropy 0.05), HH the large one (0.198 at 1/12, 0.325 at 0.125). Toda's r⁴/2
+  cancels most of the cubic-induced precession (c₄/c₃² = 4.5 in Toda, 0 in HH): narrow frequency range → only weak
+  high-order resonances. HH + βr⁴/2: ρ_loop 0.325 → 0.069 for β 0 → 1 (E=0.125).
+- **Twist-corrected integrable reference.** Potential level impossible within the Toda family: rescaled Toda
+  Φ_T(ax)/a² keeps c₄/c₃² = 4.5; matching HH's ρ_loop needs a² ≈ 4 (E=1/12) … 11 (0.125), i.e. 2–3.4× HH's anisotropy
+  (`results/toda_loop_highE.txt`). Action level: H_ref = H_T + h₀ + H̄₂, H̄₂ = −½Σ k·∂_J(|h_k|²/k·Ω) (second-order
+  average; `scripts/second_order.py`). Loop ρ errors halved: −13% → −5% (1/12), −25% → −14% (0.125), −36% → −25% (0.145);
+  1/5 chain predicted at y = 0.150 (was 0.228; HH 0.066) at E=0.105. Stable-triple libration NOT fixed: G changes
+  3–7%, ρ 0.087 vs HH 0.135 (1/12). Ratio HH/prediction → 1 as E → 0 (error ∝ E): missing piece is the second-order
+  RESONANT normal form (corrections to h_(0,3) from h_k h_k' with k+k' = (0,3)). Next step.
+
+## Better integrable starting point (`docs/sections/better_reference.md`)
+
+- **Integrable candidates.** Only the A₂ Toda family κΦ_T(a·x) has HH's 1:1 linear structure. The rank-2 affine Todas C₂⁽¹⁾,
+  D₃⁽²⁾, A₄⁽²⁾, G₂⁽¹⁾, D₄⁽³⁾ (folding higher-dim lattices; `affine_toda_fit.py`) have frequency ratios 1.41–1.93 and
+  best-fit mismatch 13–18% of E (A₂: 2–6%).
+- **Structural member** (`toda_family_fit.py`, `structural_toda.py`): fit κΦ_T(a·x) to HH over the allowed region
+  (a = 1.04 … 1.36, κ = 0.86 … 0.30 for E = 0.03 … 0.145; mismatch 3.6–3.8× below Toda). First-order errors at
+  E = 1/12 / 0.105 / 0.125: loop ρ −2.3 / −3.6 / −5.9% (Toda −13/−18/−25%, oscillator N=10 −0.8/−2.3/−5.7%); stable triple R
+  −25/−34/−42% (Toda −61/−71/−77%, N=10 −3/−9/−16%); unstable +6/+14/+28%; 1/5 chain width +32/−19% (Toda −86/−84%).
+- **Frequency-fitted H₀** (HH's measured frequencies, `fitted_reference.py`): barely helps (stable R −58% at 1/12).
+- **Deformation-optimal member** (option C, `deformation_fit.py`): smaller J'−J but WORSE predictions than the
+  structural member. The potential-fit criterion wins.
+- **Chaos onset** (`chirikov_overlap.py`): structural member s = 2/3 at E = 0.099, s = 1 at 0.110 (all resonances);
+  0.111 / 0.135 (triple + 1/5 only). HH: 10% / 30% / 50% chaotic at 0.100 / 0.113 / 0.122. Toda: s = 2/3 only at 0.135;
+  oscillator: never.
+- **Second-order resonant** (`second_order_resonant.py`): Toda |h₀₃| × 1.22 … 1.69 (E = 0.03 … 0.125), matching the
+  ν·δp = 4|h| estimate from HH's island (1.21, 1.75). Structural member +4–9% only; at 2nd order R_s/R_u at 1/12 =
+  0.140/−0.150 (HH 0.170/−0.130). HH's stable/unstable asymmetry (1.3–1.5) is beyond any pendulum model: second order gives
+  |h₀₆|/|h₀₃| ≤ 1% (≈ 4.5% needed). The oscillator normal form keeps the edge on triple stability and period.
 - **Stickiness rise at E=0.163** (`scripts/sticky_attribution.py`): not the stable triple orbit (its islands are
   gone by 0.145). Both loop orbits (the y>0 one and its time-reversed partner, the y<0 crescent) period-double at
   E≈0.147; their islands become period-2 pairs. Sticky time in loop islands 0.031 → 0.048, partner 0.016 → 0.055

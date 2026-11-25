@@ -1,0 +1,59 @@
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:52: RuntimeWarning: invalid value encountered in multiply
+  dJ1 = np.where(K1 != 0, K1 * w, 0).sum().real
+C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\toda_first_order.py:53: RuntimeWarning: invalid value encountered in multiply
+  dJ2 = np.where(K2 != 0, K2 * w, 0).sum().real
+E=0.0833: 2067/2145 nodes ok
+E=0.1050: 2067/2107 nodes ok
+E=0.1250: 2067/2107 nodes ok

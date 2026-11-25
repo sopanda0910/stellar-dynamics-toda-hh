@@ -10,7 +10,9 @@ Each node builds an exact Toda torus (todahh.toda_torus.TodaTorus) and its
 Fourier coefficients h_k (scripts/toda_first_order.py).  Columns of v / tv:
 J1 J2 dJ1 dJ2 Om1 Om2 I E_T h0 min|k.Om|(k1!=0); J1' = J1 + dJ1.
 
-Usage:  python scripts/toda_section_nodes.py [nproc]   (multiprocessing pool, default 10)
+Usage:  python scripts/toda_section_nodes.py [nproc] [--struct]
+        (--struct: reference = structurally fitted Toda member, writes results/toda_nodes_struct_E*.npz)
+          (multiprocessing pool, default 10)
 Runtime: ~54 min for all five energies (process pool) -- the outputs are cached;
 do not recompute unless the node grid or first_order() changes.
 
@@ -58,23 +60,29 @@ def nodes(E):
     return np.array(pts), np.array(test)
 
 
+STRUCT = "--struct" in sys.argv
+FIT = {round(r[0], 5): (r[1], r[2]) for r in np.loadtxt(ROOT / "results" / "toda_family_fit.txt")}
+
+
 def work(args):
     E, y, py = args
     try:
-        r = first_order(hh_z(E, y, py))
+        r = first_order(hh_z(E, y, py), scale=FIT[round(E, 5)] if STRUCT else None)
         return [*r["J"], *r["dJ"], *r["Om"], r["I"], r["ET"], r["h0"], r["mind"]]
     except Exception:
         return [np.nan] * 10
 
 
 def main():
-    with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 10) as pool:
+    nproc = [int(x) for x in sys.argv[1:] if x.isdigit()]
+    tag = "toda_nodes_struct" if STRUCT else "toda_nodes"
+    with Pool(nproc[0] if nproc else 10) as pool:
         for E in ENERGIES:
             P, Q = nodes(E)
             allp = np.vstack([P, Q])
             out = np.array(pool.map(work, [(E, y, p) for y, p in allp], chunksize=4))
             n = len(P)
-            np.savez(ROOT / "results" / f"toda_nodes_E{E:.5f}.npz", y=P[:, 0], py=P[:, 1], v=out[:n],
+            np.savez(ROOT / "results" / f"{tag}_E{E:.5f}.npz", y=P[:, 0], py=P[:, 1], v=out[:n],
                      ty=Q[:, 0], tpy=Q[:, 1], tv=out[n:],
                      cols="J1 J2 dJ1 dJ2 Om1 Om2 I E_T h0 min|k.Om|(k1!=0)")
             print(f"E={E:.4f}: {np.isfinite(out[:n, 0]).sum()}/{n} nodes ok", flush=True)

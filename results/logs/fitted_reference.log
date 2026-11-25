@@ -1,0 +1,21 @@
+E=0.0300: 270 HH tori, fit rms: Omega_sum 2.1e-04, rho 3.7e-04 (median |.| 2.2e-04); a = [-0.  0.  0. -0. -0.  0.]
+   rho rms with a = 0 (Toda + h0 + H2): 8.4e-04
+   triple: toda1: G=40.4 rho=0.0199 R_s=0.0039 R_u=-0.0039 T=6.430 | toda2: G=41.4 rho=0.0202 R_s=0.0040 R_u=-0.0040 T=6.446 | fit: G=41.3 rho=0.0202 R_s=0.0040 R_u=-0.0040 T=6.449
+E=0.0500: 270 HH tori, fit rms: Omega_sum 2.8e-04, rho 6.0e-04 (median |.| 3.8e-04); a = [-2.e-05  5.e-05 -1.e-05 -0.e+00 -0.e+00  1.e-05]
+   rho rms with a = 0 (Toda + h0 + H2): 2.4e-03
+   triple: toda1: G=39.2 rho=0.0412 R_s=0.0166 R_u=-0.0168 T=6.514 | toda2: G=40.7 rho=0.0424 R_s=0.0177 R_u=-0.0179 T=6.559 | fit: G=40.0 rho=0.0421 R_s=0.0174 R_u=-0.0176 T=6.569
+E=0.0833: 270 HH tori, fit rms: Omega_sum 4.3e-03, rho 4.3e-03 (median |.| 6.4e-04); a = [-1.2e-04  3.1e-04 -8.0e-05 -4.0e-05 -2.0e-05  7.0e-05]
+   rho rms with a = 0 (Toda + h0 + H2): 9.7e-03
+   triple: toda1: G=36.9 rho=0.0824 R_s=0.0655 R_u=-0.0685 T=6.629 | toda2: G=39.1 rho=0.0869 R_s=0.0728 R_u=-0.0765 T=6.743 | fit: G=37.6 rho=0.0858 R_s=0.0709 R_u=-0.0744 T=6.783
+E=0.1050: 248 HH tori, fit rms: Omega_sum 3.9e-03, rho 4.0e-03 (median |.| 6.6e-04); a = [-7.0e-05  3.7e-04  3.0e-05 -1.0e-04 -1.0e-04  2.2e-04]
+   rho rms with a = 0 (Toda + h0 + H2): 2.1e-02
+   triple: toda1: G=35.5 rho=0.1108 R_s=0.1164 R_u=-0.1262 T=6.687 | toda2: G=37.8 rho=0.1188 R_s=0.1329 R_u=-0.1458 T=6.857 | fit: G=36.7 rho=0.1184 R_s=0.1321 R_u=-0.1449 T=6.932
+   1/5 chain: toda1: u=0.951 rho=0.1996 G=99.98 gap=9.47e-04 | fit: u=0.791 rho=0.1997 G=132.86 gap=5.32e-03
+E=0.1250: 192 HH tori, fit rms: Omega_sum 3.1e-03, rho 3.2e-03 (median |.| 1.0e-03); a = [ 0.00043 -0.00038  0.00071 -0.00019 -0.00049  0.00074]
+   rho rms with a = 0 (Toda + h0 + H2): 4.3e-02
+   triple: toda1: G=34.1 rho=0.1373 R_s=0.1747 R_u=-0.1977 T=6.729 | toda2: G=36.5 rho=0.1491 R_s=0.2038 R_u=-0.2359 T=6.954 | fit: G=36.4 rho=0.1512 R_s=0.2093 R_u=-0.2433 T=7.056
+   1/5 chain: toda1: u=0.827 rho=0.1997 G=95.66 gap=5.04e-03 | fit: u=0.679 rho=0.1998 G=128.05 gap=1.19e-02
+E=0.1450: 175 HH tori, fit rms: Omega_sum 2.2e-03, rho 1.4e-01 (median |.| 5.1e-03); a = [ 0.00226 -0.00335  0.00286 -0.00018 -0.00155  0.00183]
+   rho rms with a = 0 (Toda + h0 + H2): 1.3e-01
+   triple: toda1: G=32.8 rho=0.1634 R_s=0.2411 R_u=-0.2873 T=6.761 | toda2: G=35.2 rho=0.1797 R_s=0.2862 R_u=-0.3540 T=7.043 | fit: G=38.3 rho=0.1897 R_s=0.3152 R_u=-0.3995 T=7.120
+   1/5 chain: toda1: u=0.739 rho=0.1997 G=91.55 gap=1.04e-02 | fit: u=0.600 rho=0.1997 G=114.96 gap=1.92e-02

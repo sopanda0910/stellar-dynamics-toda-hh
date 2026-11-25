@@ -122,18 +122,20 @@ def plot():
         return get[(round(E, 5), tuple(float(q) for q in v))]
 
     fig, ax = plt.subplots(2, 3, figsize=(15, 8.6), sharey=True)
+    elab = {1 / 12: "E = 1/12", 0.125: "E = 0.125", 0.15: "E = 0.15"}
+    mk = dict(zip(ENERGIES, ["o", "s", "^"]))
     for c in range(3):
-        for E in ENERGIES:
+        for k, E in enumerate(ENERGIES):
             col = ps.energy_color(E)
             la = [0.0] + LAM_ON
-            fa = [g(E, (0, 0, 0))["chaotic"]] + [g(E, vec("on", c, l))["chaotic"] for l in LAM_ON]
-            ax[0, c].plot(la, fa, "o-", color=col, label=f"E = {E:.4g}")
+            ra = [g(E, (0, 0, 0))] + [g(E, vec("on", c, l)) for l in LAM_ON]
             lb = LAM_OFF + [1.0]
             rb = [g(E, vec("off", c, l)) for l in LAM_OFF] + [g(E, (1, 1, 1))]
-            ax[1, c].plot(lb, [r["chaotic"] for r in rb], "o-", color=col, label=f"E = {E:.4g}")
-            bad = [l for l, r in zip(lb, rb) if not np.isfinite(r["chaotic"])]
-            if bad:
-                ax[1, c].plot(bad, [0.0] * len(bad), "x", color=col, ms=9, mew=2)
+            for row, (ls_, rs) in enumerate([(la, ra), (lb, rb)]):
+                ax[row, c].plot(ls_, [r["chaotic"] for r in rs], "-", marker=mk[E], color=col, label=elab[E])
+                bad = [l for l, r in zip(ls_, rs) if not np.isfinite(r["chaotic"])]
+                if bad:   # unbound: stagger the x marks so the energies stay distinguishable
+                    ax[row, c].plot(bad, [-0.03 * (k + 1)] * len(bad), "x", color=col, ms=8, mew=2)
         ax[0, c].set(title=f"Toda + λ × ({CH_LONG[c]}) only",
                      xlabel="strength λ of this part  (0 = pure Toda)")
         ax[1, c].set(title=f"HH with its {CH_LONG[c]} scaled by λ",
@@ -142,21 +144,31 @@ def plot():
                       bbox=dict(fc="w", ec="0.7", alpha=0.9))
     for a in ax[:, 0]:
         a.set_ylabel("chaotic fraction of the section\n(SALI < 10⁻⁸ by t = 3000)")
-    ax[1, 1].text(0.5, 0.6, "×: potential unbound at this E\n(escape saddle below E), not computed",
-                  transform=ax[1, 1].transAxes, ha="center", fontsize=8.5, color="0.3")
+    for a in (ax[0, 0], ax[1, 1]):
+        a.text(0.5, 0.45, "×: potential unbound at this E\n(escape saddle below E), not computed",
+               transform=a.transAxes, ha="center", fontsize=8.5, color="0.3")
     for a in ax.ravel():
         a.legend(loc="center left", fontsize=8)
         a.set_xlim(-0.04, 1.04)
+        a.set_ylim(-0.12, 0.9)
+    ax[1, 2].legend(loc="center right", bbox_to_anchor=(1.0, 0.3), fontsize=8)
     fig.suptitle("Which angular part of Δ = Φ_HH − Φ_Toda makes HH chaotic?   "
                  "Φ = Φ_Toda + λ₀D₀ + λ₃D₃ + λ₆D₆₊\n"
                  "top: switch one part on in Toda;   bottom: switch one part off in HH")
     fig.tight_layout()
     fig.savefig(ROOT / "figures" / "harmonic_channels.png")
 
-    show = [("Toda", (0, 0, 0))] + [(f"Toda + {CH_LONG[c]}", vec("on", c, 1.0)) for c in range(3)] + \
-           [(f"HH − {CH_LONG[c]}", vec("off", c, 0.0)) for c in range(3)] + [("HH", (1, 1, 1))]
-    fig, ax = plt.subplots(len(ENERGIES), len(show), figsize=(2.3 * len(show) + 1.5, 2.6 * len(ENERGIES)),
-                           squeeze=False)
+    # columns (HH with Toda's sin3θ part, and Toda + the full central part, are unbound at
+    # every E shown, so the bounded half-way potential Toda + D0/2 is shown instead)
+    show = [("Toda", (0, 0, 0)),
+            ("Toda + ½ central part\n(Toda's anisotropy,\nweakened confinement)", (0.5, 0, 0)),
+            ("Toda + sin 3θ part", (0, 1, 0)),
+            ("Toda + cos 6θ+ part", (0, 0, 1)),
+            ("HH − central part\n(Toda's confinement,\nHH's anisotropy)", (0, 1, 1)),
+            ("HH − cos 6θ+ part", (1, 1, 0)),
+            ("HH", (1, 1, 1))]
+    fig, ax = plt.subplots(len(ENERGIES), len(show), figsize=(2.15 * len(show) + 1.6, 2.35 * len(ENERGIES) + 1.4),
+                           squeeze=False, layout="constrained")
     im = None
     for i, E in enumerate(ENERGIES):
         for j, (lab, v) in enumerate(show):
@@ -164,22 +176,29 @@ def plot():
             a.grid(False)
             r = g(E, v)
             if not np.isfinite(r["chaotic"]):
-                a.text(0.5, 0.5, f"unbound\n(escape at E = {r['esc']:.3f})", ha="center", va="center",
-                       transform=a.transAxes, fontsize=8)
+                a.text(0.5, 0.5, f"unbound at this E\n(escape saddle\nat E = {r['esc']:.3f})", ha="center",
+                       va="center", transform=a.transAxes, fontsize=8)
                 a.set_xticks([]); a.set_yticks([])
-                ttl = lab
+                txt = "—"
             else:
                 v = tuple(float(q) for q in v)
                 im = ps.sali_image(a, chaos_map_cached(E, pot=pot(v), n=N_MAP, t_end=T_MAP))
-                ttl = f"{lab}\nchaotic {r['chaotic']:.1%}"
-            a.set_title(ttl, fontsize=8)
+                txt = f"{r['chaotic']:.1%} chaotic"
+                a.text(0.03, 0.97, txt, transform=a.transAxes, va="top", fontsize=7.5,
+                       bbox=dict(fc="w", ec="none", alpha=0.8, pad=1.5))
+                if j:
+                    a.set_yticklabels([])
+            if i == 0:
+                a.set_title(lab, fontsize=8.5)
             if i == len(ENERGIES) - 1:
                 a.set_xlabel("y", fontsize=9)
             if j == 0:
-                a.set_ylabel(f"E = {E:.4g}\n{ps.SECTION_PY}")
-    ps.sali_colorbar(fig, im, ax, shrink=0.8, pad=0.01)
-    fig.suptitle("Poincaré sections x = 0 (axes y, p_y) coloured by log₁₀ SALI: dark = chaotic, light = regular.\n"
-                 "Columns: Toda | Toda plus one part of Δ | HH minus one part of Δ | HH")
+                a.set_ylabel(f"E = {elab[E][4:]}\n{ps.SECTION_PY}")
+    ps.sali_colorbar(fig, im, ax, shrink=0.7)
+    fig.suptitle("Poincaré sections x = 0, p_x > 0 (horizontal y, vertical p_y), coloured by log₁₀ SALI: "
+                 "black/purple = chaotic, cream = regular.\n"
+                 "HH's chaos disappears when its central part is replaced by Toda's (5th column), "
+                 "and appears in Toda when Toda's confinement is weakened (2nd column).")
     fig.savefig(ROOT / "figures" / "harmonic_channels_maps.png")
 
 

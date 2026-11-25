@@ -1,0 +1,42 @@
+row E=0.0300 E_T=0.03213 done
+row E=0.0300 E_T=0.03405 done
+row E=0.0300 E_T=0.03693 done
+row E=0.0300 E_T=0.03309 done
+row E=0.0500 E_T=0.05717 done
+row E=0.0500 E_T=0.05942 done
+row E=0.0500 E_T=0.05492 done
+row E=0.0300 E_T=0.03501 done
+row E=0.0500 E_T=0.05829 done
+row E=0.0500 E_T=0.06054 done
+row E=0.0300 E_T=0.03597 done
+row E=0.0500 E_T=0.05604 done
+row E=0.0833 E_T=0.11358 done
+row E=0.0833 E_T=0.11828 done
+row E=0.0833 E_T=0.11593 done
+row E=0.1050 E_T=0.14528 done
+row E=0.0833 E_T=0.12532 done
+row E=0.1050 E_T=0.14822 done
+row E=0.1050 E_T=0.15705 done
+row E=0.1050 E_T=0.15116 done
+row E=0.1050 E_T=0.14233 done
+row E=0.1050 E_T=0.15410 done
+row E=0.0833 E_T=0.12062 done
+row E=0.1250 E_T=0.16585 done
+row E=0.0833 E_T=0.12297 done
+row E=0.1250 E_T=0.16927 done
+row E=0.1250 E_T=0.17269 done
+row E=0.1250 E_T=0.17611 done
+row E=0.1250 E_T=0.17953 done
+row E=0.1250 E_T=0.18295 done
+row E=0.1450 E_T=0.26942 done
+row E=0.1450 E_T=0.26425 done
+row E=0.1450 E_T=0.24876 done
+row E=0.1450 E_T=0.25909 done
+row E=0.1450 E_T=0.27458 done
+row E=0.1450 E_T=0.25392 done
+E=0.0300 (a=1.045, kappa=0.860): loop rho 0th nan 1st 0.0689 2nd 0.0691 | triple 1st: rho=0.0223 R_s=0.0049 R_u=-0.0049; 2nd: R_s=0.0049 | T_stab=6.444 | 1/5 gap nan
+E=0.0500 (a=1.030, kappa=0.854): loop rho 0th nan 1st 0.1138 2nd 0.1150 | triple 1st: rho=0.0470 R_s=0.0216 R_u=-0.0219; 2nd: R_s=0.0218 | T_stab=6.552 | 1/5 gap nan
+E=0.0833 (a=1.107, kappa=0.682): loop rho 0th nan 1st 0.1894 2nd 0.1940 | triple 1st: rho=0.1078 R_s=0.1103 R_u=-0.1191; 2nd: R_s=0.1144 | T_stab=6.728 | 1/5 gap nan
+E=0.1050 (a=1.087, kappa=0.685): loop rho 0th nan 1st 0.2376 2nd 0.2482 | triple 1st: rho=0.1463 R_s=0.1969 R_u=-0.2267; 2nd: R_s=0.2042 | T_stab=6.835 | 1/5 gap 5.00e-03
+E=0.1250 (a=1.062, kappa=0.701): loop rho 0th nan 1st 0.2807 2nd 0.3003 | triple 1st: rho=0.1815 R_s=0.2915 R_u=-0.3621; 2nd: R_s=0.3056 | T_stab=6.926 | 1/5 gap 1.27e-02
+E=0.1450 (a=1.165, kappa=0.539): loop rho 0th nan 1st 0.3313 2nd 0.3585 | triple 1st: rho=0.2395 R_s=0.4670 R_u=-0.6813; 2nd: R_s=0.4956 | T_stab=6.993 | 1/5 gap 2.83e-02

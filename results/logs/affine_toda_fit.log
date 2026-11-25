@@ -1,0 +1,30 @@
+A2(1): n=[1. 1. 1.], |alpha| ratios [1. 1. 1.], angles [120. 120. 120.], small-oscillation frequency ratio 1.000
+   E=0.0300: rms mismatch/E = 0.0050  (a=4.176, phi=21.6 deg, b=(+0.000,-0.000))
+   E=0.0833: rms mismatch/E = 0.0179  (a=4.590, phi=261.6 deg, b=(-0.000,-0.000))
+   E=0.1250: rms mismatch/E = 0.0364  (a=5.094, phi=261.6 deg, b=(+0.000,+0.000))
+   E=0.1500: rms mismatch/E = 0.0579  (a=5.513, phi=21.6 deg, b=(-0.000,-0.000))
+D3(2): n=[1. 1. 1.], |alpha| ratios [1.    1.414 1.   ], angles [135. 135.  90.], small-oscillation frequency ratio 1.732
+   E=0.0300: rms mismatch/E = 0.1671  (a=2.738, phi=121.2 deg, b=(-0.001,+0.003))
+   E=0.0833: rms mismatch/E = 0.1692  (a=2.508, phi=0.0 deg, b=(-0.000,-0.003))
+   E=0.1250: rms mismatch/E = 0.1723  (a=2.217, phi=119.8 deg, b=(+0.003,-0.004))
+   E=0.1500: rms mismatch/E = 0.1751  (a=2.027, phi=240.1 deg, b=(-0.011,-0.008))
+C2(1): n=[1. 2. 1.], |alpha| ratios [1.414 1.    1.414], angles [135. 135.  90.], small-oscillation frequency ratio 1.414
+   E=0.0300: rms mismatch/E = 0.1289  (a=1.840, phi=302.3 deg, b=(+0.007,-0.003))
+   E=0.0833: rms mismatch/E = 0.1406  (a=1.539, phi=180.0 deg, b=(-0.000,+0.023))
+   E=0.1250: rms mismatch/E = 0.1516  (a=1.174, phi=299.3 deg, b=(+0.031,-0.020))
+   E=0.1500: rms mismatch/E = 0.1599  (a=0.929, phi=299.2 deg, b=(+0.040,-0.027))
+A4(2): n=[1. 2. 2.], |alpha| ratios [2.    1.414 1.   ], angles [135. 135.  90.], small-oscillation frequency ratio 1.618
+   E=0.0300: rms mismatch/E = 0.1558  (a=3.649, phi=342.3 deg, b=(+0.000,-0.003))
+   E=0.0833: rms mismatch/E = 0.1595  (a=3.537, phi=344.8 deg, b=(+0.005,-0.001))
+   E=0.1250: rms mismatch/E = 0.1642  (a=3.198, phi=105.3 deg, b=(-0.004,-0.023))
+   E=0.1500: rms mismatch/E = 0.1685  (a=2.924, phi=105.6 deg, b=(-0.003,-0.046))
+G2(1): n=[1. 2. 3.], |alpha| ratios [1.732 1.732 1.   ], angles [120. 150.  90.], small-oscillation frequency ratio 1.732
+   E=0.0300: rms mismatch/E = 0.1632  (a=6.587, phi=332.4 deg, b=(+0.002,+0.017))
+   E=0.0833: rms mismatch/E = 0.1617  (a=5.410, phi=209.3 deg, b=(-0.032,-0.010))
+   E=0.1250: rms mismatch/E = 0.1625  (a=4.973, phi=87.8 deg, b=(+0.029,-0.036))
+   E=0.1500: rms mismatch/E = 0.1653  (a=4.638, phi=87.0 deg, b=(+0.030,-0.051))
+D4(3): n=[1. 2. 1.], |alpha| ratios [1.    1.    1.732], angles [120. 150.  90.], small-oscillation frequency ratio 1.932
+   E=0.0300: rms mismatch/E = 0.1780  (a=5.366, phi=51.5 deg, b=(-0.021,+0.053))
+   E=0.0833: rms mismatch/E = 0.1791  (a=3.024, phi=174.8 deg, b=(+0.083,-0.008))
+   E=0.1250: rms mismatch/E = 0.1812  (a=2.217, phi=295.5 deg, b=(-0.046,-0.083))
+   E=0.1500: rms mismatch/E = 0.1835  (a=1.824, phi=56.5 deg, b=(-0.056,+0.075))

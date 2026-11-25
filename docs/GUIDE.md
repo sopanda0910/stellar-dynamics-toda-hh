@@ -20,6 +20,8 @@ Each part of the work has a detailed section document: physics, method and param
 | [sections/head_to_head.md](sections/head_to_head.md) | **the main question**: Toda vs harmonic-oscillator (Birkhoff–Gustavson) perturbation theory |
 | [sections/toda_to_hh.md](sections/toda_to_hh.md) | how chaos grows along paths from Toda to HH; truncating Toda's Taylor series |
 | [sections/harmonics.md](sections/harmonics.md) | which angular part of HH − Toda makes HH chaotic |
+| [sections/twist.md](sections/twist.md) | what decides the chaos (frequency span vs twist vs amplitude), and a twist-corrected integrable reference |
+| [sections/better_reference.md](sections/better_reference.md) | **a better integrable starting point**: structurally fitted Toda member, other integrable Toda systems, chaos-onset prediction, second-order resonant theory |
 | [sections/stickiness.md](sections/stickiness.md) | stickiness, Poisson statistics of the chaotic sea, real-space orbits |
 
 `PLAN.md` (project root) is the running lab notebook. It records results in the order they were obtained.
@@ -57,9 +59,10 @@ Toda is *integrable*: Hénon found its second integral $I$. Its Taylor series re
   The reason: Δ changes Toda's slow frequency by order 100%. The first-order twist $G$ is ~45% correction, so first order is not converged, and a second-order Toda theory would be needed for a fair contest with N = 8–10.
 - **Where the chaos comes from.**
   - Δ is mostly **central**: $-r^4/2-\dots$, 90–96% of $|\Delta|$.
-  - Toda's own central confinement ($I_0(4r)/8$, exponentially stiff) is what keeps Toda's strong anisotropy harmless.
-  - HH is chaotic because it keeps the $\sin3\theta$ anisotropy but loses the $r^4/2$ confinement that Toda pairs with it.
+  - Toda's quartic term cancels most of the precession that its cubic anisotropy causes. Its tori span only a narrow range of rotation numbers, too narrow for strong low-order resonances.
+  - HH keeps the anisotropy but loses that $r^4/2$, so its rotation numbers reach the 1/5–1/3 resonances, which overlap ([twist](sections/twist.md)).
   - Restoring just 20–40% of Toda's quartic term removes HH's chaos at $E=0.125$.
+  - Replacing a quarter of HH's central part by Toda's removes all detectable chaos even at $E=0.15$, where HH is 82% chaotic. Changing only the anisotropic parts of Δ never creates chaos in Toda.
   - Truncating Toda at order 4 ($\Phi_{HH}+r^4/2$, which is central at both small and large r) gives no chaos at any energy tested, up to $E=1$.
 
 ---
@@ -152,7 +155,24 @@ So a single "distance from Toda" lumps a stabilising part with a destabilising p
      - odd N are unbounded (escape saddles);
      - even N ≥ 6 end in an anisotropic $\cos6\theta$ term.
    - **Fractional order.** Adding 10/20/40% of the quartic term to HH cuts its chaos at E = 0.125 from 57% to 16% / 1% / 0.
-6. **Which angular part of Δ makes HH chaotic** ([harmonics](sections/harmonics.md)). Δ is split exactly into its central part, its $\sin3\theta$ part and its higher harmonics, and each is switched on in Toda or off in HH.
+6. **Which angular part of Δ makes HH chaotic** ([harmonics](sections/harmonics.md)). Δ is split exactly into its central part, its $\sin3\theta$ part and its higher harmonics, and each is switched on in Toda or off in HH. Results:
+   - **The central part decides.** Toda's confinement with HH's anisotropy shows no chaos up to E = 0.15.
+   - **Weakening Toda's confinement creates chaos**: 14–32%, then the potential becomes unbound.
+   - **The anisotropic parts alone do nothing** in Toda.
+   - **The 6-fold and higher harmonics are secondary**: removing them takes HH from 57% to 40% chaotic at E = 0.125.
+   
+8. **Why the central part matters, tested** ([twist](sections/twist.md)). My first reading ("Toda's central part adds twist that detunes resonances") was tested across 96 potentials × energies and is **wrong in direction**.
+   - Toda's $r^4/2$ *cancels* most of the precession that the cubic anisotropy induces ($c_4/c_3^2=4.5$ in Toda, 0 in HH). Toda's tori therefore span only a narrow range of rotation numbers (≤ 0.08–0.13), where only weak high-order resonances exist.
+   - HH's span reaches 1/5–1/3, where strong low-order chains overlap. No potential with a loop rotation number below 0.19 shows chaos above 10⁻³.
+   - Within the Toda family this cancellation cannot be undone: a rescaled Toda matching HH's frequencies would need 2–3.4× HH's anisotropy.
+   - The integrable fix lives in action space: $H_T+h_0+\bar H_2$ (Toda's Hamiltonian plus the first- and second-order averages of Δ) halves every frequency error.
+   - It does not fix the triple-orbit stability. That needs the second-order *resonant* normal form, done in step 9.
+9. **A better integrable starting point** ([better_reference](sections/better_reference.md)).
+   - **The usable family.** Among integrable potentials only the A₂ Toda family κΦ_T(a·x) has HH's 1:1 linear structure. All five other rank-2 affine Toda systems (obtained by folding higher-dimensional lattices) have frequency ratios 1.4–1.9 and miss HH by 13–18% of E.
+   - **The structural member.** Choosing the member that fits HH's potential over the allowed region, instead of matching Taylor coefficients, cuts Toda's first-order errors 3–6×. It matches the order-10 oscillator theory on frequencies, and gets the loop chains to 20–30%.
+   - **Chaos onset.** Through Chirikov overlap it predicts HH's chaos onset (E ≈ 0.10–0.11; measured 10–30% chaotic at 0.100–0.113), which neither plain Toda nor the oscillator theory can.
+   - **Second order.** Second-order resonant theory explains Toda's too-weak triple resonance (|h₀₃| × 1.2–1.7, matching an independent estimate from HH's island).
+   - **Where the oscillator still wins.** It keeps the edge on the triple orbits' stability, because HH's stable/unstable residue asymmetry (ratio 1.3–1.5) is beyond any pendulum model.
 7. **Stickiness and statistics of the sea** ([stickiness](sections/stickiness.md)).
    - Trapping times have power-law tails at all energies.
    - Counts per cell are Poisson in the bulk of the sea but over-dispersed at island edges.
@@ -191,6 +211,10 @@ Each figure is explained panel by panel in its section document.
 | `toda_to_hh_scaling.png` | `toda_to_hh.py` | Chaotic fraction, Lyapunov exponent, stickiness along both paths | toda_to_hh §4.2 |
 | `toda_to_hh_order.png` | `truncation_onset.py` | How many Toda terms suppress chaos; is chaos set by the distance from Toda? | toda_to_hh §4.3 |
 | `harmonic_channels.png`, `harmonic_channels_maps.png` | `harmonic_channels.py` | Which angular part of Δ makes HH chaotic? | harmonics |
+| `twist_test.png` | `twist_test.py` | Is chaos set by the span of rotation numbers, or by the size of the anisotropy? | twist §3 |
+| `second_order.png` | `second_order.py` | Does a twist-corrected integrable reference ($H_T+h_0+\bar H_2$) predict HH's frequencies and stability better? | twist §4 |
+| `reference_comparison.png` | `reference_comparison.py` | Which integrable starting point predicts HH best (loop rotation, triple residues and period, chain width)? | better_reference §4 |
+| `chirikov_overlap.png` | `chirikov_overlap.py` | Does each starting point predict the energy at which HH becomes chaotic? | better_reference §5 |
 | `stickiness.png`, `sticky_zones.png` | `stickiness.py` | Trapping-time statistics; where traps happen | stickiness §3 |
 | `sticky_attribution.png` | `sticky_attribution.py` | Which islands cause the E = 0.163 rise? | stickiness §4 |
 | `poisson_summary.png`, `poisson_maps.png` | `poisson_counts.py` | Are the sea's section counts Poisson? Where not? | stickiness §5 |
@@ -229,6 +253,8 @@ Interactive viewers:
 | `stability_compare.py`, `loop_chains.py` | `--plot` | tens of minutes (process pool) |
 | `toda_to_hh.py`, `truncation_onset.py` | `--plot-only` | ~1 h each (process pool) |
 | `harmonic_channels.py` | `--plot` | ~3 h (14 processes) |
+| `twist_test.py` | `--plot` | ~3 min (14 processes; needs the cached chaos maps) |
+| `second_order.py` | (always recomputes) | ~2 min (needs `results/resonance_rows.pkl`) |
 | `stickiness.py`, `poisson_counts.py`, `sticky_attribution.py` | default (< 1 min) | needs `make_data.py E` (~13 min per E) |
 | `orbit_gallery.py` | default | `--recompute` (~1 min per E) |
 
@@ -262,7 +288,7 @@ Interactive viewers:
 ## 7. Limitations to keep in mind
 
 - **Finite-time classification.** "Chaotic" means SALI < 10⁻⁸ by t = 3000 on a 100²–120² grid. Sticky orbits and thin layers are undercounted, and single-pixel differences (~10⁻⁴) are noise.
-- **First-order Toda theory only.** Several of its failures (stability, frequencies, loop chains) are what one expects from a non-converged twist. A second-order theory is the obvious next step and has not been done.
+- **Toda theory taken to first order, plus a second-order frequency correction only.** The second-order average $\bar H_2$ halves the frequency errors (loop rotation number, rotation profile, chain location). The second-order *resonant* terms (the correction to $h_{(0,3)}$ that sets the triple-orbit stability) have not been computed.
 - **The oscillator series is asymptotic.** N = 10 is worse than N = 8 above E ≈ 0.12 for some quantities, so "best oscillator order" depends on E and on the quantity.
 - **Stickiness statistics** rest on 16 long orbits per energy (±0.02 on fractions).
 - **The last point of the stable-triple family** (E = 0.1657) may have jumped to another branch; it is unverified.

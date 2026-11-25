@@ -71,8 +71,8 @@ class TodaNodes:
     grid of scripts/toda_section_nodes.py, C1 (Clough-Tocher) interpolation
     in (y, p_y). Interpolation error is measured on random off-node tori."""
 
-    def __init__(self, E, order):
-        d = np.load(ROOT / "results" / f"toda_nodes_E{E:.5f}.npz")
+    def __init__(self, E, order, tag="toda_nodes"):
+        d = np.load(ROOT / "results" / f"{tag}_E{E:.5f}.npz")
         v = d["v"]
         f = v[:, 0] + (v[:, 2] if order == 1 else 0)
         ok = np.isfinite(f)
@@ -92,8 +92,10 @@ def methods(E):
     m = {f"Gustavson order {N}": PolyEval(gustavson_integral(N)) for N in GUST_ORDERS}
     m["Toda, 0th order: J1"] = TodaNodes(E, 0)
     m["Toda, 1st order: J1'"] = TodaNodes(E, 1)
+    if (ROOT / "results" / f"toda_nodes_struct_E{E:.5f}.npz").exists():
+        m["structural Toda member, 1st order: J1'"] = TodaNodes(E, 1, tag="toda_nodes_struct")
     m["Hénon's I (raw)"] = henon_integral
-    for k in ("Toda, 0th order: J1", "Toda, 1st order: J1'"):
+    for k in [k for k in m if k.startswith(("Toda", "structural"))]:
         print(f"E={E:.4f} {k}: interpolation error / range: median {m[k].interp_err[0]:.1e}, "
               f"90% {m[k].interp_err[1]:.1e}", flush=True)
     return m

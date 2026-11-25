@@ -1,0 +1,56 @@
+row E=0.0300 E_T=0.03213 done
+row E=0.0300 E_T=0.03309 done
+row E=0.0300 E_T=0.03693 done
+row E=0.0300 E_T=0.03405 done
+row E=0.0300 E_T=0.03597 done
+row E=0.0300 E_T=0.03501 done
+row E=0.0500 E_T=0.06100 done
+row E=0.0500 E_T=0.06225 done
+row E=0.0500 E_T=0.06351 done
+row E=0.0500 E_T=0.06728 done
+row E=0.0500 E_T=0.06602 done
+row E=0.0500 E_T=0.06477 done
+row E=0.0833 E_T=0.12610 done
+row E=0.0833 E_T=0.12875 done
+row E=0.0833 E_T=0.13140 done
+row E=0.0833 E_T=0.13935 done
+row E=0.0833 E_T=0.13670 done
+row E=0.0833 E_T=0.13405 done
+row E=0.1050 E_T=0.18946 done
+row E=0.1050 E_T=0.19757 done
+row E=0.1050 E_T=0.20162 done
+row E=0.1050 E_T=0.19351 done
+row E=0.1050 E_T=0.20567 done
+row E=0.1050 E_T=0.20973 done
+row E=0.1250 E_T=0.27560 done
+row E=0.1250 E_T=0.28163 done
+row E=0.1250 E_T=0.28765 done
+row E=0.1250 E_T=0.29971 done
+row E=0.1250 E_T=0.30574 done
+row E=0.1450 E_T=0.41278 done
+row E=0.1450 E_T=0.42212 done
+row E=0.1450 E_T=0.43145 done
+row E=0.1450 E_T=0.44079 done
+row E=0.1450 E_T=0.45946 done
+row E=0.1450 E_T=0.45013 done
+row E=0.1250 E_T=0.29368 done
+E=0.0300 (a=1.044, kappa=0.859): loop rho 0th 0.0406 1st 0.0690 2nd 0.0691 | triple 1st: rho=0.0224 R_s=0.0049 R_u=-0.0049; 2nd: R_s=0.0049 | T_stab=6.445 | 1/5 gap nan
+E=0.0500 (a=1.078, kappa=0.764): loop rho 0th 0.0687 1st 0.1146 2nd 0.1151 | triple 1st: rho=0.0502 R_s=0.0246 R_u=-0.0251; 2nd: R_s=0.0247 | T_stab=6.557 | 1/5 gap nan
+E=0.0833 (a=1.148, kappa=0.604): loop rho 0th 0.1186 1st 0.1930 2nd 0.1950 | triple 1st: rho=0.1158 R_s=0.1265 R_u=-0.1382; 2nd: R_s=0.1281 | T_stab=6.750 | 1/5 gap nan
+Traceback (most recent call last):
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\structural_toda.py", line 126, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\structural_toda.py", line 108, in main
+    loop = [rho_loop(gl, E2, o) for o in (0, 1, 2)]
+            ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\second_order.py", line 143, in rho_loop
+    r = rho_profile(g, E, order, us)
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\second_order.py", line 136, in rho_profile
+    Om = g.freqs(g.ET_on(E, u, order), u, order)
+                 ~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\scripts\second_order.py", line 100, in ET_on
+    return brentq(f, self.ET[0], self.ET[-1], xtol=1e-14)
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Toda\.venv\Lib\site-packages\scipy\optimize\_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs
