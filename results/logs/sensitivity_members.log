@@ -1,0 +1,15 @@
+E=0.0833 da=+0.00 dk=+0.00: rms/E=0.0180 loop rho=0.1930 R_s=0.1265 R_u=-0.1382 T=6.750 gap15=nan s_max=0.00 s_main=0.39
+E=0.0833 da=+0.05 dk=+0.00: rms/E=0.0393 loop rho=0.1830 R_s=0.1132 R_u=-0.1225 T=6.670 gap15=nan s_max=0.00 s_main=0.36
+E=0.0833 da=-0.05 dk=+0.00: rms/E=0.0369 loop rho=0.2047 R_s=0.1415 R_u=-0.1563 T=6.814 gap15=nan s_max=0.00 s_main=0.41
+E=0.0833 da=+0.00 dk=+0.05: rms/E=0.0231 loop rho=0.1885 R_s=0.1160 R_u=-0.1257 T=6.719 gap15=nan s_max=0.00 s_main=0.37
+E=0.0833 da=+0.00 dk=-0.05: rms/E=0.0231 loop rho=0.1979 R_s=0.1384 R_u=-0.1525 T=6.780 gap15=nan s_max=0.00 s_main=0.40
+E=0.1050 da=+0.00 dk=+0.00: rms/E=0.0261 loop rho=0.2482 R_s=0.2639 R_u=-0.3204 T=6.880 gap15=8.65e-03 s_max=0.92 s_main=0.59
+E=0.1050 da=+0.05 dk=+0.00: rms/E=0.0453 loop rho=0.2341 R_s=0.2339 R_u=-0.2772 T=6.774 gap15=6.12e-03 s_max=0.86 s_main=0.55
+E=0.1050 da=-0.05 dk=+0.00: rms/E=0.0426 loop rho=0.2644 R_s=0.2982 R_u=-0.3726 T=6.972 gap15=1.13e-02 s_max=0.98 s_main=0.64
+E=0.1050 da=+0.00 dk=+0.05: rms/E=0.0298 loop rho=0.2422 R_s=0.2438 R_u=-0.2912 T=6.841 gap15=7.30e-03 s_max=0.88 s_main=0.57
+E=0.1050 da=+0.00 dk=-0.05: rms/E=0.0298 loop rho=0.2548 R_s=0.2863 R_u=-0.3542 T=6.919 gap15=1.02e-02 s_max=0.96 s_main=0.62
+E=0.1250 da=+0.00 dk=+0.00: rms/E=0.0363 loop rho=0.3056 R_s=0.4502 R_u=-0.6459 T=7.006 gap15=2.57e-02 s_max=1.25 s_main=0.84
+E=0.1250 da=+0.05 dk=+0.00: rms/E=0.0536 loop rho=0.2865 R_s=0.3980 R_u=-0.5432 T=6.873 gap15=2.17e-02 s_max=1.16 s_main=0.78
+E=0.1250 da=-0.05 dk=+0.00: rms/E=0.0507 loop rho=0.3274 R_s=0.5094 R_u=-0.7765 T=7.128 gap15=2.99e-02 s_max=1.36 s_main=0.92
+E=0.1250 da=+0.00 dk=+0.05: rms/E=0.0391 loop rho=0.2978 R_s=0.4203 R_u=-0.5858 T=6.960 gap15=2.32e-02 s_max=1.20 s_main=0.81
+E=0.1250 da=+0.00 dk=-0.05: rms/E=0.0391 loop rho=0.3141 R_s=0.4828 R_u=-0.7158 T=7.052 gap15=2.85e-02 s_max=1.31 s_main=0.89

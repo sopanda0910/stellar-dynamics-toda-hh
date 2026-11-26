@@ -1,0 +1,6 @@
+E=0.1000: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0352 (9 orbits), |drho/dr| = 0.627 -> chain width Delta_rho = 2.21e-02
+E=0.1050: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0440 (11 orbits), |drho/dr| = 0.840 -> chain width Delta_rho = 3.69e-02
+E=0.1100: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0572 (14 orbits), |drho/dr| = 0.852 -> chain width Delta_rho = 4.87e-02
+E=0.1150: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0666 (16 orbits), |drho/dr| = 0.826 -> chain width Delta_rho = 5.50e-02
+E=0.1200: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0679 (16 orbits), |drho/dr| = 0.855 -> chain width Delta_rho = 5.81e-02
+E=0.1250: widest 1/5 plateau on ray 160 deg: Delta_r = 0.0648 (15 orbits), |drho/dr| = 0.887 -> chain width Delta_rho = 5.75e-02

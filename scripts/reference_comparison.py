@@ -37,11 +37,10 @@ def collect():
     fam = R("periodic_families_hh.txt")
     f = lambda k, c: np.interp(EN, fam[fam[:, 0] == k][:, 1], fam[fam[:, 0] == k][:, c])
     lr = R("loop_rotation.txt")
-    lc = R("loop_chains.txt")
-    lc = lc[lc[:, 2] == -4]
-    gap_hh = np.interp(EN, lc[:, 0], lc[:, 10], left=np.nan, right=np.nan)
-    gap_hh[EN < 0.1] = np.nan
-    gap_hh[EN > 0.14] = np.nan            # at 0.145 the HH 'chain' is inside the chaotic sea
+    # HH 1/5 chain width measured through the island centres (scripts/chain_width_hh.py; the
+    # earlier p_y = 0 measure of scripts/loop_chains.py crosses the X points and underestimates it ~6x)
+    cw = R("chain_width_hh.txt")
+    gap_hh = np.interp(EN, cw[:, 0], cw[:, 4], left=np.nan, right=np.nan)
     D = {"HH": dict(loop=lr[:, 1], Rs=f(2, 5), Ru=f(1, 5), T=f(2, 4), gap=gap_hh)}
     S = R("stability_compare.txt")
     for N in (8, 10):
@@ -65,6 +64,12 @@ def collect():
     dE = lambda c: np.interp(EN, sd[:, 0], sd[:, c])
     D["deformation-optimal Toda member, 1st order"] = dict(loop=dE(4), Rs=dE(7), Ru=dE(8), T=dE(11),
                                                            gap=np.where(EN > 0.1, dE(12), np.nan))
+    ar = R("asymmetric_resonance.txt")          # cols 17-20: structural, 2nd order, full one-resonance model
+    aE = lambda c: np.interp(EN, ar[:, 0], ar[:, c])
+    sf = R("second_order_full.txt")              # col 12: second-order full width of the 1/5 chain
+    D["structural member, 2nd order + full resonance"] = dict(
+        loop=sE(5), Rs=aE(17), Ru=aE(18), T=aE(19),
+        gap=np.where(EN > 0.1, np.interp(EN, sf[:, 0], sf[:, 12], left=np.nan, right=np.nan), np.nan))
     return D
 
 
@@ -75,7 +80,8 @@ STYLE = {"HH": dict(color="k", marker="o", lw=2.4),
          "Toda + 2nd-order average": dict(color="C1", marker="D", ls=":"),
          "Toda, HH's frequencies (fitted H₀)": dict(color="C4", marker="P", ls=":"),
          "structural Toda member, 1st order": dict(color="C2", marker="*", ms=11, lw=2.2),
-         "deformation-optimal Toda member, 1st order": dict(color="C8", marker="X", ls="--")}
+         "deformation-optimal Toda member, 1st order": dict(color="C8", marker="X", ls="--"),
+         "structural member, 2nd order + full resonance": dict(color="#00441b", marker="h", lw=2.2, ls="-")}
 
 
 def main():

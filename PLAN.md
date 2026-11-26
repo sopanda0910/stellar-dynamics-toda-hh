@@ -316,7 +316,43 @@ enough when Δ shifts the slow twist by ~100%.
 - **Structural member** (`toda_family_fit.py`, `structural_toda.py`): fit κΦ_T(a·x) to HH over the allowed region
   (a = 1.04 … 1.36, κ = 0.86 … 0.30 for E = 0.03 … 0.145; mismatch 3.6–3.8× below Toda). First-order errors at
   E = 1/12 / 0.105 / 0.125: loop ρ −2.3 / −3.6 / −5.9% (Toda −13/−18/−25%, oscillator N=10 −0.8/−2.3/−5.7%); stable triple R
-  −25/−34/−42% (Toda −61/−71/−77%, N=10 −3/−9/−16%); unstable +6/+14/+28%; 1/5 chain width +32/−19% (Toda −86/−84%).
+  −25/−34/−42% (Toda −61/−71/−77%, N=10 −3/−9/−16%); unstable +6/+14/+28%; 1/5 chain width −77/−55% (Toda −97/−91%) vs the corrected HH width (see below).
+- **Integral conservation** (structural J₁′ on exact tori, `toda_section_nodes.py --struct` + `compare_integrals.py`):
+  median spread 0.014 / 0.025 / 0.029 / 0.044 / 0.053 at E = 1/12 / 0.105 / 0.125 / 0.145 / 0.163 (Toda J₁′ 0.057 / 0.069 /
+  0.067 / 0.064 / 0.18; oscillator N=10 0.009 / 0.026 / 0.034 / 0.055 / 0.023; N=8 0.018 / 0.031 / 0.034 / 0.036 / 0.017):
+  best of all at 0.105–0.125, comparable to N = 8–10 overall, 2–4× better than plain Toda.
+- **Asymmetry resolved** (`asymmetric_resonance.py`): full one-resonance H = Hbar(J) + 2|h₀₃(J)| cos ψ (action dependence
+  kept; both fixed points on u = 0 by mirror symmetry, at different Toda energies). Structural member, 2nd order: errors
+  R_s / R_u / T_s / T_u = −7.4 / +0.4 / −0.7 / −0.02% (E=1/12), −14.9 / +1.7 / −1.7 / +0.03% (0.105), −22.5 / +7.8 / −3.6 /
+  +0.18% (0.125). Ties oscillator N=8; beats N=10 at E ≤ 0.05 and on R_u to 0.105; N=10 keeps R_s and T_s at E ≥ 1/12.
+  Loop ρ at 2nd order −1.3 / −2.2 / −4.1 / −11.4% (N=10: −0.8 / −2.3 / −5.7 / −15.6%).
+- **Sensitivity** (`sensitivity_members.py`, ±5% in a or κ at E = 1/12, 0.105, 0.125): predictions move ±5–7% (loop ρ),
+  ±11–13% (R_s), ±11–20% (R_u), ±15–30% (chain width); chaos onset stays at E ≈ 0.105–0.115. The win over plain Toda is robust;
+  the fine ranking vs oscillator N = 8–10 is within the spread. No nearby member is uniformly better.
+- **Dense chaos onset** (`chirikov_dense.py`, 14 energies 1/12 … 0.15): structural s_max = 1 at E = 0.110 (2/3 at 0.093);
+  effective threshold (s where HH is 10 / 30 / 50% chaotic) = 0.84 / 1.04 / 1.20 (s_max), 0.54 / 0.69 / 0.81 (triple + 1/5):
+  inside the standard Chirikov range 2/3–1. Plain Toda would need 0.28–0.46 (widths 2–3× too small).
+- **Literature** (`docs/sections/literature.md`): HH-as-Toda-truncation known (Contopoulos & Polymilis 1987, 4th order
+  near-integrable; 1990 Physica D HH→Toda interpolation; Birol & Hacinliyan 1995); perturbation about Toda known for FPU
+  (Taylor-matched); fitted integrable references known in galactic dynamics (de Zeeuw & Lynden-Bell 1985; Kaasalainen & Binney
+  1994). Apparently new: Toda-torus perturbation theory for HH vs Gustavson; per-energy fitted Toda member; Toda-based onset
+  prediction; 2nd-order (0,3) amplitude; residue asymmetry. Get full texts of the 1987 and 1990 Physica D papers first.
+- **Loop-island area** (`chaotic_fraction.py`): section area of tori = 2π(J₁ − J₂) (checked 0.1%). Area beyond the resonance
+  cluster attached to the triple island: structural 0.49 / 0.46 / 0.42 / 0.32 vs HH loop islands 0.55 / 0.32 / 0.27 / 0.18
+  (E = 0.115 … 0.145); Toda 0.63 / 0.55–0.61. Trend right, erosion underpredicted (missing 1/4, 1/3 chains; selection rule
+  k₂ − 2k₁ ≡ 0 mod 3 holds at all orders). A 1D chaotic-band model fails: the triple resonance is too wide.
+- **Complete 2nd order** (`second_order_full.py`): C₀₃(J) on the grid. Unstable triple R essentially exact to the onset
+  (−0.1302 vs −0.1302 at 1/12, +1.7% at 0.11); stable −7 / −12 / −22% (1/12, 0.10, 0.125). 1/5 chain width ×2.7 at 2nd order
+  2nd-order thresholds 0.59 / 0.78 / 0.94.
+- **HH 1/5 chain width, corrected** (`chain_width_hh.py`, plateau at ρ = 1/5 on rays through the island centres × dρ/dr):
+  2.2 / 3.7 / 4.9 / 5.5 / 5.8 / 5.8e-2 at E = 0.100 … 0.125. The old p_y = 0 (X-point) measure underestimated it ~6×.
+  Structural 2nd order / HH = 0.72 / 0.64 / 0.67 / 0.77 / 0.92 / 1.15; 1st order 0.23–0.45; plain Toda ~1/40.
+- **Third-harmonic chains** (`chains_second_order.py`): 1/4 = (3,−9), 1/3 = (3,−6) (lowest allowed harmonics) are negligible
+  (half-width ≤ 1.4e-4 at E = 0.145 even at 2nd order). Second-order 1/5 width links the 1/5 chain into the overlap cluster
+  from E ≈ 0.13: predicted loop-island area 0.45 / 0.40 / 0.21 / 0.21 vs HH 0.55 / 0.32 / 0.27 / 0.18 (E = 0.115 … 0.145).
+- **Single Hamiltonian** (`single_hamiltonian.py`): with smooth a(E), κ(E), c(E), P = 1 − c' − κ'Φ_T − a'κ x·∇Φ_T > 0 on every
+  shell (min 0.89 → 0.45 for E = 0.03 → 0.163) ⇒ H_ref(z) = E(z) is exactly integrable (Lagrangian foliation). Same tori,
+  actions and frequency ratios; first-order averages reweighted by P (variation 3–7% / 11–17% / 27–41%).
 - **Frequency-fitted H₀** (HH's measured frequencies, `fitted_reference.py`): barely helps (stable R −58% at 1/12).
 - **Deformation-optimal member** (option C, `deformation_fit.py`): smaller J'−J but WORSE predictions than the
   structural member. The potential-fit criterion wins.

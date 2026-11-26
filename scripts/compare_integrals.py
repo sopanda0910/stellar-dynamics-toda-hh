@@ -61,7 +61,8 @@ DATA = ROOT / "results" / "compare_integrals_data.npz"
 TXT = ROOT / "results" / "compare_integrals.txt"
 
 NAMES = [f"Gustavson order {N}" for N in GUST_ORDERS] + \
-        ["Toda, 0th order: J1", "Toda, 1st order: J1'", "Hénon's I (raw)"]
+        ["Toda, 0th order: J1", "Toda, 1st order: J1'", "Hénon's I (raw)",
+         "structural Toda member, 1st order: J1'"]
 
 
 # ------------------------------------------------------------- integrals
@@ -168,10 +169,12 @@ def compute():
 LABEL = {f"Gustavson order {N}": f"oscillator normal form, order N={N}" for N in GUST_ORDERS}
 LABEL.update({"Toda, 0th order: J1": "Toda zeroth order J₁",
               "Toda, 1st order: J1'": "Toda first order J₁′",
-              "Hénon's I (raw)": "Hénon's Toda integral I (raw)"})
+              "Hénon's I (raw)": "Hénon's Toda integral I (raw)",
+              "structural Toda member, 1st order: J1'": "structural Toda member, first order J₁′"})
 SHORT = {f"Gustavson order {N}": f"oscillator N={N}" for N in GUST_ORDERS}
 SHORT.update({"Toda, 0th order: J1": "Toda 0th order J₁", "Toda, 1st order: J1'": "Toda 1st order J₁′",
-              "Hénon's I (raw)": "Hénon's I"})
+              "Hénon's I (raw)": "Hénon's I",
+              "structural Toda member, 1st order: J1'": "structural Toda J₁′"})
 
 
 def style(nm):
@@ -180,6 +183,8 @@ def style(nm):
     if nm.startswith("Gust"):
         N = int(nm.split()[-1])
         return dict(color=plt.cm.Blues(0.35 + 0.6 * (N - 4) / 6), ls="--", marker="o", lw=1.5)
+    if nm.startswith("structural"):
+        return dict(color="C2", ls="-", marker="*", lw=2.6)
     if "1st" in nm:
         return dict(color="#b2182b", ls="-", marker="^", lw=2.6)
     if "0th" in nm:

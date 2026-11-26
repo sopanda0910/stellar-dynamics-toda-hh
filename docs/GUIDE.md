@@ -22,6 +22,7 @@ Each part of the work has a detailed section document: physics, method and param
 | [sections/harmonics.md](sections/harmonics.md) | which angular part of HH − Toda makes HH chaotic |
 | [sections/twist.md](sections/twist.md) | what decides the chaos (frequency span vs twist vs amplitude), and a twist-corrected integrable reference |
 | [sections/better_reference.md](sections/better_reference.md) | **a better integrable starting point**: structurally fitted Toda member, other integrable Toda systems, chaos-onset prediction, second-order resonant theory |
+| [sections/literature.md](sections/literature.md) | prior work, what appears new, what must be cited |
 | [sections/stickiness.md](sections/stickiness.md) | stickiness, Poisson statistics of the chaotic sea, real-space orbits |
 
 `PLAN.md` (project root) is the running lab notebook. It records results in the order they were obtained.
@@ -169,7 +170,7 @@ So a single "distance from Toda" lumps a stabilising part with a destabilising p
    - It does not fix the triple-orbit stability. That needs the second-order *resonant* normal form, done in step 9.
 9. **A better integrable starting point** ([better_reference](sections/better_reference.md)).
    - **The usable family.** Among integrable potentials only the A₂ Toda family κΦ_T(a·x) has HH's 1:1 linear structure. All five other rank-2 affine Toda systems (obtained by folding higher-dimensional lattices) have frequency ratios 1.4–1.9 and miss HH by 13–18% of E.
-   - **The structural member.** Choosing the member that fits HH's potential over the allowed region, instead of matching Taylor coefficients, cuts Toda's first-order errors 3–6×. It matches the order-10 oscillator theory on frequencies, and gets the loop chains to 20–30%.
+   - **The structural member.** Choosing the member that fits HH's potential over the allowed region, instead of matching Taylor coefficients, cuts Toda's first-order errors 3–6×. It matches the order-10 oscillator theory on frequencies, and, at second order, gets the loop-chain widths to 15–35%.
    - **Chaos onset.** Through Chirikov overlap it predicts HH's chaos onset (E ≈ 0.10–0.11; measured 10–30% chaotic at 0.100–0.113), which neither plain Toda nor the oscillator theory can.
    - **Second order.** Second-order resonant theory explains Toda's too-weak triple resonance (|h₀₃| × 1.2–1.7, matching an independent estimate from HH's island).
    - **Where the oscillator still wins.** It keeps the edge on the triple orbits' stability, because HH's stable/unstable residue asymmetry (ratio 1.3–1.5) is beyond any pendulum model.

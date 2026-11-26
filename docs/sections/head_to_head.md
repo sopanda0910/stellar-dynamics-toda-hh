@@ -192,7 +192,7 @@ One panel per E. The x axis is y along $p_y=0$ (left: X point; right: loop orbit
 ### Results (`results/loop_chains.txt`)
 | E | chain | HH location (jump) | Toda centre | HH ρ-gap | Toda ρ-gap | ratio |
 |---|---|---|---|---|---|---|
-| 0.105 | 1/5 (1,−4) | y = 0.066 | 0.228 | 6.5e-3 | 9.5e-4 | ×7 |
+| 0.105 | 1/5 (1,−4) | y = 0.066 | 0.228 | 6.5e-3 | 9.5e-4 | ×7 (⚠ the HH value here is measured through X points and is ~6× too small; through the island centres HH's width is 3.7e-2, so Toda is ~40× too narrow, see better_reference.md §6.2) |
 | 0.125 | 1/5 (1,−4) | y = −0.011 | 0.141 | 3.2e-2 | 5.0e-3 | ×6 (HH jump borders the chaotic sea) |
 | 0.145 | 1/8 (1,−7) | y = 0.005 | −0.020 | 3.6e-2 | 4.1e-4 | in the chaotic sea, no clean chain |
 | 0.145 | 1/5 (1,−4) | — | 0.096 | (jump = sea/regular edge, 0.15) | 1.0e-2 | not comparable |
