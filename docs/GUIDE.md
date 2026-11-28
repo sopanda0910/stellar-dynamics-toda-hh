@@ -10,6 +10,8 @@ This guide is the entry point. It covers:
 - **§6** the symbols;
 - **§7** limitations.
 
+For a single readable walk-through of the whole project (theory, reasoning, every figure and the results, in the order the work happened), start with [EXPLAINER.md](EXPLAINER.md).
+
 Each part of the work has a detailed section document: physics, method and parameter choices, a code walkthrough, panel-by-panel reading guides for every figure, numbers, and caveats.
 
 | Section document | Covers |

@@ -408,3 +408,127 @@ enough when Δ shifts the slow twist by ~100%.
 - McGill & Binney 1990; Kaasalainen & Binney 1994; Kaasalainen 1994 thesis; Binney 2016, 2018, 2020.
 - Vasiliev 2019, MNRAS 482, 1525 (AGAMA). Binney, Wright & Vasiliev 2026, MNRAS 550 (new torus generator for agama).
 - Benettin & Ponno 2013 and later (FPU as perturbed Toda — the closest analogue in the literature).
+
+## Resonant integrable reference (`scripts/resonant_reference.py`, `figures/resonant_reference.png`)
+
+- **Why** (normal form, all 3-fold ½r² + c₃r³sin3θ + c₄r⁴ + c₅r⁵sin3θ + c₆r⁶cos6θ): K = τ + aτ² + bL² + … + γ(τ²−L²)^{3/2}cos6ψ,
+  b = 21/4 c₃² − c₄/2, γ = 63/2 c₃⁴ − 13c₃²c₄ + 7/2 c₃c₅ + 5/2 c₆. HH b = 7/12, γ = 7/18; Toda b = 1/3, γ = 0 exactly
+  (no island: I = 0 is a degenerate resonant torus). Any reference built on Toda's foliation, incl. F(H_T, I), has γ = 0;
+  F(H, I) does not change first-order theory at all (F is constant on tori).
+- **Reference:** H_ref = Hbar(J) + 2A(J)cos3θ₂ on structural-member tori, Hbar = H_m + h₀ + H̄₂, A = |h₀₃ + C₀₃|(J) (h₀₃ real > 0
+  everywhere). θ₁ cyclic ⇒ exactly integrable, with the triple separatrix built in. Own action-angles by 1D quadrature
+  along J₁ = const; frequencies from J(J₁, E).
+- **Test:** rotation number vs enclosed section area (coordinate-free), H_ref vs ~1000 regular HH orbits per E.
+  | E | loop ρ rms: H_ref / averaged | island ρ rms | island centre ρ H_ref / HH | largest regular area loop, island: HH vs H_ref |
+  |---|---|---|---|---|
+  | 1/12 | 0.0016 / 0.0035 | 0.0033 | 0.130 / 0.135 | 0.204 vs 0.200, 0.0428 vs 0.0434 |
+  | 0.105 | 0.0028 / 0.0027 | 0.013 | 0.200 / 0.218 | 0.227 vs 0.245, 0.046 vs 0.065 |
+  | 0.125 | 0.0031 / 0.0072 | 0.040 | 0.278 / 0.341 | 0.101 vs 0.254, 0.022 vs 0.058 |
+  At 1/12 the separatrix position (both sides) is predicted to 1–2% and the whole island rotation profile to 0.003;
+  the averaged theory has no separatrix (loop tori run on to area 0.26). From 0.105 HH's regular region ends inside
+  H_ref's separatrix: that gap is the chaotic layer, the target of first order about H_ref. Island rotation inherits
+  the known stable-triple error (−8%, −18%).
+
+## Chaotic layer from first order about H_ref (`scripts/chaotic_layer.py`, `figures/chaotic_layer.png`, `results/chaotic_layer.txt`)
+
+- **Method:** H = H_ref + R exactly; R's θ₁-dependent part is Σ_{k₁≠0} h_k e^{ik·θ} (all h_k real, k₁ + k₂ ≡ 0 mod 3).
+  Integrate H_ref's own orbit over one period on each of its tori (sampled log-densely towards the separatrix; energy
+  conserved to 1e-10; frequencies agree with the dJ/dE ones to 1e-5). Fourier-project R onto H_ref's torus angles → V_{m,n}.
+  Each resonance p/q of the section rotation number is a pendulum chain of half-width (in enclosed area)
+  ΔA = 4√(π|V| / (ω_τ |dρ/dA|)), ω_τ = section-crossing frequency. Chains crowd at the separatrix (ρ → 0); the layer is
+  where they overlap.
+- **Selection rules come out right:** loop side only q ≡ 2 (mod 3) chains are first order in m = 1 (1/5, 1/8, 1/11, 1/14 —
+  exactly HH's strong plateaus); inside the island odd-q chains are ~300× weaker than even-q (HH: strong 1/6, 1/8, weak 1/7).
+- **Chain widths** (full width, predicted vs HH gap in unlocked tori): loop 1/8 0.0065 vs 0.0078 (1/12), 0.028 vs 0.024 (0.105);
+  1/5 0.033 vs 0.024 (0.105); 1/11 0.004 vs 0.006–0.009 (1/12); island 1/6 0.0067 vs 0.0036 (0.105). Within a factor ~1.5–2;
+  positions to ~1–2% in area on the loop side.
+- **Layer edge** (last regular torus, enclosed area). Overlap tested with Chirikov's 2/3 rule on the primary (m = 1) chains;
+  edge = inner separatrix of the innermost connected chain. (Plain overlap, all chains, underestimates the layer as usual.)
+  | E, side | H_ref separatrix | plain overlap | 2/3 rule (bounding chain) | HH last unlocked torus |
+  |---|---|---|---|---|
+  | 1/12 loop | 0.2045 | 0.2037 | 0.2031 (1/32) | 0.2035 |
+  | 1/12 island | 0.0442 | 0.0435 | 0.0420 (1/18) | 0.0428 |
+  | 0.105 loop | 0.2453 | 0.2209 | 0.1988 (1/11) | 0.2013 |
+  | 0.105 island | 0.0657 | 0.0548 | 0.0437 (1/8) | 0.0456 |
+  | 0.125 loop | 0.2782 | 0.1920 | 0.0796 (1/5) | 0.1006 |
+  | 0.125 island | — (H_ref tori leave the u ≤ 0.97 grid) | | | 0.0218 |
+  At 0.105 the bounding chain is the one HH shows (its 1/11 and 1/8 islands survive just outside the last KAM torus).
+  At 0.125 the layer swallows everything out to the 1/5 chain, as in HH, but the 1/5 width is overpredicted (≈ 0.096 vs
+  HH inner edge implying ≈ 0.06), so the edge lands 0.02 too deep. Caveat: the edge recipe (2/3 rule on primaries,
+  inner separatrix) was fixed after looking at the 0.105 comparison.
+- **Fixes after the first write-up:** (i) the circulating-torus period event was absolute in θ₂ after the step-off, so the
+  FFT window was slightly short; the leakage produced spurious selection-forbidden chains (|V| ~ 1e-8). Now relative; ν
+  matches dJ/dE exactly. (ii) The k₁ + k₂ ≡ 0 (mod 3) rule applies to the loop side only (island tori have no such rule).
+  Edges changed by ≤ 1e-4.
+
+## Second order about H_ref (`scripts/second_order_layer.py`, `figures/second_order_layer.png`, `results/second_order_layer.txt`)
+
+- **Method:** one Lie step about H_ref. V2_K = (i/2) Σ_{k+k'=K} [V_k (k·∂_I w_{k'}) − w_{k'} (k'·∂_I V_k)], w_k = V_k/(i D_k),
+  D_k = mΩ₁' + nν; action derivatives from four neighbouring H_ref orbits (∂_{I₁} = ∂_{J₁}|_E + Ω₁'∂_E, ∂_{I₂} = ν∂_E).
+  Orbits start on the reversal-symmetric line so all V are real (|Im V|/|V| ≤ 7e-4); the action Hessian is symmetric to
+  1e-4. Near-resonant intermediate terms (|D| < ν/2) are dropped; m = 0 at second order is already in H̄₂ + C₀₃.
+- **HH chain widths re-measured.** The old matcher took the gap around all orbits locked at p/q, but chain orbits can sit at
+  unrelated areas (their polygon area is not a torus area). The loop-side "1/7 gap 0.0053" was actually the 2/13 chain and
+  "1/9" was the 1/8 chain. Now: gap where the unlocked ρ(A) crosses p/q [plateau gap when the plateau is at the crossing].
+  **Result: in HH the loop-side 1/6, 1/7, 1/9, 1/10 chains are all ≤ 0.002 wide**, as first order predicted (M = 3 only).
+  The supposed second-order target was a measurement artefact.
+- **Primary (m = 1) chains shrink ~10% at second order**, toward HH:
+  | chain | 1st | 2nd | HH |
+  |---|---|---|---|
+  | 0.105 loop 1/5 | 0.0324 | 0.0291 | 0.0220 [0.0243] |
+  | 0.105 loop 1/8 | 0.0281 | 0.0256 | 0.0170 [0.0235] |
+  | 1/12 loop 1/11 | 0.0041 | 0.0038 | 0.0040 [0.0090] |
+  | 0.105 island 1/6 | 0.0065 | 0.0060 | 0.0030 [0.0036] |
+  | 0.125 loop 1/5 | 0.0960 | 0.0854 | layer inner edge implies ≈ 0.06 |
+  The 1/5 overprediction is only partly fixed (still ~25%).
+- **Genuine second-order (M = 2) chains are reproduced:** 0.105 loop 2/13: 0.0007 → 0.0048 vs HH 0.0047 [0.0062];
+  2/19: 0.0004 → 0.0048 vs 0.0047 [0.0047]; island 1/7: 0.0001 → 0.0012 vs 0.0013 [0.0037].
+- **Edges (2/3 rule):** 1/12 loop 0.2031 (HH 0.2035), island 0.0435 (0.0428); 0.105 loop 0.1997 (0.2013), island 0.0440
+  (0.0456); 0.125 loop 0.0849 (0.1006; first order 0.0795). All move toward HH or stay put.
+- **Validity:** within ~0.01–0.02 of the separatrix the M = 2 amplitudes blow up (V2 ≫ V1, small ν makes w large); those
+  chains are inside the predicted layer anyway and are flagged "series not valid". The plain-overlap edge, which uses all
+  chains, is contaminated by them at 0.125; the 2/3 rule on primaries is not. 0.125 island remains uncomputable.
+- **Non-pendulum width** (∫|ρ−ρ*|dA = 8π|V|/ω_τ on each side, V at A*): changes every chain by < 1%; ρ(A) is nearly
+  linear across each chain. H_ref's dρ/dA at the 1/5 and 1/8 chains matches HH's to 1–2%. So the remaining 1/5, 1/8
+  overprediction is in |V| itself (~1.5× too large), not in shear.
+
+## Island-side period bug and the k₁ ≤ 3 truncation
+
+- **Island period bug (fixed):** chaotic_layer's island orbits also used an absolute event (u = 0 upward) after the 1e-2
+  step-off, so the FFT window was 0.01 short (island ν off by 2.4e-4 vs dJ/dE). The leakage gave odd-n island harmonics
+  at ~1% of the even ones, i.e. spurious first-order odd-q island chains (1/7 width 0.0016). Exact result: odd n vanish
+  (1e-13) on island tori — the half-period symmetry (u, θ₂) → (−u, 2π/3 − θ₂). Island 1/7 is purely M = 2 (second order
+  gives 0.0012 vs HH 0.0013). Edges moved ≤ 1e-3. Island ν now equals dJ/dE.
+- **k₁ truncation:** the member harmonics do not decay until k₁ ≈ 7 and peak at k₁ = 4 (HH − Toda is quartic and higher):
+  E = 0.105, u = 0: max|h_{k₁}| = 3.4e-4, 6.6e-5, 1.7e-3, 2.8e-3, 5.3e-4, 5.8e-4, 1.1e-4 for k₁ = 1..7.
+  `scripts/structural_rows_k7.py` recomputes the same tori with k₁ ≤ 7 (`results/structural_rows_k7.pkl`, key `h7`;
+  `h` reproduced exactly). `--k7` on chaotic_layer.py / second_order_layer.py uses them everywhere (H̄₂, C₀₃, V, the
+  second-order pairs (m, M−m), |m| ≤ 7); outputs `*_k7*`.
+- **Effect on H_ref:** H̄₂ changes 3–4× (0.105: range over u 1.2e-4 → 2.3e-4); A changes ~2%. Chain positions move toward
+  HH (loop 1/5 at 0.0634 → 0.0665, HH crossing 0.0676).
+- **Effect on the chains:** the extra pairs barely change V2/V1 at the primaries (1/5 at 0.105: −0.19), so the k₁
+  truncation is not what makes 1/5 too wide (0.0309 at 2nd order vs HH 0.022–0.024).
+- **Edges, 2/3 rule, k₁ ≤ 7, 2nd order:** 1/12 loop 0.2040 (HH 0.2035), island 0.0425 (0.0428); 0.105 loop 0.2014
+  (0.2013), island 0.0432 (0.0456); 0.125 loop 0.0873 (HH 0.1006; 1st order 0.0826), set by the inner half of the 1/5 chain (centre 0.131, full width 0.088), which still reaches 0.013 too far in. The HH gap 0.117 is one merged zone covering 1/5, 1/6, 1/7 and 2/13, so the width comparison only holds on the inner edge. 0.125 island: no valid result, since the H_ref tori leave the u grid before the separatrix and the M = 2 terms blow up (V2 up to 5.7e-2).
+- **m = 0 remainder ruled out:** |h₀,₆| ≈ 1e-3 |h₀₃|, h₀,₉ smaller still.
+
+## Island-centre libration: |V| is right, the pendulum width relation is not (`scripts/island_libration.py`, `results/island_libration.txt`)
+
+- HH area gaps near strong chains are robust upper bounds (unlocked tori sampled every ~0.001 in area around loop 1/5 at
+  0.105: last inside 0.0566, first outside 0.0786; locked orbits' polygon areas are not torus areas).
+- Independent of areas: find the chain's elliptic fixed point in HH (centroid iteration, residual < 1e-8) and measure the
+  rotation per q crossings of nearby orbits, extrapolated to the centre. Pendulum: rot_q = q² ΔA |dρ/dA| / 2.
+  | E = 0.105 chain | HH rot_q | 1st-order V | 2nd-order V | HH width ⇔ pendulum with HH rot_q | HH area gap |
+  |---|---|---|---|---|---|
+  | loop 1/5 | 0.166 | 0.168 | 0.152 | 0.034 | ≤ 0.022 |
+  | loop 1/8 | 0.366 | 0.337 | 0.310 | 0.031 | 0.017–0.024 |
+  | island 1/6 | 0.151 | 0.085 | 0.079 | 0.011 | 0.003 |
+- Loop side: first-order |V| reproduces HH's libration (1–8%); second order moves it away. So the width overprediction is
+  not an amplitude error. HH chains librate 1.5× (loop) to 3.5× (island) faster than a pendulum of their measured width.
+  rot_q = ω_lib/ν is the adiabatic ratio (libration vs spacing to the neighbouring harmonics k = K ± (0,1)); at
+  0.15–0.37 the isolated averaged pendulum is not a good model for these chains' widths.
+- Island 1/6: libration 1.8× faster than predicted — |V| (or the island-side shear) is off there by ~3×; H_ref's island
+  ρ(A) also sits ~0.01–0.02 below HH.
+- **Open:** a width model for chains with rot_q ~ 0.2–0.4 (e.g. include the near-resonant neighbours (M, N±1) in a
+  single-resonance normal form with x-dependent divisors, or measure separatrix widths of the q-map directly);
+  island-side amplitude; 0.125 island (grid past u = 0.97).

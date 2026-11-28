@@ -1,0 +1,15 @@
+== E=0.105 p q side = 1 5 0
+fixed point (0.103175, -0.059680), residual spread 2.7e-10
+HH rot_q (extrapolated to centre) 0.16636
+  1st order: predicted rot_q 0.16834   (width 0.0342);  HH-equivalent full pendulum width 0.0338
+  2nd order: predicted rot_q 0.15188   (width 0.0309);  HH-equivalent full pendulum width 0.0338
+== E=0.105 p q side = 1 8 0
+fixed point (0.243115, 0.180708), residual spread 2.8e-09
+HH rot_q (extrapolated to centre) 0.36561
+  1st order: predicted rot_q 0.33676   (width 0.0282);  HH-equivalent full pendulum width 0.0306
+  2nd order: predicted rot_q 0.30963   (width 0.0259);  HH-equivalent full pendulum width 0.0306
+== E=0.105 p q side = 1 6 1
+fixed point (0.069393, 0.293216), residual spread 6.7e-10
+HH rot_q (extrapolated to centre) 0.15068
+  1st order: predicted rot_q 0.08487   (width 0.0063);  HH-equivalent full pendulum width 0.0112
+  2nd order: predicted rot_q 0.07877   (width 0.0058);  HH-equivalent full pendulum width 0.0112

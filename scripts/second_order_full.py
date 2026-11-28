@@ -187,8 +187,8 @@ def plot(R):
     a.set(xlabel="energy E", ylabel="residue R", title="(a) triple-orbit residues (full one-resonance model)")
     a.legend(fontsize=7)
     b = ax[1]
-    lc = np.loadtxt(ROOT / "results" / "loop_chains.txt"); lc = lc[lc[:, 2] == -4]
-    b.semilogy(lc[lc[:, 0] < 0.14, 0], lc[lc[:, 0] < 0.14, 10], "ko", ms=8, label="HH (ρ-jump across 1/5)")
+    cw = np.loadtxt(ROOT / "results" / "chain_width_hh.txt")   # scripts/chain_width_hh.py, through island centres
+    b.semilogy(cw[:, 0], cw[:, 4], "ko-", ms=8, lw=2, label="HH (measured through island centres)")
     b.semilogy(R[:, 0], R[:, 11], "*-", color="C2", alpha=0.6, label="structural 1st order")
     b.semilogy(R[:, 0], R[:, 12], "h-", color="#00441b", label="structural 2nd order")
     b.set(xlabel="energy E", ylabel="full width of the 1/5 chain (Δρ)", title="(b) 1/5 loop chain")
