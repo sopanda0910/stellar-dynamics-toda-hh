@@ -282,8 +282,10 @@ def hh_chain_gap(free, lo, hi):
 def hh_crossing_gap(free, rho):
     """Gap in unlocked HH tori where their rotation number crosses rho (sorted by area).
     Chain orbits locked at p/q can sit at unrelated areas (their polygon area is not a torus area), so the
-    crossing of the unlocked rho(A) curve is the reliable place to read a chain's width."""
+    crossing of the unlocked rho(A) curve is the reliable place to read a chain's width.
+    Note: this area gap is the angle-averaged separatrix width, (2/pi) x the maximum width for a pendulum."""
     f = free[np.argsort(free[:, 2])]
+    f = f[np.abs(f[:, 1] - rho) > 3e-4]    # barely unlocked separatrix-layer orbits are not tori outside the chain
     i = np.where(np.diff(np.sign(f[:, 1] - rho)) != 0)[0]
     if not len(i):
         return np.nan, np.nan

@@ -1,0 +1,32 @@
+== E=0.105 chain 1/5 side 0
+elliptic   (0.10317517, -0.05968014)  trace +1.00206  residual 7.1e-13  T 31.464004  S 3.2580584196
+hyperbolic (0.41678971, -0.07666907)  trace +3.09314  residual 1.2e-15  T 31.387911  S 3.2575148509
+DeltaS (hyp - ell) = -5.4357e-04
+rho' 0.7874;  HH full width from barrier 2*sqrt(2|dS|/(q rho')) = 0.0332
+  1st order: predicted DeltaS 5.7584e-04  (full width 0.0342);  barrier ratio HH/pred 0.944
+  2nd order: predicted DeltaS 4.6869e-04  (full width 0.0309);  barrier ratio HH/pred 1.160
+libration from elliptic trace: rot_q = 0.16648
+== E=0.105 chain 1/8 side 0
+elliptic   (0.24311543, 0.18070757)  trace -1.32827  residual 5.0e-16  T 52.240318  S 5.2829924137
+hyperbolic (-0.03327554, 0.06038113)  trace +9.02500  residual 6.4e-14  T 52.167657  S 5.2823312069
+DeltaS (hyp - ell) = -6.6121e-04
+rho' 0.7462;  HH full width from barrier 2*sqrt(2|dS|/(q rho')) = 0.0298
+  1st order: predicted DeltaS 5.9367e-04  (full width 0.0282);  barrier ratio HH/pred 1.114
+  2nd order: predicted DeltaS 5.0189e-04  (full width 0.0259);  barrier ratio HH/pred 1.317
+libration from elliptic trace: rot_q = 0.36560
+== E=0.105 chain 2/13 side 0
+elliptic   (-0.00675148, -0.03406354)  trace +1.10914  residual 2.3e-15  T 83.640233  S 8.5287976567
+hyperbolic (0.22607859, -0.14478247)  trace +3.02844  residual 2.7e-15  T 83.633696  S 8.5287677400
+DeltaS (hyp - ell) = -2.9917e-05
+rho' 0.7396;  HH full width from barrier 2*sqrt(2|dS|/(q rho')) = 0.0050
+  1st order: predicted DeltaS 6.8808e-07  (full width 0.0008);  barrier ratio HH/pred 43.478
+  2nd order: predicted DeltaS 2.8592e-05  (full width 0.0049);  barrier ratio HH/pred 1.046
+libration from elliptic trace: rot_q = 0.15644
+== E=0.105 chain 1/6 side 1
+elliptic   (0.06939271, 0.29321616)  trace +1.16890  residual 4.2e-15  T 42.327924  S 4.1872370097
+hyperbolic (-0.09916493, 0.13769764)  trace +2.89388  residual 3.1e-13  T 42.355870  S 4.1873475378
+DeltaS (hyp - ell) = +1.1053e-04
+rho' 1.4984;  HH full width from barrier 2*sqrt(2|dS|/(q rho')) = 0.0099
+  1st order: predicted DeltaS 4.4509e-05  (full width 0.0063);  barrier ratio HH/pred 2.483
+  2nd order: predicted DeltaS 3.8343e-05  (full width 0.0058);  barrier ratio HH/pred 2.883
+libration from elliptic trace: rot_q = 0.15066

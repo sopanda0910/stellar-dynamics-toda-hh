@@ -20,7 +20,8 @@ symmetry line (theta1 = 0 and a turning point of u at theta2 = 0 or pi/3); V_k a
 
 Chain widths and the layer edge as in chaotic_layer.py, with |V1 + V2| in place of |V1|.
 Writes results/second_order_layer_E*.pkl, results/second_order_layer.txt, figures/second_order_layer.png
-Usage: python scripts/second_order_layer.py [--plot] [--k7]   (--k7: k1 <= 7 harmonics, outputs *_k7*)
+Usage: python scripts/second_order_layer.py [--plot] [--k7] [--cal]   (--k7: k1 <= 7 harmonics, outputs *_k7*;
+       --cal: H_ref calibrated on the HH triple orbits, scripts/calibrated_reference.py, outputs *_cal*)
 """
 import pickle
 import sys
@@ -47,6 +48,24 @@ MMAX = cl.K1_MAX
 # pairs (m, m') with m + m' = M, both nonzero harmonics of R (|m|, |m'| <= MMAX)
 PAIRS = {M: [(m, M - m) for m in range(-MMAX, MMAX + 1) if m != 0 and M - m != 0 and abs(M - m) <= MMAX]
          for M in range(1, MMAX + 1)}
+
+
+CAL = "--cal" in sys.argv
+if CAL:
+    SUF = SUF + "_cal"
+
+
+def apply_cal(lay, E):
+    """Island-side calibration of H_ref (scripts/calibrated_reference.py): Hbar + a, (1 + alpha) A exp(-b x^2)."""
+    from scipy.interpolate import RectBivariateSpline as RBS
+    from resonances import U as UU
+    c = pickle.loads((ROOT / "results" / f"calibrated_reference_E{E:.4f}.pkl").read_bytes())["cal"]
+    g = lay.g
+    E2d, U2d = np.meshgrid(g.ET, UU, indexing="ij")
+    x = g.q["J2"] - 0.5 * g.q["J1"]
+    Hb, A = g.sp["Hbar"].ev(E2d, U2d), g.sp["A"].ev(E2d, U2d)
+    g.sp["Hbar"] = RBS(g.ET, UU, Hb + c["a"], kx=3, ky=3)
+    g.sp["A"] = RBS(g.ET, UU, (1 + c["alpha"]) * A * np.exp(-c["b"] * x ** 2), kx=3, ky=3)
 
 
 class Layer2(Layer):
@@ -187,7 +206,7 @@ def chains2(ts, kind, sc):
             continue
         As = brentq(lambda a: sp(a) - p / q, ag[ix[0]], ag[ix[0] + 1])
         w = float(np.interp(As, A, wt)); d = abs(dsp(As))
-        best = None
+        best = prim = None
         for (M, N) in Ks:
             v1 = np.array([coef(t, "V", M, np.array([N]))[0] for t in ts])
             v2 = np.array([V2(t, M, N) for t in ts])
@@ -199,14 +218,33 @@ def chains2(ts, kind, sc):
                      dA=4 * np.sqrt(np.pi * abs(V1 + V2_) / (w * d)) * sc)
             if best is None or c["dA"] > best["dA"]:
                 best = c
+            if M == p:                     # the primary (j = 1) harmonic of this chain
+                prim = c
+        if best is not None and prim is not None:
+            best = dict(best, mn_m1=prim["mn"], dA1_m1=prim["dA1"], dA_m1=prim["dA"])
         out.append(best)
     return out, A[-1] * sc
+
+
+def primaries(ch, key):
+    """Chains for the 2/3 rule: each chain with its own primary (j = 1) harmonic and that harmonic's width.
+    Using the dominant harmonic instead drops 1/q chains whose (2, N) second-order term overtakes the
+    m = 1 term near the separatrix, and then the cascade from the separatrix never starts."""
+    out = []
+    for c in ch:
+        if "mn_m1" in c:
+            out.append(dict(c, mn=c["mn_m1"], dA=c[key + "_m1"]))
+        else:                              # pkl files written before the m = 1 widths were stored
+            out.append(dict(c, dA=c[key]))
+    return out
 
 
 def build(E):
     rs = load_rows(E)
     _, a, kap = FIT[round(E, 5)][:3]
     lay = Layer2(rs, E / kap)
+    if CAL:
+        apply_cal(lay, E)
     sc = np.sqrt(kap) / a
     # torus sample: same J1 placement as chaotic_layer.tori, via its separatrix search
     g = lay.g
@@ -249,20 +287,21 @@ def report(r):
                  + ("" if reached else "  [H_ref tori leave the grid before the separatrix]")
                  + f";  Hessian symmetry {np.median(R['sym']):.4f};  max |Im V|/|V| {R['imV']:.1e}")
         for order, key in ((1, "dA1"), (2, "dA")):
-            ch = [dict(c, dA=c[key]) for c in R["ch"]]
+            # a chain labelled by a (2, N) harmonic has ~zero first-order width there; its primary harmonic has not
+            ch = [dict(c, dA=max(c[key], c.get(key + "_m1", 0.0))) for c in R["ch"]]
             e1, b1 = layer_edge(ch, R["A_sx"], 1.0)
-            e2, b2 = layer_edge(ch, R["A_sx"], 2 / 3)
+            e2, b2 = layer_edge(primaries(R["ch"], key), R["A_sx"], 2 / 3)
             L.append(f"   order {order}: last regular torus  overlap {e1:.4f}   2/3 rule {e2:.4f}"
                      + (f" (chain {b2['p']}/{b2['q']})" if b2 else ""))
         L.append(f"   HH last unlocked regular torus {e_hh:.4f}")
-        L.append("   p/q   (M,N)      A_ref   V1         V2         full width 1st -> 2nd | HH width: gap at unlocked-rho"
-                 " crossing [gap around the p/q plateau, if the plateau sits at the crossing]")
+        L.append("   p/q   (M,N)      A_ref   V1         V2         full width 1st -> 2nd  (2/pi x 2nd) | HH area gap at"
+                 " unlocked-rho crossing [gap around the p/q plateau, if the plateau sits at the crossing]")
         pl = {(p, q): (a, b) for p, q, a, b, n in plats}
         for c in R["ch"]:
             if max(c["dA"], c["dA1"]) < 2e-3 and c["q"] > 10:
                 continue
             t = (f"   {c['p']}/{c['q']:<3d} {str(c['mn']):10s} {c['A']:.4f}  {c['V1']:+.2e}  {c['V2']:+.2e}"
-                 f"  {2 * c['dA1']:.4f} -> {2 * c['dA']:.4f}")
+                 f"  {2 * c['dA1']:.4f} -> {2 * c['dA']:.4f}  ({4 * c['dA'] / np.pi:.4f})")
             lo, hi = hh_crossing_gap(free, c["p"] / c["q"])
             if np.isfinite(lo):
                 t += f" | {hi - lo:.4f}"
@@ -320,7 +359,7 @@ def plot():
             a.plot([], [], "-", color="C3", lw=2, label="chain width, 2nd order")
             if R["rho"].min() < 0.06:
                 for key, col, nm in (("dA1", "C0", "1st"), ("dA", "C3", "2nd")):
-                    e, _ = layer_edge([dict(c, dA=c[key]) for c in R["ch"]], R["A_sx"], 2 / 3)
+                    e, _ = layer_edge(primaries(R["ch"], key), R["A_sx"], 2 / 3)
                     a.axvline(e, color=col, ls="--", lw=1.2, label=f"predicted edge, {nm} order (2/3 rule)")
             a.axvline(e_hh, color="k", ls=":", lw=1.2, label="HH last unlocked torus")
             a.set(xlabel="enclosed section area", ylabel="rotation number", title=f"E = {E:.4f}: {lab}")

@@ -512,7 +512,7 @@ enough when Δ shifts the slow twist by ~100%.
   (0.2013), island 0.0432 (0.0456); 0.125 loop 0.0873 (HH 0.1006; 1st order 0.0826), set by the inner half of the 1/5 chain (centre 0.131, full width 0.088), which still reaches 0.013 too far in. The HH gap 0.117 is one merged zone covering 1/5, 1/6, 1/7 and 2/13, so the width comparison only holds on the inner edge. 0.125 island: no valid result, since the H_ref tori leave the u grid before the separatrix and the M = 2 terms blow up (V2 up to 5.7e-2).
 - **m = 0 remainder ruled out:** |h₀,₆| ≈ 1e-3 |h₀₃|, h₀,₉ smaller still.
 
-## Island-centre libration: |V| is right, the pendulum width relation is not (`scripts/island_libration.py`, `results/island_libration.txt`)
+## Island-centre libration (superseded by the barrier test below) (`scripts/island_libration.py`, `results/island_libration.txt`)
 
 - HH area gaps near strong chains are robust upper bounds (unlocked tori sampled every ~0.001 in area around loop 1/5 at
   0.105: last inside 0.0566, first outside 0.0786; locked orbits' polygon areas are not torus areas).
@@ -529,6 +529,127 @@ enough when Δ shifts the slow twist by ~100%.
   0.15–0.37 the isolated averaged pendulum is not a good model for these chains' widths.
 - Island 1/6: libration 1.8× faster than predicted — |V| (or the island-side shear) is off there by ~3×; H_ref's island
   ρ(A) also sits ~0.01–0.02 below HH.
-- **Open:** a width model for chains with rot_q ~ 0.2–0.4 (e.g. include the near-resonant neighbours (M, N±1) in a
+- ~~Open: a width model for chains with rot_q ~ 0.2–0.4 (e.g. include the near-resonant neighbours (M, N±1) in a
   single-resonance normal form with x-dependent divisors, or measure separatrix widths of the q-map directly);
-  island-side amplitude; 0.125 island (grid past u = 0.97).
+  island-side amplitude~~ — resolved below.
+
+## Chain barriers: the first-order widths are right; the "overprediction" was the area measure (`scripts/chain_barrier.py`)
+
+- The stable and unstable q-orbits of a chain, at the same energy, differ in reduced action S = ∮p·dq by
+  ΔS = q × (barrier of the per-crossing map Hamiltonian). This holds for any 1-dof chain shape. For a pendulum of
+  half-width dA (HH section area) and shear ρ′: ΔS = q dA² ρ′/2, rot_q = q² dA ρ′/2. The script Newton-solves both
+  orbits in HH (DOP853, rtol 1e-12; the hyperbolic orbit is seeded between torus neighbours and accepted only if its
+  period is within 1% of the elliptic one) and converts ΔS to a full width 2√(2ΔS/(qρ′)).
+  | E = 0.105 chain | HH width from barrier | predicted 1st → 2nd | HH area gap | 2/π × barrier width |
+  |---|---|---|---|---|
+  | loop 1/5 | 0.0332 | 0.0342 → 0.0309 | 0.022 | 0.021 |
+  | loop 1/8 | 0.0298 | 0.0282 → 0.0259 | 0.017 | 0.019 |
+  | loop 2/13 (M = 2) | 0.0050 | 0.0008 → 0.0049 | ≤ 0.0047 (sampling-limited) | 0.0032 |
+  | island 1/6 | 0.0099 | 0.0063 → 0.0058 at A_ref | 0.0057 | 0.0063 |
+- **The area gap is not the separatrix width.** The gap between the unlocked tori just inside and just outside a chain is
+  the angle average of the separatrix excursion, x_max|cos(φ/2)| averaged over φ = (2/π) x_max. The chain formula
+  4√(π|V|/(ω|ρ′|)) is the maximum width. With the 2/π factor, the strong loop chains agree: 1/5 0.0196 (2nd order) vs
+  0.022 and 1/8 0.0165 vs 0.017. second_order_layer reports now print (2/π × width) next to the HH gap. The Chirikov
+  overlap and 2/3-rule edges correctly use maximum widths, which is why the edges matched all along.
+- The libration mismatch in the section above is the same effect: rot_q and ΔS together fit the HH chains as pendulums
+  (shape ratio ≈ 1), so the pendulum model holds even at rot_q 0.37.
+- Small chains (HH gaps ≲ 0.002) are limited by how densely the HH orbits were sampled. Use the barrier for those.
+- hh_crossing_gap now drops orbits with |ρ − p/q| < 3e-4. These are barely-unlocked separatrix-layer orbits, not
+  tori outside the chain. One such orbit (A 0.02816, ρ 0.166644) had made island 1/6 read 0.0030 instead of 0.0057.
+- **Island side: the amplitude is fine, the position is wrong.** H_ref's island ρ(A) is low everywhere. At E = 0.105 it is
+  0.015 low near the centre, 0.006–0.008 low mid-island and 0.03 low near the separatrix. At E = 1/12 it is
+  0.002–0.005 low. The loop side is within 3e-4 (1e-3 at 0.105) everywhere. So H_ref puts island 1/6 at A 0.0223 while
+  HH has it at ≈ 0.028. |V(1,−6)| grows ≈ A³ (7.3e-7 at 0.0245, 1.8e-6 at 0.0315), and at A = 0.028 it is ≈ 1.16e-6.
+  That is 2.2× the value at A_ref, which accounts for nearly all of the 2.5× barrier ratio (the residual 1.14× is
+  like loop 1/8's +11%).
+- **Open (the remaining real error):** the island-side rotation curve of H_ref. ρ → 0.1985 at the island centre vs
+  HH ≈ 0.21 at E = 0.105, so the island libration frequency at the centre is ~6% low. The centre frequency is
+  √(H̄″·A)-like, so this points at the second-order corrections to the resonant part of H_ref (H̄₂ and the second-order
+  cos 3θ₂ and new cos 6θ₂ terms, i.e. V2 for K = (0, 3), (0, 6) from pairs (m, −m)), which the chain calculation does
+  not feed back into the reference. 0.125 island (grid past u = 0.97) waits on this.
+
+## Island-side error of H_ref: what is and is not missing (diagnosis, 2026-11-29)
+
+- H_ref is *already* second-order resonant: Hbar = H_m + h0 + H̄₂ and A = |h₀₃ + C₀₃| (resonant_reference.py). C_field
+  at K = (0,0) reproduces Grid2's H̄₂ exactly (−2.3336e-4 at u = 0, E = 0.105), so the second-order code is consistent.
+  No harmonic above 1e-7 is dropped as "resonant on the grid" (member Ω₂ stays within ±0.18).
+- Island-centre ρ, HH (stable-triple residue) vs H_ref k₁ ≤ 7: 0.1351 vs 0.1281 (−5%), 0.2186 vs 0.1969 (−10%),
+  0.3415 vs 0.2825 (−17%) at E = 1/12, 0.105, 0.125. k₁ ≤ 7 does not help (k₁ ≤ 3: −4%, −9%, −19%).
+- Exact test with the triple orbits: in H_ref both sit at u = 0 with θ₂ fixed, S = 2πJ₁, elliptic at H̄ − 2A = E and
+  hyperbolic at H̄ + 2A = E. HH families 2 (stable) and 1 (unstable triple), Newton-converged, S = ∮p·dq:
+  | E | S_ell ref / HH | S_hyp ref / HH | barrier ΔS HH/ref |
+  |---|---|---|---|
+  | 1/12 | 0.54604 / 0.54623 | 0.54180 / 0.54183 | 1.037 |
+  | 0.105 | 0.69788 / 0.69860 | 0.68836 / 0.68846 | 1.066 |
+  | 0.125 | 0.84346 / 0.84557 | 0.82544 / 0.82565 | 1.106 |
+  So A is 4–11% low, and H̄ at u = 0 is off by about half of H̄₂ (energy shift ≈ 6e-5 HH units at 0.105). The rest of
+  the ν² deficit (≈ 6%, 13%, 23%) is the curvature G_eff = H̄″ − 2A″ at the centre.
+- cos 6θ₂ (h₀₆ + C₀₆, absent from H_ref): B/A = −0.003, −0.006, −0.012. Right sign, but it raises ν² by only 4|B|/A =
+  1–5%, and shifts S_ell, S_hyp together by ~1/13 of the observed mean shift. Not the main term.
+- C₀₃/h₀₃ ≈ +6.5% at all three energies, and HH wants a further +4–11%: the missing piece is third order (and up),
+  growing ≈ E^2.5. Options: third-order Lie transform about the resonant normal form (triples k+k′+k″ = K, double
+  divisors), or calibrate H̄(u) and A(u) at u = 0 from the HH triple orbits (2 numbers per energy) and test whether the
+  island ρ(A) and chain positions then follow.
+
+## Calibrated H_ref: island side fixed from two HH periodic orbits (`scripts/calibrated_reference.py`)
+
+- Corrections on the member grid, even in x = J2 − J1/2: Hbar → Hbar + a, A → (1 + α) A exp(−b x²). Fitted per energy to
+  three HH numbers: S of the stable and unstable triple orbits and the stable triple's rotation number (residue).
+  | E | a (member units) | α | b |
+  |---|---|---|---|
+  | 1/12 | −2.7e-5 | +0.037 | 166 |
+  | 0.105 | −1.15e-4 | +0.064 | 138 |
+  | 0.125 | −3.8e-4 | +0.101 | 123 |
+  Smooth in E: α grows like the third-order estimate, and a ≈ ½ H̄₂ at 0.105.
+- First try, Hbar + a + g x²/2 with A → (1 + α) A: it fits the same three numbers, but the curvature it adds is global,
+  so loop-side ρ moves by +0.007..+0.02 (H_ref was right to ~5e-4 there). Rejected. The Gaussian on A keeps the added
+  curvature at the resonance.
+- Predictions (not fitted), island ρ(A) error, H_ref → calibrated:
+  - E = 1/12: −0.0018..−0.0050 → −0.0001..−0.0004.
+  - E = 0.105: −0.006..−0.017 → −0.0002..−0.0020.
+  - Loop side: basically unchanged (≤ 9e-4 at 1/12; at 0.105 ≤ 1e-3 except −0.0035 at A = 0.176, near the separatrix).
+  - E = 0.125: the centre is fixed (+0.002 vs −0.053), but the error grows to +0.010 by A = 0.019, and the island
+    separatrix area jumps from 0.064 to 0.092. Check before trusting.
+- Chains and edges on the calibrated reference: `second_order_layer.py --k7 --cal` (outputs *_k7_cal*).
+
+## E = 0.125 member grid was corrupt (fixed 2026-12-03, `scripts/fix_mirror_rows.py`)
+
+- 21 member tori at E = 0.125 (rows E_T = 0.29368, 0.29971, 0.30574; u = −0.97..−0.68) had jumped lattice basis during
+  continuation: J1 ≈ −1 to −8 instead of +0.26. Present in both structural_rows.pkl and structural_rows_k7.pkl. Other
+  energies are clean.
+- Repaired from mirror symmetry: the torus at −u is the torus at +u with J′ = (J1, J1 − J2), Ω′ = (Ω1 + Ω2, −Ω2),
+  OmegaI′ = (−OmegaI1 − OmegaI2, OmegaI2), I′ = −I, h′_{k1,k2} = (−1)^k1 h_{k1,k1−k2}. Checked on every u < 0 node at
+  E = 1/12 and 0.105: reproduced to 1e-12 (J) and 1e-13 (h). Originals kept as *.pkl.bak.
+- **Every E = 0.125 result before this date used the corrupt grid**: resonant_reference / chaotic_layer /
+  second_order_layer at 0.125, the "non-monotone 0.125 island", "tori leave the grid", the island V2 blow-ups
+  (V2 up to 5.7e-2) and the first 0.125 calibration (separatrix area 0.092). Those need re-running.
+- Also fixed: the 2/3-rule cascade used each chain's dominant harmonic and kept only m = 1-dominated chains. On the
+  calibrated reference the (2, N) second-order term overtakes m = 1 for 1/14..1/23 near the separatrix, so the
+  cascade never started and the 0.105 loop edge came out at the separatrix (0.2446). chains2 now stores each chain's
+  own primary (j = 1) harmonic width (mn_m1, dA1_m1, dA_m1), and the 2/3 rule uses those.
+- Rerun on the repaired grid (second order, k₁ ≤ 7, 2/3-rule edge; the order-1 overlap now also uses each chain's
+  primary-harmonic width):
+  | E, side | uncalibrated | calibrated | HH |
+  |---|---|---|---|
+  | 1/12 loop | 0.2040 | 0.2020 | 0.2035 |
+  | 1/12 island | 0.0425 | 0.0420 | 0.0428 |
+  | 0.105 loop | 0.2014 | 0.1977 | 0.2013 |
+  | 0.105 island | 0.0432 | 0.0440 | 0.0456 |
+  | 0.125 loop | 0.0859 | 0.0954 | 0.1006 |
+  | 0.125 island | 0.0514 | 0.0158 | 0.0218 |
+  The repaired 0.125 island is real and large: H_ref separatrix area 0.0886 uncalibrated, 0.0924 calibrated, so the
+  earlier 0.092 was not an artefact of the calibration. Calibration fixes the 0.125 island (edge set by the 1/4 chain,
+  0.006 inside HH's) and improves the 0.125 loop. It costs about 0.002–0.004 on the 1/12 and 0.105 loop edges, where
+  the uncalibrated H_ref was already within 0.0005. Same sign as the calibrated loop ρ shift near the separatrix
+  (−0.0035 at 0.105): the Gaussian in A still reaches the loop-side separatrix region.
+- resonant_reference and chaotic_layer (plain and --k7) re-run at all energies on the repaired grid (2026-12-03).
+  Only E = 0.125 changed; 1/12 and 0.105 came out byte-identical. At 0.125:
+  - the H_ref frequency self-check (orbit ν, Ω1′ vs dJ/dE) now agrees exactly. Before, it was off by up to 8% on the
+    island, which was the corruption;
+  - the island no longer "leaves the grid": separatrix area 0.0896 (k₁ ≤ 7: 0.0886), island tori 0.058 → 0.088
+    in resonant_reference;
+  - first order, the island edge is set by the 1/6 chain at 0.050–0.051 (HH 0.0218), the same as uncalibrated second
+    order. Only the calibrated reference gets the 0.125 island right;
+  - first-order loop 2/3 edge: 0.0784 (k₁ ≤ 7: 0.0813), HH 0.1006.
+- Run these with `.venv/Scripts/python`. The system Python's SciPy returns shape (1,) from
+  RectBivariateSpline.ev on scalars, and Grid._omegabar then fails.

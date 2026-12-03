@@ -58,37 +58,42 @@
    check lib: nu orbit 0.152323 vs dJ/dE 0.152323;  Om1' orbit 1.059364 vs 1.059365
    check circ: nu orbit 0.163114 vs dJ/dE 0.163114;  Om1' orbit 0.983543 vs 0.983543
 ===== E = 0.1250
--- loop side: H_ref separatrix area 0.2782
-   predicted last regular torus (overlap): 0.1919  layer 0.0863  bounded by chain 1/8
-   predicted last regular torus (2/3 rule, primary chains): 0.0795  layer 0.1987  bounded by chain 1/5
-   HH last unlocked regular torus      : 0.1006  gap  0.1777
-   max |dH| along H_ref orbits 9.3e-10
+-- loop side: H_ref separatrix area 0.2777
+   predicted last regular torus (overlap): 0.1894  layer 0.0883  bounded by chain 1/8
+   predicted last regular torus (2/3 rule, primary chains): 0.0784  layer 0.1993  bounded by chain 1/5
+   HH last unlocked regular torus      : 0.1006  gap  0.1771
+   max |dH| along H_ref orbits 7.4e-10
    chains (dA > 1e-3 or q <= 8):  p/q (m,n)  A_ref  pred. full width | HH locked span, HH gap in unlocked tori
-   1/5   (1, -4)   0.1276  0.0960  | 0.1127-0.1302 (n=60), gap 0.1006-0.2177 = 0.1171
-   1/6   (3, -15)  0.1723  0.0006
-   2/13  (2, -11)  0.1893  0.0041
-   1/7   (3, -18)  0.2035  0.0001
-   1/8   (1, -7)   0.2257  0.0674
-   2/19  (2, -17)  0.2475  0.0025
-   1/11  (1, -10)  0.2605  0.0452
-   2/25  (2, -23)  0.2683  0.0021
-   1/14  (1, -13)  0.2726  0.0279
-   1/17  (1, -16)  0.2765  0.0172
-   1/20  (1, -19)  0.2777  0.0102
-   1/23  (1, -22)  0.2781  0.0060
-   1/26  (1, -25)  0.2782  0.0034
+   1/5   (1, -4)   0.1253  0.0938  | 0.1127-0.1302 (n=60), gap 0.1006-0.2177 = 0.1171
+   1/6   (3, -15)  0.1692  0.0007
+   2/13  (2, -11)  0.1862  0.0041
+   1/7   (3, -18)  0.2005  0.0001
+   1/8   (1, -7)   0.2230  0.0672
+   2/19  (2, -17)  0.2454  0.0025
+   1/11  (1, -10)  0.2589  0.0452
+   2/25  (2, -23)  0.2671  0.0022
+   1/14  (1, -13)  0.2716  0.0286
+   1/17  (1, -16)  0.2758  0.0177
+   1/20  (1, -19)  0.2771  0.0106
+   1/23  (1, -22)  0.2775  0.0062
+   1/26  (1, -25)  0.2776  0.0036
+   1/29  (1, -28)  0.2777  0.0020
    other HH plateaus: 1/4 0.0543-0.0566; 2/7 0.0304-0.0316
--- island: H_ref separatrix area 0.0588  [H_ref tori leave the grid before the separatrix: layer not computable]
-   predicted last regular torus (overlap): 0.0588  layer 0.0000
-   predicted last regular torus (2/3 rule, primary chains): 0.0588  layer 0.0000
-   HH last unlocked regular torus      : 0.0218  gap  0.0370
-   max |dH| along H_ref orbits 4.0e-10
+-- island: H_ref separatrix area 0.0896
+   predicted last regular torus (overlap): 0.0509  layer 0.0387  bounded by chain 1/6
+   predicted last regular torus (2/3 rule, primary chains): 0.0509  layer 0.0387  bounded by chain 1/6
+   HH last unlocked regular torus      : 0.0218  gap  0.0678
+   max |dH| along H_ref orbits 4.1e-10
    chains (dA > 1e-3 or q <= 8):  p/q (m,n)  A_ref  pred. full width | HH locked span, HH gap in unlocked tori
-   1/4   (1, -4)   0.0207  0.0102  | 0.0265-0.0318 (n=36), gap 0.0218-nan = nan
-   3/13  (3, -13)  0.0411  0.0226
-   2/9   (2, -9)   0.0426  0.0091
-   3/14  (3, -14)  0.0436  0.0195
+   1/4   (1, -4)   0.0202  0.0242  | 0.0265-0.0318 (n=36), gap 0.0218-nan = nan
+   1/5   (2, -10)  0.0500  0.0011
+   1/6   (1, -6)   0.0671  0.0324
+   1/7   (2, -14)  0.0769  0.0012
+   1/8   (1, -8)   0.0824  0.0233
+   1/10  (1, -10)  0.0874  0.0146
+   1/12  (1, -12)  0.0890  0.0089
+   1/14  (1, -14)  0.0894  0.0053
+   1/16  (1, -16)  0.0896  0.0031
    other HH plateaus: 3/10 0.0123-0.0126; 3/11 0.0207-0.0209
-   check lib: nu orbit 0.280155 vs dJ/dE 0.274595;  Om1' orbit 1.076699 vs 1.076455
-   check lib: nu orbit 0.261100 vs dJ/dE 0.241778;  Om1' orbit 1.093253 vs 1.088084
-   check circ: nu orbit 0.192387 vs dJ/dE 0.192387;  Om1' orbit 1.011452 vs 1.011452
+   check lib: nu orbit 0.217595 vs dJ/dE 0.217595;  Om1' orbit 1.094917 vs 1.094917
+   check circ: nu orbit 0.190413 vs dJ/dE 0.190413;  Om1' orbit 1.010369 vs 1.010369
