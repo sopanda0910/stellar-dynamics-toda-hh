@@ -242,6 +242,28 @@ So **H_ref(z) = E(z) is an exactly integrable Hamiltonian on all of phase space*
 
 ## 8. Conclusions
 
+**Verdict (2026-12-04, k₁ ≤ 7 numbers).** Is there an integrable starting point that beats *both* plain Toda and
+the harmonic oscillator (Birkhoff–Gustavson normal form, order N = 10)? **Not uniformly. The structural member
+κΦ_T(a x) comes closest.**
+
+| Error vs HH at E = 1/12 / 0.105 / 0.125 | Structural member (2nd order) | Oscillator N = 10 | Plain Toda (1st order) | Winner |
+|---|---|---|---|---|
+| Loop-orbit rotation number | −0.3 / −0.9 / −2.5% | −0.8 / −2.3 / −5.7% | −13 / −18 / −25% | member |
+| Integral conservation (median spread; §7) | 0.014 / 0.025 / 0.029 | 0.009 / 0.026 / 0.034 | 0.057 / 0.069 / 0.067 | member at 0.105–0.125, N = 10 at 1/12 |
+| Unstable triple residue | −0.4 / +1.1 / +4.4% | +2 / +3 / +3% | −47 / −55 / −61% | member below 0.125 |
+| Stable triple residue | −8 / −15 / −23% | −3 / −9 / −16% | −61 / −71 / −77% | **N = 10** |
+| Stable triple period | −0.35 / −1.0 / −2.5% | −0.0 / −0.3 / −0.9% | −4 / −7 / −11% | **N = 10** |
+| Island chains (1/5 width), chaos onset, chaotic-layer edge | predicted (1/5 width 0.68–1.19 × HH's over E = 0.100–0.125; onset E ≈ 0.10–0.11; layer edges in README §3) | cannot exist: the normal form is integrable with no island chains | chains 2–4× too narrow; onset far too late | member |
+
+- **Plain Toda.** Both the member and the oscillator beat it everywhere.
+- **Oscillator N = 10.** It keeps a real lead on the stable triple orbit, its residue and its period. The
+  stable-triple error is beyond second order (method_checks.md §6). Only the calibrated resonant reference H_ref
+  fixes it, and that uses HH's own triple orbits as input.
+- **Structural member.** Everything about frequencies, conservation and chaos is better with it, and that includes
+  the resonant reference H_ref built on it. Chaos is what the oscillator theory cannot describe at all.
+
+The points below are the original conclusions (k₁ ≤ 3 era). §9 has the k₁ ≤ 7 update they are superseded by.
+
 1. **Within integrable potentials, A₂ Toda is the only viable base.** Every other Toda-type system obtainable from higher dimensions has the wrong linear frequency ratio.
 2. **How the member is chosen matters more than anything else tried.** Fitting the potential over the region the orbits occupy, rather than matching Taylor coefficients, gives a reference whose first-order theory:
    - beats plain Toda 3–6× on every measure;

@@ -256,6 +256,9 @@ Interactive viewers:
 | `twist_test.py` | `--plot` | ~3 min (14 processes; needs the cached chaos maps) |
 | `second_order.py` | (always recomputes) | ~2 min (needs `results/resonance_rows.pkl`) |
 | `method_checks.py` | `plot` (figures of folder 09, seconds) | seconds to ~1 min each; `eps` ~10–20 min (measurements cached) |
+| `torus_shape.py` | `--plot` | ~10 min (14 processes); `--cal` for the calibrated island |
+| `collab_checks.py` | (parts `endpoints fftres integrator`) | ~2–15 min each |
+| `sos_gallery.py` | (always integrates) | ~2 min |
 | `rows_k7.py` | (data only) | ~1 min (14 processes): adds k₁ ≤ 7 harmonics to the stored structural, dense and plain-Toda tori |
 | `stickiness.py`, `poisson_counts.py`, `sticky_attribution.py` | default (< 1 min) | needs `make_data.py E` (~13 min per E) |
 | `orbit_gallery.py` | default | `--recompute` (~1 min per E) |

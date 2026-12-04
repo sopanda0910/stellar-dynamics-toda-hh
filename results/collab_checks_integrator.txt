@@ -1,0 +1,5 @@
+== integrator
+regular HH loop-side orbit, E = 0.105, launched at y = 0.2013, p_y = 0, t <= 1000
+  Yoshida-6 dt=0.02: max |dE| 1.1e-13; 163 crossings (DOP853 163); max |section point difference| 4.6e-10 ; rotation number 0.2492566143 vs DOP853 0.2492566143 (+5.2e-12)
+  Yoshida-6 dt=0.01: max |dE| 8.3e-15; 163 crossings (DOP853 163); max |section point difference| 3.3e-10 ; rotation number 0.2492566143 vs DOP853 0.2492566143 (+4.4e-12)
+  Yoshida-6 dt=0.005: max |dE| 8.7e-15; 163 crossings (DOP853 163); max |section point difference| 3.3e-10 ; rotation number 0.2492566143 vs DOP853 0.2492566143 (+4.4e-12)

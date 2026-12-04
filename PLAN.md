@@ -790,3 +790,33 @@ Each step was checked against something computed independently.
   - folder 03, which is first order only.
 
   All are noted in their guides.
+
+## Collaborator repo compared (2026-12-04, `docs/sections/collaborator_comparison.md`)
+
+- `external/FrontierFellowship_Projects` (gitignored, read only): the same programme with plain Toda, polar
+  action cycles (loop tori only, |u| ≳ 0.5), and first/second-order PT including perturbed-torus shapes.
+- **Cross-check passes.** Ω at (E, I) = (0.1, 0.95) agrees to all 9 printed digits, and J likewise after the basis
+  map J_R = J₁ − J₂, J_φ = 2J₂ − J₁. h₀ agrees to 4e-6 and H₂ to 1e-5 at E_T = 0.133658, I = 1.671794.
+- **Their limits:** no access to u = 0 (the triple island); a misplaced first-order (5,9) = 1/5 chain at
+  E = 0.125, since first-order plain-Toda frequencies are unconverged; first-order chain widths.
+- **Worth adopting:** a torus-shape test of second-order PT (invariance residual, section-curve distance);
+  analytic I_max(E) and loop-orbit checks of the u = ±1 ends; N vs N/2 classification of resolved modes.
+
+## Collaborator follow-ups (2026-12-04)
+
+- **Torus-shape test** (`torus_shape.py`). The H_ref section curve is compared with a numerical H_ε orbit
+  launched on it (E = 0.105).
+  - **Loop side.** The shape error with the first-order generator is ∝ ε² (0.40 → 0.095%, 0.27 → 0.059%); without
+    the generator it is ∝ ε. HH (ε = 1): 3.4%.
+  - **Island.** The generator does not help. The HH torus through the same point encloses 11% more area at ε = 1;
+    the absolute mismatch is ∝ ε², so it is the 2nd-order part of the coordinate map, which matters against an
+    island √ε wide. The calibrated H_ref gives the same result.
+  - **Next step if island shapes matter:** a second-order generator (the collaborator's W_J g₂ + ½W_JJ g₁g₁).
+  - **Bugs fixed on the way:** θ₂ was sampled over 2π/3 instead of 2π; chain-locked HH launches are now rejected.
+- **Exact checks** (`collab_checks.py`).
+  - I_max(E) matches the closed form to ≤9e-16; loop centres match the closed-form loop orbit to 1e-9.
+  - Tori extrapolated to u = 1 match the loop orbit: Ω to 5e-6, ρ to 4e-5.
+  - 64² FFT = 128² to 2e-13.
+  - DOP853 = Yoshida-6 to 3e-10 (after fixing my own comparison: the t = 0 launch event offset the crossing lists
+    by one).
+- **Gallery** (`sos_gallery.py`): `figures/01_hh_phase_space/sos_gallery__{low,high}.png`.

@@ -263,3 +263,37 @@ period T, and the Greene residue R = (2 − Tr M)/4 of the 2 × 2 monodromy M of
   ([phase1](../sections/phase1.md) §4, Caveats).
 - Bifurcation energies are located only to the step size (about 0.002). Only period-1 orbits are followed:
   the orbits born at the bifurcations, and higher-period island chains, are not.
+
+---
+
+## `sos_gallery__low.png`, `sos_gallery__high.png`: Toda and HH sections over a range of energies
+
+**Made by.** `.venv/Scripts/python scripts/sos_gallery.py` (~2 min). The layout follows the collaborator's
+`sos_energies.png` ([collaborator_comparison.md](../sections/collaborator_comparison.md)).
+
+**What is computed.**
+- **Numerical orbits only.** Each row integrates both potentials at the same energy E (Yoshida-4, dt = 0.02,
+  t = 1500): left Φ_T with H_Toda = E, right Φ_HH with H_HH = E.
+  - `__low`: E = 0.01, 0.05, 1/12, 0.105.
+  - `__high`: E = 0.125, 0.145, 0.163.
+- **Launches.** About 30 orbits per panel, started on the line p_y = 0 of the section x = 0, p_x > 0 (y across the
+  allowed interval) and on a vertical line through its middle.
+- **No perturbation theory.** This is plain Toda at the same energy, not the fitted member.
+
+**How to read it.**
+- Each orbit has its own colour. The black curve is the boundary of the allowed region on the section.
+- **Toda is integrable,** so every orbit draws a curve:
+  - closed ovals around the clockwise loop orbit on the right (u > 0);
+  - C-shaped arcs on the left (u < 0). These are tori that cut this section in arcs, not closed curves; see
+    `09_method_checks/method_checks__crossing.png`.
+- **In HH,** scattered dots are chaotic orbits.
+
+**What it shows.**
+- At E = 0.01 and 0.05 the two sections are almost identical: HH is Toda to cubic order.
+- **The triple-orbit island.** Toda's resonant torus (u = 0) breaks into HH's three-island chain. Two islands are
+  visible above and below the axis near y ≈ 0.
+- **The chaotic sea grows** from a thin layer at 1/12 to most of the section at 0.145–0.163. Toda's section at
+  the same energies stays fully regular.
+- **The HH loop island** (right) shrinks and at 0.163 splits into the period-2 pair described in folder 08.
+
+**Caveats.** t = 1500 is short. Sticky orbits can look regular, and thin chains are only partly filled.

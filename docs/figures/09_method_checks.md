@@ -87,3 +87,68 @@ the lines are of that size.
 - **Canonicity:** the Poisson brackets of the computed (θ, J) are canonical to 1e-6, on both sides of u = 0 and
   both halves of each torus.
 - **Fourier coefficients h_k** match windowed time averages along orbits to 2e-7, phases included.
+
+---
+
+## `method_checks__torus_shape.png`, `method_checks__torus_shape_scaling.png`: are the predicted tori the right *shape*?
+
+**Made by.** `.venv/Scripts/python scripts/torus_shape.py` (~10 min, 14 processes; `--plot` redraws). Results are in
+`results/torus_shape.txt`. The calibrated island case is `--cal`, giving `results/torus_shape_cal.txt`. The idea
+comes from the collaborator's perturbed-torus diagnostics
+([collaborator_comparison.md](../sections/collaborator_comparison.md)).
+
+**Why.** Every other test compares rotation numbers with enclosed areas, i.e. frequencies. This one compares the
+section curve of a predicted torus point by point with the section curve of a numerically integrated orbit.
+
+**What is computed.** Three predictions of the same section curve (x = 0, p_x > 0), at HH energy E = 0.105:
+- **0th order (blue, dotted).** The exact member (Toda) torus through a point of the numerical orbit, with its
+  actions held constant. Loop side only: inside the island the member torus through a point is a loop torus, not
+  comparable.
+- **H_ref torus (orange, dashed).** The torus of the resonant reference H_ref = H̄(J) + 2A(J) cos 3θ₂, with
+  second-order H̄ and A and k₁ ≤ 7, drawn as if its normal-form variables (J′, θ′) were the member's.
+- **H_ref + 1st-order generator (green, solid).** The same torus mapped back to the member's variables with the
+  first-order Lie generator: J = J′ − ∂w/∂θ, where ∂w/∂θ = Σ k h_k e^{ik·θ}/(k·Ω) over the non-resonant k.
+  - Each point needs the member torus at its (θ₂, J₂), rebuilt in the stored basis.
+  - The shift in J is applied by linearising z(J, θ) over neighbouring tori.
+
+**The numerical side.** An orbit of H_ε = member + εΔ″ (ε = 1 is HH) is launched on each predicted curve. The
+first launch point whose orbit goes all the way round the curve is used; chain-locked orbits are rejected.
+
+**The error.** The rms distance of the predicted points from the numerical curve, divided by the rms radius of
+the predicted curve.
+
+**How to read it.** The first figure shows the three panels at ε = 1:
+- the loop side at 35% and at 70% of the separatrix area;
+- inside the triple-orbit island at 50%.
+
+Grey dots are the HH orbit. The second figure shows the error against ε on log axes, with ε and ε² reference lines.
+
+**What it shows.**
+
+| Torus | ε | 0th order | H_ref torus | H_ref + generator |
+|---|---|---|---|---|
+| loop, 35% | 1 / 0.5 / 0.25 | 12.9 / 3.7 / 1.6% | 6.0 / 2.9 / 1.4% | 3.4 / 0.40 / 0.095% |
+| loop, 70% | 1 / 0.5 / 0.25 | 5.4 / 2.9 / 1.9% | 16 / 2.0 / 0.96% | 3.4 / 0.27 / 0.059% |
+| island, 50% | 1 / 0.5 / 0.25 | — | 5.2 / 1.9 / 0.96% | 5.3 / 2.8 / 1.1% |
+
+- **Loop side.** The H_ref torus alone is off at O(ε), as a normal-form torus must be. Mapped back with the
+  generator, the error falls as ε² (×4.2 and ×4.6 per halving). That is the scaling first-order theory requires,
+  so the generator, its sign and the angle conventions are all right. On HH itself (ε = 1) the predicted loop tori
+  match the true ones to 3.4% in shape.
+- **Island.** The generator does not help.
+  - **What H_ref gets right.** The predicted curve encloses exactly H_ref's own action: 0.0550 vs 2πJ_lib = 0.0553,
+    member units.
+  - **What is missing.** The HH orbit through the same point encloses 11% more at ε = 1 (5% at 0.5, 2% at 0.25).
+    The absolute area mismatch falls as ε² (×3.5, ×3.3 per halving), so it is the second-order part of the
+    torus-to-coordinates map.
+  - **Why it matters only here.** That ε² error is small next to the O(1) loop tori, but not next to an island
+    only √ε wide.
+  - **The fix.** Island shapes need the second-order generator, which is exactly the collaborator's second-order
+    embedding W_J g₂ + ½W_JJ g₁g₁.
+  - **Calibration cannot help.** The calibrated H_ref gives the same 5.4% (`--cal`), because it changes H_ref's
+    energy function, not the map back to coordinates.
+
+**Caveats.**
+- Each value is one torus and one numerical orbit.
+- The 70% loop torus at ε = 1 lies near the 1/8 chain, which is why the uncorrected error jumps to 16% there.
+- The linearisation of z(J, θ) is itself accurate only to O(δJ²), the same order as the first-order shape error.

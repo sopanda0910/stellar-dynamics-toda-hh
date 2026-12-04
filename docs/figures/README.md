@@ -48,6 +48,8 @@ integrable one, Toda:
 - [`periodic_orbits_hh.png`](../../figures/01_hh_phase_space/periodic_orbits_hh.png)
 - [`regular_fraction_hh.png`](../../figures/01_hh_phase_space/regular_fraction_hh.png)
 - [`sos_compare.png`](../../figures/01_hh_phase_space/sos_compare.png)
+- [`sos_gallery__high.png`](../../figures/01_hh_phase_space/sos_gallery__high.png)
+- [`sos_gallery__low.png`](../../figures/01_hh_phase_space/sos_gallery__low.png)
 
 ### [02_toda_tori](02_toda_tori.md): Toda's exact tori
 
@@ -128,6 +130,8 @@ integrable one, Toda:
 
 - [`method_checks__crossing.png`](../../figures/09_method_checks/method_checks__crossing.png)
 - [`method_checks__eps_scaling.png`](../../figures/09_method_checks/method_checks__eps_scaling.png)
+- [`method_checks__torus_shape.png`](../../figures/09_method_checks/method_checks__torus_shape.png)
+- [`method_checks__torus_shape_scaling.png`](../../figures/09_method_checks/method_checks__torus_shape_scaling.png)
 
 ### archive_k1le3
 

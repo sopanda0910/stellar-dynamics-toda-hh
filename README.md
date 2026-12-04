@@ -19,6 +19,7 @@ Details live in:
 | [docs/sections/](docs/sections/) | One document per stage: method, code walkthrough, figures, numbers, caveats |
 | [docs/figures/README.md](docs/figures/README.md) | **Every figure**, by folder, with a guide per folder: what is numerical vs which order of perturbation theory, which energy and units, how to read each panel |
 | [docs/sections/method_checks.md](docs/sections/method_checks.md) | **Methodology audit**: independent checks of every step of the theory (§8 below) |
+| [docs/sections/collaborator_comparison.md](docs/sections/collaborator_comparison.md) | Comparison with the collaborator's FrontierFellowship_Projects notebooks (cloned into the gitignored `external/`): their method, a numerical cross-check (tori, frequencies, h₀, H₂ agree to 1e-5), what each side can use |
 | [PLAN.md](PLAN.md) | The lab notebook: every result in the order it was obtained, including later corrections |
 
 ---

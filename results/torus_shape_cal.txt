@@ -1,0 +1,3 @@
+Torus-shape test at HH energy E = 0.105 (member units; error = rms distance / rms radius of the curve)
+columns: eps, torus (side, fraction of separatrix area), member (0th order), H_ref (normal form), H_ref + first-order generator
+  eps=1.000 lib  0.50:  member nan  Href 5.35e-02  Href+w 5.45e-02

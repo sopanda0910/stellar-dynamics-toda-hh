@@ -25,7 +25,7 @@ import numpy as np
 FIG_ROOT = Path(__file__).resolve().parents[1] / "figures"
 FOLDERS = {
     "01_hh_phase_space": ["chaos_maps_hh", "regular_fraction_hh", "periodic_orbits_hh", "periodic_families_hh",
-                          "sos_compare", "note_potential_contours"],
+                          "sos_compare", "sos_gallery", "note_potential_contours"],
     "02_toda_tori": ["toda_actions", "note_actions_stepping", "note_check1_spectrum", "note_check2_angles"],
     "03_first_order_toda": ["resonances_kOmega", "islands_compare", "islands_phase", "phase3_summary"],
     "04_toda_vs_oscillator": ["compare_integrals_fraction", "compare_integrals_maps", "compare_integrals_sections",

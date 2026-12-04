@@ -1,0 +1,19 @@
+== endpoints
+I_max(E): closed form (1 + 8E)^{3/2} - 1 vs numerical maximum of I on the line p_y = 0 (loop_centres)
+  E_T=0.0100: I_max numerical 0.122368923305  exact 0.122368923305  rel.diff 8.9e-16;  loop centres y numerical (-0.1020517704, +0.0955837455)  closed form (-0.1020517711, +0.0955837481)
+  E_T=0.0500: I_max numerical 0.656502339268  exact 0.656502339268  rel.diff 4.4e-16;  loop centres y numerical (-0.2263848969, +0.1973187048)  closed form (-0.2263848959, +0.1973187078)
+  E_T=0.0833: I_max numerical 1.151657414560  exact 1.151657414560  rel.diff 4.4e-16;  loop centres y numerical (-0.2878567793, +0.2429499596)  closed form (-0.2878567793, +0.2429499598)
+  E_T=0.1050: I_max numerical 1.495897433790  exact 1.495897433790  rel.diff 2.2e-16;  loop centres y numerical (-0.3197525911, +0.2656317980)  closed form (-0.3197525911, +0.2656317981)
+  E_T=0.1250: I_max numerical 1.828427124746  exact 1.828427124746  rel.diff 2.2e-16;  loop centres y numerical (-0.3455206765, +0.2835125539)  closed form (-0.3455206766, +0.2835125582)
+  E_T=0.1450: I_max numerical 2.174538706647  exact 2.174538706647  rel.diff 0.0e+00;  loop centres y numerical (-0.3686020561, +0.2992173130)  closed form (-0.3686020544, +0.2992173131)
+  E_T=0.1630: I_max numerical 2.497226109933  exact 2.497226109933  rel.diff 2.2e-16;  loop centres y numerical (-0.3875316083, +0.3118911232)  closed form (-0.3875316073, +0.3118911233)
+  E_T=0.2000: I_max numerical 3.192374029115  exact 3.192374029115  rel.diff 0.0e+00;  loop centres y numerical (-0.4221358792, +0.3346136762)  closed form (-0.4221358765, +0.3346136712)
+loop orbit from the closed-form point, E_T = 0.105: max |S/(3 sqrt(1+8E)) - 1| over t <= 60: 2.0e-12;  I/I_max at start +1.000000000000
+
+stored Toda tori (results/resonance_rows.pkl, plain Toda) extrapolated to u -> 1 (quadratic in u on the last 6 nodes)
+  E_T=0.02960: (J1-J2)/J1 -> +1.6e-06;  Omega1+Omega2 -> 1.0373608 vs 2pi/T_loop 1.0373609 (-1.1e-07);  rho -> 0.035070 vs loop monodromy 0.035070 (-3.4e-07);  closure 1e-13
+  E_T=0.05048: (J1-J2)/J1 -> +4.7e-06;  Omega1+Omega2 -> 1.0615660 vs 2pi/T_loop 1.0615664 (-4.1e-07);  rho -> 0.055584 vs loop monodromy 0.055586 (-1.4e-06);  closure 1e-14
+  E_T=0.08546: (J1-J2)/J1 -> +1.4e-05;  Omega1+Omega2 -> 1.0990063 vs 2pi/T_loop 1.0990077 (-1.3e-06);  rho -> 0.084401 vs loop monodromy 0.084407 (-6.0e-06);  closure 9e-14
+  E_T=0.11056: (J1-J2)/J1 -> +2.3e-05;  Omega1+Omega2 -> 1.1239113 vs 2pi/T_loop 1.1239138 (-2.2e-06);  rho -> 0.101849 vs loop monodromy 0.101861 (-1.2e-05);  closure 2e-14
+  E_T=0.13597: (J1-J2)/J1 -> +3.6e-05;  Omega1+Omega2 -> 1.1477477 vs 2pi/T_loop 1.1477515 (-3.4e-06);  rho -> 0.117411 vs loop monodromy 0.117433 (-2.2e-05);  closure 7e-14
+  E_T=0.16392: (J1-J2)/J1 -> +5.3e-05;  Omega1+Omega2 -> 1.1725921 vs 2pi/T_loop 1.1725979 (-4.9e-06);  rho -> 0.132561 vs loop monodromy 0.132597 (-3.7e-05);  closure 3e-14

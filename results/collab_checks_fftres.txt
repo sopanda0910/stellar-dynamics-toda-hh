@@ -1,0 +1,6 @@
+== fftres
+member tori at E = 0.105 (E_T = 0.20162); production grid 64^2, compared with 32^2 and 128^2
+  u=+0.921: max|h64-h128|/max|h| = 8.8e-14  (32^2 vs 128^2 on |k2|<16: 1.1e-12);  modes above 1e-9 max|h|: 75, unresolved at 64: 0 (largest |h| among them 0.0e+00 of max);  share of sum |h|^2/|k.Omega| in unresolved modes 0.0e+00
+  u=+0.485: max|h64-h128|/max|h| = 2.0e-13  (32^2 vs 128^2 on |k2|<16: 1.7e-11);  modes above 1e-9 max|h|: 103, unresolved at 64: 0 (largest |h| among them 0.0e+00 of max);  share of sum |h|^2/|k.Omega| in unresolved modes 0.0e+00
+  u=+0.048: max|h64-h128|/max|h| = 1.9e-13  (32^2 vs 128^2 on |k2|<16: 3.4e-11);  modes above 1e-9 max|h|: 113, unresolved at 64: 0 (largest |h| among them 0.0e+00 of max);  share of sum |h|^2/|k.Omega| in unresolved modes 0.0e+00
+  u=-0.485: max|h64-h128|/max|h| = 1.8e-13  (32^2 vs 128^2 on |k2|<16: 1.7e-11);  modes above 1e-9 max|h|: 103, unresolved at 64: 0 (largest |h| among them 0.0e+00 of max);  share of sum |h|^2/|k.Omega| in unresolved modes 0.0e+00

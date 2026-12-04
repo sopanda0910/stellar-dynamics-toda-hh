@@ -230,6 +230,37 @@ How the repair was done and checked:
 - Effect on the k₁ ≤ 3 first-order results: ≤1e-4 relative (sensitivity study), and 0.6–1% on two second-order
   triple entries at 1/12 (deformation fit).
 
+## 6.2 Torus shapes (`scripts/torus_shape.py`)
+
+This test compares the section curve of a predicted torus with that of a numerically integrated orbit, for
+H_ε = member + εΔ″ (full description in `docs/figures/09_method_checks.md`).
+
+**Loop side: correct.**
+- The H_ref torus mapped back with the first-order Lie generator (J = J′ − ∂w/∂θ) matches in shape with an error
+  ∝ ε²: 0.40% → 0.095% and 0.27% → 0.059% from ε = 0.5 to 0.25.
+- Without the generator the error is ∝ ε.
+- On HH (ε = 1) the shape error is 3.4%.
+
+**Island: needs second order.**
+- H_ref's island tori are right in action, but the HH torus through the same point is larger by an absolute area
+  ∝ ε².
+- That is the second-order part of the coordinate map. It is negligible against the O(1) loop tori but not against
+  an island √ε wide.
+- Island shapes therefore need the second-order generator. Calibration cannot help: it changes H_ref, not the map.
+
+## 6.3 Exact endpoints, Fourier resolution, integrator (`scripts/collab_checks.py`)
+
+- **Endpoints.**
+  - I_max(E) = (1 + 8E)^{3/2} − 1, the collaborator's Lax-matrix bound, equals our numerical maximum to ≤9e-16.
+  - The loop orbit's closed form, S̃(q) = 3√(1+8E), gives the loop centres to 1e-9 and is conserved along the
+    integrated orbit to 2e-12.
+  - Our tori extrapolated from u = 0.97 to 1 reproduce the loop orbit: J₁ − J₂ → 0 to 5e-5, Ω₁ + Ω₂ → 2π/T_loop
+    to 5e-6, and ρ → its monodromy rotation number to 4e-5.
+- **Fourier resolution.** The stored 64² coefficients equal 128² to 2e-13 relative, at u = ±0.49, 0.05 and 0.92.
+  No mode up to |k₂| = 30 is unresolved.
+- **Integrator.** DOP853 against an independent 6th-order symplectic integrator on a regular HH orbit: section
+  points agree to 3e-10 and the rotation number to 4e-12.
+
 ## 7. Summary
 
 | Step | Status |
@@ -240,6 +271,9 @@ How the repair was done and checked:
 | Angle origin and orientation (the "sign around the torus") | consistent: mirror relation to 1e-10 (§2), Fourier phases match orbits to 2e-7 (§5) |
 | Section rotation-number formulas | right for u > 0 and the island; the section's cycle class changes at u = 0 (§4) |
 | h_k | match orbit time averages to 2e-7 (§5) |
+| Torus shapes (loop side) | match numerical tori with error ∝ ε² after the first-order generator; 3.4% on HH (§6.2) |
+| Torus shapes (island) | need the second-order generator (absolute error ∝ ε², large against the √ε-wide island) (§6.2) |
+| Exact endpoints, FFT resolution, integrator | I_max to 1e-15, loop orbit to 1e-9; 64² FFT converged to 2e-13; DOP853 = Yoshida-6 to 3e-10 (§6.3) |
 | Stored torus grids | four files had basis-jump nodes at u < 0; repaired, all pass the mirror check to 2e-10 (§6.1) |
 | First-order theory | error ∝ ε² (§6) |
 | Second-order resonant (island) | error falls faster than ε² (§6) |
