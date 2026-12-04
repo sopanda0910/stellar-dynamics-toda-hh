@@ -25,7 +25,7 @@ Usage
   python scripts/loop_chains.py --plot   # analyse + plot from results/loop_chains_E*.npz (seconds)
 
 Writes results/loop_chains_E*.npz (ys, rho, rho_T, rho_B), results/loop_chains.txt,
-figures/loop_chains.png
+figures/04_toda_vs_oscillator/loop_chains.png
 """
 import sys
 from pathlib import Path
@@ -173,8 +173,8 @@ def plot(P):
         p, a = P[E], ax[c]
         ys = p["ys"]
         a.plot(ys, p["rho"], "k.", ms=2.2, zorder=3)
-        a.plot(ys, p["rho_T"], "-", color=TODA_BARE, lw=1.8)
-        a.plot(ys, p["rho_B"], "-", color=TODA_H0, lw=2)
+        a.plot(ys, p["rho_T"], ":", color=TODA_BARE, lw=2)
+        a.plot(ys, p["rho_B"], "--", color=TODA_H0, lw=2)
         for ch in p["chains"]:
             a.axhline(ch["val"], color="0.55", lw=0.8, ls=":")
             a.text(ys[-1], ch["val"], f"ρ = 1/{ch['q']} ", fontsize=8, va="bottom", ha="right", color="0.35")
@@ -182,35 +182,32 @@ def plot(P):
             a.plot(ch["y_r"], ch["val"], "v", color=TODA_H0, ms=8, mec="k", mew=0.6, zorder=4)
             if np.isfinite(ch["y_hh"]) and ch["gap_hh"] < 0.05:
                 # at E = 0.145 the crossing of 1/8 is at the edge of the chaotic sea
-                txt = (f"HH: ρ crosses 1/{ch['q']} at the\nedge of the chaotic sea\n(no clean chain)"
-                       if E > 0.14 else f"HH 1/{ch['q']} chain: jump in ρ\n(the line passes through\nits X points)")
+                txt = (f"HH crosses 1/{ch['q']}\nat the chaotic sea" if E > 0.14
+                       else f"HH jump across 1/{ch['q']}")
                 a.annotate(txt, (ch["y_hh"], ch["val"]),
-                           (ch["y_hh"] + 0.02, ch["val"] + 0.12), fontsize=8, ha="left",
+                           (ch["y_hh"] + 0.02, ch["val"] + 0.12), fontsize=8.5, ha="left",
                            arrowprops=dict(arrowstyle="->", color="k", lw=0.8))
         for q, pl in p["hh_pl"]:
             a.axvspan(pl[0], pl[1], color="0.6", alpha=0.35, lw=0)
-            a.text(0.5 * (pl[0] + pl[1]), 0.485, f"1/{q}", fontsize=7.5, ha="center", va="top", color="0.25")
-        a.set(xlabel="y on the line p_y = 0   (left end: X point,  right end: loop orbit)",
-              title=f"E = {E}", ylim=(0, 0.5), xlim=(ys[0] - 0.005, ys[-1] + 0.005))
+            a.text(0.5 * (pl[0] + pl[1]), 0.485, f"1/{q}", fontsize=8, ha="center", va="top", color="0.25")
+        a.set(xlabel="y on the line p_y = 0 of the section  (X point → loop orbit)",
+              title=f"HH energy E = {E}", ylim=(0, 0.5), xlim=(ys[0] - 0.005, ys[-1] + 0.005))
         if c == 0:
             a.set_ylabel("rotation number ρ about the loop orbit\n(turns per section crossing)")
-    ax[0].text(0.02, 0.6, "scatter on the left:\nchaotic orbits (ρ undefined)", transform=ax[0].transAxes,
-               fontsize=8, color="0.3")
-    hand = [Line2D([], [], color="k", marker=".", ls="", ms=6, label="HH, measured ρ (one orbit per point, T = 15000)"),
-            Line2D([], [], color=TODA_BARE, lw=1.8, label="Toda frequencies only (zeroth order)"),
-            Line2D([], [], color=TODA_H0, lw=2, label="Toda + ∂h₀/∂J (first order)"),
+    hand = [Line2D([], [], color="k", marker=".", ls="", ms=6, label="HH (numerical orbits): ρ of one orbit"),
+            Line2D([], [], color=TODA_BARE, lw=2, ls=":", label="0th order (Toda): ρ from Ω"),
+            Line2D([], [], color=TODA_H0, lw=2, ls="--", label="1st-order PT: ρ from Ω + ∂h₀/∂J"),
             Patch(color="0.6", alpha=0.35, label="HH island chain: ρ locked at 1/q (label at top)"),
-            Patch(color=TODA_BAND, alpha=0.6, label="Toda first-order chain: pendulum separatrix width"),
-            Line2D([], [], color=TODA_H0, marker="v", mec="k", mew=0.6, ls="", ms=8,
-                   label="Toda first-order chain centre (bands may be too thin to see)"),
-            Line2D([], [], color="0.55", ls=":", label="resonant value ρ = 1/q of a Toda (1, k₂) resonance")]
-    fig.legend(handles=hand, loc="lower center", ncol=4, frameon=False, fontsize=9)
-    fig.suptitle("Island chains around the loop orbit: where HH has them vs where Toda first order predicts them\n"
-                 "ρ = mean angle turned about the loop fixed point per section crossing ÷ 2π; a chain = an interval "
-                 "where ρ sits at a rational 1/q.  The oscillator normal form predicts no chains at all.",
-                 fontsize=11)
+            (Patch(color=TODA_BAND, alpha=0.6),
+             Line2D([], [], color=TODA_H0, marker="v", mec="k", mew=0.6, ls="", ms=8)),
+            Line2D([], [], color="0.55", ls=":", label="ρ = 1/q of a Toda (1, k₂) resonance")]
+    labels = [h.get_label() for h in hand[:4]] + ["1st-order PT chain: centre ▼ and pendulum width"] + \
+             [hand[5].get_label()]
+    fig.legend(hand, labels, loc="lower center", ncol=3, frameon=False, fontsize=9)
+    fig.suptitle("Island chains around the loop orbit on the HH section x = 0, p_x > 0: "
+                 "numerical HH vs first-order Toda perturbation theory", fontsize=12)
     fig.tight_layout(rect=(0, 0.1, 1, 1))
-    fig.savefig(ROOT / "figures" / "loop_chains.png", dpi=110)
+    fig.savefig(ps.figpath("loop_chains.png"), dpi=110)
     plt.close(fig)
 
 

@@ -9,8 +9,11 @@ so
 A node at u < 0 is replaced by the mirror of its +u partner when its J1 differs from the partner's.
 
 Usage: python scripts/fix_mirror_rows.py --check   (rebuild every u < 0 node of the clean energies, report the error)
-       python scripts/fix_mirror_rows.py           (repair results/structural_rows.pkl and structural_rows_k7.pkl,
-                                                    keeping *.bak copies)
+       python scripts/fix_mirror_rows.py --scan    (mirror error of every row in every *rows*.pkl, no changes)
+       python scripts/fix_mirror_rows.py [files]   (repair; default results/structural_rows.pkl and
+                                                    structural_rows_k7.pkl; keeps *.bak copies)
+Found corrupt so far (2026-12-03/04): structural_rows*.pkl at E = 0.125 (21 nodes); dense_rows.pkl at E = 0.13,
+0.135, 0.15 (all u < 0, u = -0.97..-0.68).
 """
 import pickle
 import shutil
@@ -60,6 +63,32 @@ def check():
         print(f"E={r['E']:.4f} E_T={r['E_T']:.5f}: " + "  ".join(f"{k} {v:.1e}" for k, v in err.items()))
 
 
+def label(r):
+    return f"E={r['E']:.4f}" if "E" in r else f"key={r.get('key')}"
+
+
+def scan():
+    for f in sorted((ROOT / "results").glob("*rows*.pkl")):
+        rows = pickle.loads(f.read_bytes())
+        if not isinstance(rows, list) or not rows or "rows" not in rows[0]:
+            continue
+        worst, nbad = 0.0, 0
+        for r in rows:
+            T = r["rows"]
+            if T is None:
+                continue
+            us = np.array([t["u"] for t in T])
+            for t in T:
+                if t["u"] >= 0:
+                    continue
+                p = T[int(np.argmin(np.abs(us + t["u"])))]
+                if abs(p["u"] + t["u"]) > 1e-9:
+                    continue
+                e = float(np.abs(mirror(p, t["u"])["J"] - np.asarray(t["J"])).max() / np.abs(p["J"]).max())
+                worst = max(worst, e); nbad += e > 1e-6
+        print(f"{f.name:40s} worst mirror error in J {worst:.1e}; nodes off (>1e-6): {nbad}")
+
+
 def repair(name):
     f = ROOT / "results" / name
     rows = pickle.loads(f.read_bytes())
@@ -76,7 +105,7 @@ def repair(name):
                 continue
             if abs(t["J"][0] - p["J"][0]) > 1e-6 * abs(p["J"][0]):
                 T[i] = mirror(p, t["u"]); n += 1
-                print(f"  {name}: E={r['E']:.4f} E_T={r['E_T']:.5f} u={t['u']:+.3f} repaired "
+                print(f"  {name}: {label(r)} E_T={r['E_T']:.5f} u={t['u']:+.3f} repaired "
                       f"(J1 {t['J'][0]:+.4f} -> {p['J'][0]:+.4f})")
     if n:
         shutil.copy(f, f.with_suffix(".pkl.bak"))
@@ -85,8 +114,11 @@ def repair(name):
 
 
 if __name__ == "__main__":
+    files = [a for a in sys.argv[1:] if not a.startswith("-")]
     if "--check" in sys.argv:
         check()
+    elif "--scan" in sys.argv:
+        scan()
     else:
-        repair("structural_rows_k7.pkl")
-        repair("structural_rows.pkl")
+        for f in files or ["structural_rows_k7.pkl", "structural_rows.pkl"]:
+            repair(f)

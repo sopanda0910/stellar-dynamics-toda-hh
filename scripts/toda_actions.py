@@ -16,7 +16,7 @@ Omega_slow changes sign through I = 0.
 
 Usage: python scripts/toda_actions.py [E1 E2 ...]   (builds tori: ~minutes per E on 14 cores)
        python scripts/toda_actions.py --plot        (replot from results/, seconds)
-Writes results/toda_tori_E<E>.npz, figures/toda_actions.png
+Writes results/toda_tori_E<E>.npz, figures/02_toda_tori/toda_actions.png
 """
 import sys
 from multiprocessing import Pool
@@ -120,17 +120,14 @@ def plot(results):
     ulab = ("u = I / I_max  = position across the torus family\n"
             "(u = −1: counter-clockwise loop orbit,  u = +1: clockwise loop orbit)")
     # (a) actions
-    aJ.plot([], [], "k-", label="J₁  fast action (≈ E / ω, nearly constant)")
+    aJ.plot([], [], "k-", label="J₁  fast action (nearly constant across the family)")
     aJ.plot([], [], "k--", label="J₂  slow action (0 at the ccw loop u = −1, = J₁ at the cw loop u = +1)")
     aJ.legend(loc="lower right")
     aJ.set(xlabel=ulab, ylabel="action  J = (1/2π) ∮ p·dq",
-           title="(a) The two Toda actions across each energy surface")
+           title="(a) The two Toda actions across each Toda energy surface")
     # (b) fast frequency
     aW.set(xlabel=ulab, ylabel="fast frequency  Ω₁ = ∂H/∂J₁",
-           title="(b) Fast frequency (≈ 1 = harmonic limit; grows with E)")
-    aW.text(0.97, 0.97, "basis continued smoothly from u = +1, so Ω₁ is not symmetric in u:\n"
-            "at u → −1 the same lattice vector is the loop's 'fast + slow' combination",
-            transform=aW.transAxes, fontsize=8, color="0.3", ha="right", va="top")
+           title="(b) Fast frequency (1 = harmonic limit)")
     # (c) rotation number
     for q in qs:
         for sgn in (-1, 1):
@@ -139,27 +136,21 @@ def plot(results):
                     va="center", transform=aR.get_yaxis_transform())
     aR.axhline(0, color="k", lw=0.6)
     aR.axvline(0, color="k", lw=0.6, ls=":")
-    aR.annotate("I = 0: fully resonant torus\n(Ω₂ = 0, every orbit periodic;\n"
-                "HH breaks it into the triple orbits)", xy=(0, 0), xytext=(-0.95, 0.06),
+    aR.annotate("u = 0: resonant torus (Ω₂ = 0)", xy=(0, 0), xytext=(-0.95, 0.07),
                 fontsize=8, arrowprops=dict(arrowstyle="->", color="0.3"), color="0.2")
-    aR.set(xlabel=ulab, ylabel="section rotation number  ρ = Ω₂ / ω_x",
-           title="(c) Rotation number on the x = 0 section (dotted: ±1/q)")
-    aR.text(0.97, 0.03, "ω_x = rate of upward x = 0 crossings (NAFF of x + i p_x)\n"
-            "|ρ| ≤ 0.13 ⇒ Toda's own resonances are only 1/q with q ≳ 8",
-            transform=aR.transAxes, fontsize=8, va="bottom", ha="right", color="0.3")
+    aR.set(xlabel=ulab, ylabel="section rotation number  ρ = Ω₂ / ω_x\n(ω_x = rate of upward x = 0 crossings)",
+           title="(c) Section rotation number about the loop orbits u = ±1 (dotted: ±1/q)")
     # (d) scan geometry
     aS.set(xlabel="y on the line p_y = 0 of the section x = 0, p_x > 0\n(each dot = one torus built through that point)",
            ylabel="u = I / I_max of that torus",
-           title="(d) Where the tori were launched: the scan visits most tori twice")
-    aS.text(0.97, 0.04, "max / min of I along the line\n= the two loop orbits (centres of the nested curves)",
-            transform=aS.transAxes, fontsize=8, color="0.3", ha="right")
+           title="(d) Launch points of the scan: most tori are crossed twice")
     Es = [d["E"] for d in results]
-    ps.energy_colorbar(fig, ax.ravel().tolist(), lo=0.02, label="energy E  (line colour)")
-    fig.suptitle("Toda tori from the period lattice of the H and I flows: actions and frequencies "
-                 "across each energy surface\n(energies E = " + ", ".join(f"{E:.3f}" for E in Es)
+    ps.energy_colorbar(fig, ax.ravel().tolist(), lo=0.02, label="Toda energy E_T  (line colour)")
+    fig.suptitle("Toda tori (exact, numerical, from the period lattice of the H and I flows): actions and "
+                 "frequencies across each energy surface\n(Toda energies E_T = " + ", ".join(f"{E:.3f}" for E in Es)
                  + ";  Toda has no separatrix here — one family of tori from loop to loop)",
                  fontsize=11)
-    fig.savefig(ROOT / "figures" / "toda_actions.png")
+    fig.savefig(ps.figpath("toda_actions.png"))
 
 
 def main():

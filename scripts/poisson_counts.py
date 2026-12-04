@@ -22,7 +22,7 @@ chaotic component, so no partial-island area correction is needed):
 Structure: analyse(E) computes everything for one energy from saved data
 (seconds); plot_maps() and plot_summary() only draw.
 
-Writes figures/poisson_maps.png, figures/poisson_summary.png,
+Writes figures/08_stickiness/poisson_maps.png, figures/08_stickiness/poisson_summary.png,
 results/poisson_summary.txt
 """
 import sys
@@ -124,7 +124,7 @@ def analyse(E):
 
 
 def plot_maps(res):
-    """figures/poisson_maps.png: local dispersion D_c over the section, one panel per E."""
+    """figures/08_stickiness/poisson_maps.png: local dispersion D_c over the section, one panel per E."""
     ps.use()
     fig, axs = plt.subplots(2, 4, figsize=(17, 9), layout="constrained")
     axs = axs.ravel()
@@ -156,14 +156,6 @@ def plot_maps(res):
                                                   "(< 5 crossings per orbit per cell on average)"),
                         Patch(facecolor="white", edgecolor="k", label="energetically forbidden")],
                loc="upper left", fontsize=9, frameon=False)
-    leg.text(0.0, 0.66,
-             "Each cell: 6 × 6 map pixels. For each of the\n16 independent orbits (every 4th crossing)"
-             "\ncount its crossings n_k in the cell, then\n"
-             "D_c = var_k(n_k) / mean_k(n_k).\n"
-             "Poisson (independent, uniform filling): D_c = 1.\n"
-             "D_c > 1: orbits disagree more than chance\n(some get stuck there, others rarely come).\n"
-             "'near' = within 3 pixels of an island, 'far' > 6.",
-             fontsize=9, transform=leg.transAxes, va="top")
     cax = leg.inset_axes([0.05, 0.1, 0.85, 0.06])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", extend="both")
     cb.ax.set_xscale("linear")  # bar linear in log10 D_c (TwoSlopeNorm would stretch one side)
@@ -171,35 +163,36 @@ def plot_maps(res):
     cb.set_ticklabels(["0.5", "1", "2", "5", "10", "30"])
     cb.set_label("local dispersion index D_c = var/mean (log scale)\npale yellow: D_c = 1 (Poisson);  "
                  "red: over-dispersed;  blue: under-dispersed")
-    fig.suptitle("Where is the chaotic sea not Poisson?  Local dispersion of section counts across "
-                 "16 independent chaotic orbits", fontsize=12)
-    fig.savefig(ROOT / "figures" / "poisson_maps.png", dpi=120, bbox_inches="tight")
+    fig.suptitle("Where is the chaotic sea not Poisson?  Local dispersion D_c of section counts across "
+                 "16 independent chaotic orbits\n"
+                 "Hénon–Heiles, numerical orbits (t = 10⁵ each) at HH energy E; section x = 0, p_x > 0; "
+                 "6 × 6-pixel cells; 'near' ≤ 3 pixels from an island, 'far' > 6", fontsize=12)
+    fig.savefig(ps.figpath("poisson_maps.png"), dpi=120, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_summary(res):
-    """figures/poisson_summary.png: D(m), count histogram, D_c vs distance to islands."""
+    """figures/08_stickiness/poisson_summary.png: D(m), count histogram, D_c vs distance to islands."""
     ps.use()
     fig, ax = plt.subplots(1, 3, figsize=(17, 5.6), layout="constrained")
     marks = "osv^DPX"
     for c, r in enumerate(res):
         mk = marks[c % len(marks)]
-        ax[0].loglog(THIN, r["Ds"], "-", marker=mk, color=ps.energy_color(r["E"]), label=f"E = {r['E']}")
+        ax[0].loglog(THIN, r["Ds"], "-", marker=mk, color=ps.energy_color(r["E"]),
+                     label=f"E = {r['E']}" + ("  (17 cells: unreliable)" if r["E"] == 0.105 else ""))
         if r["prof"] is not None:
             ax[2].semilogy(*r["prof"], "-", marker=mk, color=ps.energy_color(r["E"]), ms=4,
                            label=f"E = {r['E']}")
     a = ax[0]
     a.axhline(1, color="k", lw=0.9)
     a.text(1.05, 0.93, "D = 1: Poisson", fontsize=8.5, va="top")
-    a.annotate("E = 0.105: only 17 interior\ncells (thin sea), unreliable", (64, 0.553),
-               xytext=(4, 0.62), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.6))
     a.set_xticks(THIN)
     a.set_xticklabels([str(m) for m in THIN])
     a.set_xlabel("thinning m  (keep every m-th section crossing of each orbit)")
     a.set_ylabel("global dispersion index D = χ²/dof\n(≈ var/mean of counts in equal cells)")
     a.set_title("(a) All 16 orbits pooled, cells fully inside the sea:\n"
                 "does D fall to 1 once successive crossings are decorrelated?")
-    a.legend(fontsize=7.5, loc="upper right")
+    a.legend(fontsize=7.5, loc="upper right", title="HH energy E", title_fontsize=8)
 
     # 2. histogram vs Poisson at m=16, the first energy >= 0.125
     r = next(r for r in res if r["E"] >= 0.125)
@@ -213,8 +206,8 @@ def plot_summary(res):
            label=f"Poisson with the same mean ({mu:.1f})")
     a.set_xlabel("n  (crossings per cell, every 16th crossing kept)")
     a.set_ylabel("fraction of cells")
-    a.set_title(f"(b) Count distribution at E = {r['E']}, m = 16:\n"
-                f"close to Poisson, slightly wider (D = {D16:.2f})")
+    a.set_title(f"(b) Count distribution at E = {r['E']}, m = 16  (D = {D16:.2f})\n"
+                "measured vs Poisson")
     a.legend(fontsize=8, loc="upper left")
 
     a = ax[2]
@@ -224,11 +217,12 @@ def plot_summary(res):
     a.set_ylabel("median local dispersion index D_c\n(var/mean across the 16 orbits)")
     a.set_title("(c) Is the non-Poisson behaviour concentrated at island edges?\n"
                 "(6 × 6-pixel cells, every 4th crossing; median in 2-pixel distance bins)")
-    a.legend(fontsize=7.5, loc="upper right")
-    ps.energy_colorbar(fig, ax[2], label="energy E (line colour in (a), (c))")
+    a.legend(fontsize=7.5, loc="upper right", title="HH energy E", title_fontsize=8)
     fig.suptitle("Do the section crossings of a chaotic orbit fill the sea like a Poisson process "
-                 "(uniform and independent)?", fontsize=12)
-    fig.savefig(ROOT / "figures" / "poisson_summary.png", dpi=130, bbox_inches="tight")
+                 "(uniform and independent)?\n"
+                 "Hénon–Heiles, numerical orbits: 16 chaotic orbits × t = 10⁵ per HH energy E; "
+                 "section x = 0, p_x > 0", fontsize=12)
+    fig.savefig(ps.figpath("poisson_summary.png"), dpi=130, bbox_inches="tight")
     plt.close(fig)
 
 

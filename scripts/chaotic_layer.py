@@ -17,7 +17,7 @@ sum  R1 = sum_{k1 != 0} h_k(J) e^{i k.theta}  (all h_k real; selection rule k1 +
    neighbouring chains overlap (Chirikov). Its inner edge = predicted last regular torus,
    compared with the largest unlocked regular HH torus on each side.
 
-Writes results/chaotic_layer_E*.npz, results/chaotic_layer.txt, figures/chaotic_layer.png
+Writes results/chaotic_layer_E*.npz, results/chaotic_layer.txt, figures/07_resonant_reference_and_layer/chaotic_layer__{loop,island}.png
 Usage: python scripts/chaotic_layer.py [--plot] [--k7]   (--k7: outputs *_k7_*)
 """
 import pickle
@@ -380,43 +380,47 @@ def report_all():
 
 
 def plot():
+    """Two figures, one per side of the triple separatrix: chaotic_layer__loop and chaotic_layer__island."""
     ps.use()
-    fig, ax = plt.subplots(2, len(ENERGIES), figsize=(5.6 * len(ENERGIES), 9), layout="constrained")
-    for j, E in enumerate(ENERGIES):
-        r = pickle.loads((ROOT / "results" / f"chaotic_layer{SUF}_E{E:.4f}.pkl").read_bytes())
-        H = np.load(ROOT / "results" / f"hh_rho_area_E{E:.4f}.npz")["rows"]
-        for i, (kind, code, lab) in enumerate((("circ", 0, "loop side"), ("lib", 1, "inside triple island"))):
-            a = ax[i, j]
+    rs = {E: pickle.loads((ROOT / "results" / f"chaotic_layer{SUF}_E{E:.4f}.pkl").read_bytes()) for E in ENERGIES}
+    for kind, code, part, lab, centre in (("circ", 0, "loop", "loop side of the triple separatrix", "loop orbit"),
+                                          ("lib", 1, "island", "inside the triple-orbit island", "stable triple orbit")):
+        fig, ax = plt.subplots(1, len(ENERGIES), figsize=(5.6 * len(ENERGIES), 5.2), layout="constrained")
+        for j, E in enumerate(ENERGIES):
+            r = rs[E]
+            H = np.load(ROOT / "results" / f"hh_rho_area_E{E:.4f}.npz")["rows"]
+            a = ax[j]
             R = r[kind]
             h = H[H[:, 0] == code]
             A_cut = 2 * R["A_sx"] if kind == "lib" else 1.5 * R["A_sx"]
             e_hh, plats, free = hh_edge(h, A_cut)
             hl = h[h[:, 2] < A_cut]
-            a.plot(hl[:, 2], hl[:, 1], ".", color="0.35", ms=3, label="HH regular orbits")
+            a.plot(hl[:, 2], hl[:, 1], ".", color="0.35", ms=3, label="HH regular orbits (numerical)")
             o = np.argsort(R["area"])
-            a.plot(R["area"][o], R["rho"][o], "-", color="#00441b", lw=1.8, label=r"$H_\mathrm{ref}$ tori")
+            a.plot(R["area"][o], R["rho"][o], "-", color="#00441b", lw=1.8, label=r"$H_\mathrm{ref}$ tori (resonant, 2nd order)")
             for c in R["ch"]:
                 if c["dA"] < 2e-4:
                     continue
                 y = c["p"] / c["q"]
                 a.plot([c["A"] - c["dA"], c["A"] + c["dA"]], [y, y], "-", color="C3", lw=2.5, alpha=0.8,
                        solid_capstyle="butt")
-            a.plot([], [], "-", color="C3", lw=2.5, label="predicted chain widths (first order)")
+            a.plot([], [], "-", color="C3", lw=2.5, label=r"p/q chains about $H_\mathrm{ref}$, 1st order (full width)")
             e1, _ = layer_edge(R["ch"], R["A_sx"], 1.0)
             e23, _ = layer_edge(R["ch"], R["A_sx"], 2 / 3)
             if R["rho"].min() < 0.06:
-                a.axvspan(e1, R["A_sx"], color="C3", alpha=0.18, lw=0, label="predicted layer (overlap)")
-                a.axvspan(e23, e1, color="C3", alpha=0.07, lw=0, label="extension by 2/3 rule")
-            else:
-                a.text(0.5, 0.04, "H_ref tori leave the grid before the separatrix", transform=a.transAxes,
-                       ha="center", fontsize=8)
-            a.axvline(R["A_sx"], color="#00441b", ls="--", lw=1)
+                a.axvspan(e1, R["A_sx"], color="C3", alpha=0.18, lw=0, label="predicted layer: chains overlap (s = 1)")
+                a.axvspan(e23, e1, color="C3", alpha=0.07, lw=0, label="predicted layer: extension by the 2/3 rule")
+            a.axvline(R["A_sx"], color="#00441b", ls="--", lw=1, label=r"$H_\mathrm{ref}$ separatrix")
             a.axvline(e_hh, color="k", ls=":", lw=1.2, label="HH last unlocked regular torus")
-            a.set(xlabel="enclosed section area", ylabel="rotation number", title=f"E = {E:.4f}: {lab}")
-            a.legend(fontsize=7)
-    fig.suptitle("First order about $H_\\mathrm{ref}$: resonance chains and the chaotic layer at the triple separatrix",
-                 fontsize=12)
-    fig.savefig(ROOT / "figures" / f"chaotic_layer{SUF}.png")
+            Elab = "1/12" if abs(E - 1 / 12) < 1e-9 else f"{E:g}"
+            a.set(xlabel="enclosed section area (HH units)", ylabel=f"rotation number ρ about the {centre}",
+                  title=f"HH energy E = {Elab}")
+        h_, l_ = ax[0].get_legend_handles_labels()
+        fig.legend(h_, l_, loc="outside lower center", ncol=4, fontsize=9)
+        fig.suptitle(r"Chaotic layer from first-order perturbation theory about $H_\mathrm{ref}$, " + lab
+                     + r"  (section x = 0, p$_x$ > 0)", fontsize=12)
+        fig.savefig(ps.figpath(f"chaotic_layer__{part}{SUF}.png"))
+        plt.close(fig)
 
 
 if __name__ == "__main__":

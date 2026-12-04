@@ -1,0 +1,23 @@
+== fourier
+u=+0.5  (E_T=0.20162, Om = [1.08638235 0.08210852])
+   k=(0, 0)    time average +1.13539e-02+0.00000e+00i   grid FFT +1.13539e-02+0.00000e+00i   |diff|/max|h| 3.6e-09
+   k=(0, 3)    time average +4.58593e-04+2.00571e-10i   grid FFT +4.58593e-04+8.99174e-16i   |diff|/max|h| 4.2e-08
+   k=(1, -4)   time average +8.27277e-06+6.67216e-11i   grid FFT +8.27281e-06+1.46643e-16i   |diff|/max|h| 6.6e-09
+   k=(1, -1)   time average -9.08213e-04+2.19250e-11i   grid FFT -9.08213e-04-2.48953e-16i   |diff|/max|h| 3.7e-09
+   k=(2, -1)   time average -2.89048e-11+1.65600e-10i   grid FFT -4.09173e-16-1.40017e-16i   |diff|/max|h| 1.5e-08
+   k=(3, 0)    time average +1.06796e-03-1.20858e-10i   grid FFT +1.06796e-03+5.79991e-16i   |diff|/max|h| 1.2e-08
+   k=(4, -2)   time average +4.95887e-11+3.41312e-11i   grid FFT -3.58329e-17-1.89796e-16i   |diff|/max|h| 5.3e-09
+   k=(4, 2)    time average -2.16775e-03+7.16502e-10i   grid FFT -2.16775e-03-5.05560e-16i   |diff|/max|h| 6.3e-08
+   k=(5, -10)  time average +1.06454e-09-1.90642e-09i   grid FFT -2.58050e-17+4.05592e-17i   |diff|/max|h| 1.9e-07
+   k=(7, 1)    time average +2.83816e-11+3.37910e-11i   grid FFT -1.28573e-16+7.25373e-16i   |diff|/max|h| 3.9e-09
+u=-0.5  (E_T=0.20162, Om = [ 1.16849087 -0.08210852])
+   k=(0, 0)    time average +1.13539e-02+0.00000e+00i   grid FFT +1.13539e-02+0.00000e+00i   |diff|/max|h| 3.3e-09
+   k=(0, 3)    time average +4.58593e-04-1.91807e-10i   grid FFT +4.58593e-04-2.33857e-15i   |diff|/max|h| 4.1e-08
+   k=(1, -4)   time average +9.69790e-06+2.76757e-11i   grid FFT +9.69786e-06-4.82637e-17i   |diff|/max|h| 4.1e-09
+   k=(1, -1)   time average +8.82437e-04-1.34345e-10i   grid FFT +8.82437e-04+2.98019e-15i   |diff|/max|h| 1.2e-08
+   k=(2, -1)   time average -1.92197e-11-1.56143e-10i   grid FFT -6.83017e-16+1.54324e-15i   |diff|/max|h| 1.4e-08
+   k=(3, 0)    time average +1.62373e-03-5.85157e-10i   grid FFT +1.62373e-03+6.73177e-15i   |diff|/max|h| 5.2e-08
+   k=(4, -2)   time average +4.29149e-10-4.74914e-10i   grid FFT -1.14543e-15-1.69369e-16i   |diff|/max|h| 5.6e-08
+   k=(4, 2)    time average -2.16775e-03+7.26973e-10i   grid FFT -2.16775e-03-3.40845e-15i   |diff|/max|h| 6.4e-08
+   k=(5, -10)  time average -1.96584e-10-3.82011e-10i   grid FFT -6.25582e-16-6.99979e-16i   |diff|/max|h| 3.8e-08
+   k=(7, 1)    time average +1.94424e-10-2.20694e-10i   grid FFT -8.88822e-16+7.21843e-16i   |diff|/max|h| 2.6e-08

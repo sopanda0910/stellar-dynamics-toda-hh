@@ -29,7 +29,7 @@ Compared with HH, Toda first order, Toda + second-order average, and the
 oscillator normal form N = 6, 8, 10 (results/stability_compare.txt).
 
 Writes results/fitted_reference.txt, results/fitted_reference_freq.npz,
-figures/fitted_reference.png
+(no figure; its numbers are plotted in figures/06_structural_member/reference_comparison.png)
 """
 import pickle
 import sys

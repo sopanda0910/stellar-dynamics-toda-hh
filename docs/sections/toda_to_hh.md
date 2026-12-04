@@ -1,7 +1,9 @@
 # From Toda to Hénon–Heiles: how chaos grows along interpolating paths (item 5)
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/05_origin_of_chaos.md](../figures/05_origin_of_chaos.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 Scripts covered: `scripts/toda_to_hh.py`, `scripts/truncation_onset.py`.
-Figures: `figures/toda_to_hh_maps.png`, `figures/toda_to_hh_scaling.png`, `figures/toda_to_hh_order.png`.
+Figures: `figures/05_origin_of_chaos/toda_to_hh_maps__{mixing,truncation}.png`, `figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png`, `figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png`.
 Results: `results/toda_to_hh.txt`, `results/truncation_onset.txt`, chaos maps `results/chaosmap_{toda,hh,mix*,toda<N>,ord*}_E*_n100_T3000.npz`.
 Library: `todahh/family.py` (the interpolating potentials, documented in full here), `todahh/grid.py` and
 `todahh/fastint.py` (chaos maps; documented in depth in `docs/sections/library.md`), `todahh/plotstyle.py`.
@@ -106,7 +108,7 @@ $$ f_{\rm chaos}(\lambda) \sim A\, e^{-c/\sqrt\lambda}, \qquad\text{i.e.}\quad \
 
 When $\lambda$ is large enough for neighbouring islands to overlap (Chirikov), chaos becomes widespread
 and this law no longer applies: the chaotic fraction rises steeply and saturates. Panel (b) of
-`toda_to_hh_scaling.png` tests the exponential law.
+`figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png` tests the exponential law.
 
 ### 1.6 What is measured on each potential
 
@@ -197,8 +199,8 @@ tasks()  ->  (E, path, p) for 4 energies x (21 mixing λ + 6 truncations + Toda)
 work()   ->  register potential, chaos_map_cached(E, pot, n=100, T=3000), metrics()
 metrics()->  chaotic fraction, median Lyapunov exponent χ of chaotic pixels, stickiness proxy
 main()   ->  results/toda_to_hh.txt   (columns: E potential chaotic_fraction lambda_sea slow_detect_frac)
-plot()   ->  plot_scaling() -> figures/toda_to_hh_scaling.png
-             plot_maps()    -> figures/toda_to_hh_maps.png  (reads the cached maps)
+plot()   ->  plot_scaling() -> figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png
+             plot_maps()    -> figures/05_origin_of_chaos/toda_to_hh_maps__{mixing,truncation}.png  (reads the cached maps)
 ```
 
 - `pot_name(path, p)`: maps `("mix", 0)`→`toda`, `("mix", 1)`→`hh`, `("trunc", 3)`→`hh`, `("trunc", inf)`→`toda`, else `mix<λ>`/`toda<N>`.
@@ -221,7 +223,7 @@ work()       -> get_map() (sets fastint.R_ESCAPE, chaos_map_cached), metrics() f
              + the 84 mixing maps of toda_to_hh (reused from the cache)
 delta_toda() -> δ for every (potential, E)
 main()       -> results/truncation_onset.txt (E kind param potential chaotic_fraction lambda_sea delta_toda)
-plot()       -> figures/toda_to_hh_order.png
+plot()       -> figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png
 ```
 
 `name_for(kind, p)` maps `order 3.0`→`hh`, `order 4.0`→`toda4`, other $s$→`ord<s>`; `trunc 3`→`hh`.
@@ -239,7 +241,7 @@ python scripts/truncation_onset.py               # full run, 14 processes; last 
 
 ## 4. Figures: how to read them
 
-### 4.1 `figures/toda_to_hh_maps.png` — where on the section the chaos is
+### 4.1 `figures/05_origin_of_chaos/toda_to_hh_maps__{mixing,truncation}.png` — where on the section the chaos is
 
 Eight rows in four pairs, one pair per energy (row labels on the left). In each pair the **top row** is the
 mixing path $\lambda = 0, 0.2, 0.4, 0.5, \dots, 1$ (Toda → HH, left → right); the **bottom row** is the
@@ -255,7 +257,7 @@ chaos first appears as thin black threads through X-points of the triple-orbit i
 arcs in otherwise regular panels are tori where SALI is lowered to $10^{-3}$–$10^{-2}$ (slowly
 converging, near-resonant tori); they are 5–6 decades above the chaos threshold and are not chaos.
 
-### 4.2 `figures/toda_to_hh_scaling.png` — chaos indicators along the two paths
+### 4.2 `figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png` — chaos indicators along the two paths
 
 Curve colour = energy (colourbar at right and legend in (a); markers ○ □ △ ◇ also distinguish the four energies).
 
@@ -272,7 +274,7 @@ Curve colour = energy (colourbar at right and legend in (a); markers ○ □ △
   left so the direction Toda → HH matches (a)).
 - **(f)** $\chi$ vs $N$: only $N=3$ has a defined value.
 
-### 4.3 `figures/toda_to_hh_order.png` — how many Toda terms suppress chaos, and the $\delta$ test
+### 4.3 `figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png` — how many Toda terms suppress chaos, and the $\delta$ test
 
 - **(a)** chaotic fraction vs fractional order $s$ (Φ_s = HH + (s−3)·r⁴/2), three energies (colour = energy, as elsewhere).
 - **(b)** chaotic fraction vs energy (log axis) for each truncation order $N$ (colour = $N$, legend).
@@ -362,7 +364,7 @@ Interpretation, using §1.2:
 
 ### 5.5 Is chaos set by the distance from Toda?
 
-Panel (c) of `toda_to_hh_order.png`:
+Panel (c) of `figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png`:
 
 - **Same-shape paths collapse.** Mixing points at four energies and fractional-order points at three
   energies fall on one curve: no chaos for $\delta\lesssim0.13$–$0.2$, then a steep rise to $f\approx0.5$ at

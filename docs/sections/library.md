@@ -814,7 +814,7 @@ Run with `.venv/Scripts/python -m pytest tests` (25 tests; all pass, ~3 min, mos
 | `test_toda_is_regular_and_hh_has_known_chaotic_orbit` | Toda orbit: `sali_min` $>10^{-4}$; HH orbit deep in the $E=1/8$ sea: $<10^{-8}$; mLCE ratio $>5$ and chaotic mLCE $>0.03$ | Toda is integrable, so *no* Toda orbit may be flagged chaotic: a false-positive check of the SALI machinery; plus a true positive |
 | `test_hh_loop_orbit_is_stable_periodic` | Newton from $(0.25,0)$ at $E=1/12$ finds the loop orbit, stable, $R = 0.3383\pm0.002$ | Newton + monodromy + residue reproduce a known value |
 | `test_frequency_diffusion_separates_regular_from_chaotic` | $\log_{10}|\Delta\nu/\nu| < -5$ regular, $> -4$ chaotic | independent (frequency-based) chaos indicator agrees with SALI |
-| `test_continuation_follows_loop_family` | continuation to $E=0.09, 0.10$, stays stable, $R$ increases | continuation works; the trend matches `figures/periodic_families_hh.png` |
+| `test_continuation_follows_loop_family` | continuation to $E=0.09, 0.10$, stays stable, $R$ increases | continuation works; the trend matches `figures/01_hh_phase_space/periodic_families_hh.png` |
 
 ### `test_phase2.py` (the note's checks)
 

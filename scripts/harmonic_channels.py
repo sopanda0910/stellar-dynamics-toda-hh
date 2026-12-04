@@ -13,8 +13,8 @@ above a potential's escape saddle are skipped.
 
 Also: size of each channel, max |D_m| / E over HH's bounded region at E.
 
-Writes results/harmonic_channels.txt, figures/harmonic_channels.png,
-figures/harmonic_channels_maps.png
+Writes results/harmonic_channels.txt, figures/05_origin_of_chaos/harmonic_channels.png,
+figures/05_origin_of_chaos/harmonic_channels_maps__{toda_plus,hh_minus}.png  (redraw: --plot)
 """
 import sys
 from multiprocessing import Pool
@@ -115,13 +115,16 @@ def load():
 
 
 def plot():
+    """harmonic_channels.png (chaotic fraction along the 6 paths) and the section maps behind it,
+    split by direction: harmonic_channels_maps__toda_plus.png, harmonic_channels_maps__hh_minus.png."""
+    from matplotlib.lines import Line2D
     ps.use()
     get = {(r["E"], r["v"]): r for r in load()}
 
     def g(E, v):
         return get[(round(E, 5), tuple(float(q) for q in v))]
 
-    fig, ax = plt.subplots(2, 3, figsize=(15, 8.6), sharey=True)
+    fig, ax = plt.subplots(2, 3, figsize=(15, 8.6), sharey=True, layout="constrained")
     elab = {1 / 12: "E = 1/12", 0.125: "E = 0.125", 0.15: "E = 0.15"}
     mk = dict(zip(ENERGIES, ["o", "s", "^"]))
     for c in range(3):
@@ -136,70 +139,70 @@ def plot():
                 bad = [l for l, r in zip(ls_, rs) if not np.isfinite(r["chaotic"])]
                 if bad:   # unbound: stagger the x marks so the energies stay distinguishable
                     ax[row, c].plot(bad, [-0.03 * (k + 1)] * len(bad), "x", color=col, ms=8, mew=2)
-        ax[0, c].set(title=f"Toda + λ × ({CH_LONG[c]}) only",
+        ax[0, c].set(title=f"Toda + λ × ({CH_LONG[c]})",
                      xlabel="strength λ of this part  (0 = pure Toda)")
         ax[1, c].set(title=f"HH with its {CH_LONG[c]} scaled by λ",
                      xlabel="strength λ of this part  (1 = HH;  0 = replaced by Toda's)")
-        ax[0, c].text(0.03, 0.97, FORMULA[c], transform=ax[0, c].transAxes, va="top", fontsize=8.5,
-                      bbox=dict(fc="w", ec="0.7", alpha=0.9))
     for a in ax[:, 0]:
-        a.set_ylabel("chaotic fraction of the section\n(SALI < 10⁻⁸ by t = 3000)")
-    for a in (ax[0, 0], ax[1, 1]):
-        a.text(0.5, 0.45, "×: potential unbound at this E\n(escape saddle below E), not computed",
-               transform=a.transAxes, ha="center", fontsize=8.5, color="0.3")
+        a.set_ylabel("chaotic fraction of the section")
     for a in ax.ravel():
-        a.legend(loc="center left", fontsize=8)
         a.set_xlim(-0.04, 1.04)
         a.set_ylim(-0.12, 0.9)
-    ax[1, 2].legend(loc="center right", bbox_to_anchor=(1.0, 0.3), fontsize=8)
-    fig.suptitle("Which angular part of Δ = Φ_HH − Φ_Toda makes HH chaotic?   "
+    handles = [Line2D([], [], color=ps.energy_color(E), marker=mk[E], label=elab[E]) for E in ENERGIES]
+    handles.append(Line2D([], [], ls="none", marker="x", color="0.3", ms=8, mew=2,
+                          label="× : potential unbound at this E (not computed)"))
+    fig.legend(handles=handles, loc="outside lower center", ncol=4, title="energy E of the potential")
+    fig.suptitle("Which angular part of Δ = Φ_HH − Φ_Toda makes Hénon–Heiles chaotic?   "
                  "Φ = Φ_Toda + λ₀D₀ + λ₃D₃ + λ₆D₆₊\n"
-                 "top: switch one part on in Toda;   bottom: switch one part off in HH")
-    fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "harmonic_channels.png")
+                 "top: switch one part on in Toda;  bottom: switch one part off in HH.   "
+                 f"Numerical orbits: SALI chaos maps of the section x = 0, p_x > 0, {N_MAP}×{N_MAP}, "
+                 f"t = {T_MAP:g}")
+    fig.savefig(ps.figpath("harmonic_channels.png"))
+    plt.close(fig)
 
-    # columns (HH with Toda's sin3θ part, and Toda + the full central part, are unbound at
-    # every E shown, so the bounded half-way potential Toda + D0/2 is shown instead)
-    show = [("Toda", (0, 0, 0)),
-            ("Toda + ½ central part\n(Toda's anisotropy,\nweakened confinement)", (0.5, 0, 0)),
-            ("Toda + sin 3θ part", (0, 1, 0)),
-            ("Toda + cos 6θ+ part", (0, 0, 1)),
-            ("HH − central part\n(Toda's confinement,\nHH's anisotropy)", (0, 1, 1)),
-            ("HH − cos 6θ+ part", (1, 1, 0)),
-            ("HH", (1, 1, 1))]
-    fig, ax = plt.subplots(len(ENERGIES), len(show), figsize=(2.15 * len(show) + 1.6, 2.35 * len(ENERGIES) + 1.4),
-                           squeeze=False, layout="constrained")
-    im = None
-    for i, E in enumerate(ENERGIES):
-        for j, (lab, v) in enumerate(show):
-            a = ax[i, j]
-            a.grid(False)
-            r = g(E, v)
-            if not np.isfinite(r["chaotic"]):
-                a.text(0.5, 0.5, f"unbound at this E\n(escape saddle\nat E = {r['esc']:.3f})", ha="center",
-                       va="center", transform=a.transAxes, fontsize=8)
-                a.set_xticks([]); a.set_yticks([])
-                txt = "—"
-            else:
-                v = tuple(float(q) for q in v)
-                im = ps.sali_image(a, chaos_map_cached(E, pot=pot(v), n=N_MAP, t_end=T_MAP))
-                txt = f"{r['chaotic']:.1%} chaotic"
-                a.text(0.03, 0.97, txt, transform=a.transAxes, va="top", fontsize=7.5,
-                       bbox=dict(fc="w", ec="none", alpha=0.8, pad=1.5))
-                if j:
-                    a.set_yticklabels([])
-            if i == 0:
-                a.set_title(lab, fontsize=8.5)
-            if i == len(ENERGIES) - 1:
-                a.set_xlabel("y", fontsize=9)
-            if j == 0:
-                a.set_ylabel(f"E = {elab[E][4:]}\n{ps.SECTION_PY}")
-    ps.sali_colorbar(fig, im, ax, shrink=0.7)
-    fig.suptitle("Poincaré sections x = 0, p_x > 0 (horizontal y, vertical p_y), coloured by log₁₀ SALI: "
-                 "black/purple = chaotic, cream = regular.\n"
-                 "HH's chaos disappears when its central part is replaced by Toda's (5th column), "
-                 "and appears in Toda when Toda's confinement is weakened (2nd column).")
-    fig.savefig(ROOT / "figures" / "harmonic_channels_maps.png")
+    # section maps, split by direction. HH with Toda's sin3θ part, and Toda + the full central part, are
+    # unbound at every E shown, so the bounded half-way potential Toda + D0/2 is shown instead.
+    parts = [("toda_plus", "Toda with one part of Δ switched on: does any part alone create chaos?",
+              [("Toda", (0, 0, 0)),
+               ("Toda + ½ central part\n(Toda's anisotropy,\nweakened confinement)", (0.5, 0, 0)),
+               ("Toda + sin 3θ part\n(HH's 3-fold anisotropy)", (0, 1, 0)),
+               ("Toda + cos 6θ+ part\n(Toda's 6-fold+ removed)", (0, 0, 1))]),
+             ("hh_minus", "HH with one part of Δ switched off (replaced by Toda's): which removal kills the chaos?",
+              [("HH − central part\n(Toda's confinement,\nHH's anisotropy)", (0, 1, 1)),
+               ("HH − cos 6θ+ part\n(Toda's 6-fold+ added)", (1, 1, 0)),
+               ("HH", (1, 1, 1))])]
+    for tag, question, show in parts:
+        fig, ax = plt.subplots(len(ENERGIES), len(show),
+                               figsize=(2.5 * len(show) + 1.8, 2.4 * len(ENERGIES) + 1.6),
+                               squeeze=False, layout="constrained")
+        im = None
+        for i, E in enumerate(ENERGIES):
+            for j, (lab, v) in enumerate(show):
+                a = ax[i, j]
+                a.grid(False)
+                r = g(E, v)
+                if not np.isfinite(r["chaotic"]):
+                    a.text(0.5, 0.5, f"unbound at this E\n(escape saddle\nat E = {r['esc']:.3f})", ha="center",
+                           va="center", transform=a.transAxes, fontsize=8)
+                    a.set_xticks([]); a.set_yticks([])
+                else:
+                    v = tuple(float(q) for q in v)
+                    im = ps.sali_image(a, chaos_map_cached(E, pot=pot(v), n=N_MAP, t_end=T_MAP))
+                    a.text(0.03, 0.97, f"{r['chaotic']:.1%} chaotic", transform=a.transAxes, va="top",
+                           fontsize=7.5, bbox=dict(fc="w", ec="none", alpha=0.8, pad=1.5))
+                    if j:
+                        a.set_yticklabels([])
+                if i == 0:
+                    a.set_title(lab, fontsize=8.5)
+                if i == len(ENERGIES) - 1:
+                    a.set_xlabel("y", fontsize=9)
+                if j == 0:
+                    a.set_ylabel(f"E = {elab[E][4:]}\n{ps.SECTION_PY}")
+        ps.sali_colorbar(fig, im, ax, shrink=0.7)
+        fig.suptitle(f"{question}\nnumerical orbits: log₁₀ SALI on the section x = 0, p_x > 0 "
+                     "(horizontal y, vertical p_y); black = chaotic, cream = regular", fontsize=10.5)
+        fig.savefig(ps.figpath(f"harmonic_channels_maps__{tag}.png"))
+        plt.close(fig)
 
 
 if __name__ == "__main__":

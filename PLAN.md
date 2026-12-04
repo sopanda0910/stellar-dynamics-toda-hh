@@ -55,10 +55,10 @@ Findings so far:
 - Toda at E=1/12: a continuum of R≈0 fixed points with T=5.9497 — a resonant torus. In HH it breaks into the
   stable + unstable triples above (Poincaré–Birkhoff), the simplest instance of what Phase 3 must predict.
 - Finite-time mLCE: regular orbits decay ∝ ln t / t, the HH chaotic sea at E=1/8 has λ ≈ 0.05–0.06.
-- Regular fraction vs E (`figures/regular_fraction_hh.png`): T=3000 gives 0.99 (E=0.084), 0.90 (0.10), 0.45 (0.124),
+- Regular fraction vs E (`figures/01_hh_phase_space/regular_fraction_hh.png`): T=3000 gives 0.99 (E=0.084), 0.90 (0.10), 0.45 (0.124),
   0.26 (0.14), 0.04 (0.165); T=500 is systematically higher — sticky orbits.
 - Grid-seeded `scan_periodic` misses orbits at higher E; use `continue_family` from E=1/12 instead
-  (`scripts/periodic_families.py`, `figures/periodic_families_hh.png`). Results: loop family stable until a
+  (`scripts/periodic_families.py`, `figures/01_hh_phase_space/periodic_families_hh.png`). Results: loop family stable until a
   period-doubling at E≈0.147 (R crosses 1); unstable triple hyperbolic throughout; stable triple loses stability
   ≈0.135, regains ≈0.153, lost again ≈0.162, period → ∞ as E → 1/6 (approaches the saddles); all R → 0, T → 2π as E → 0.
   ⚠ The last stable-triple point (E=0.1657, R=0.835, T jumps by 1.1) may be on another branch — unverified.
@@ -80,7 +80,7 @@ Data: `scripts/make_data.py E` → chaos map (120², T=3000) + 16 chaotic orbits
 at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stickiness.py`,
 `scripts/poisson_counts.py`; shared geometry in `todahh/sea.py`.
 
-**Stickiness** (`figures/stickiness.png`, `figures/sticky_zones.png`, `results/stickiness.txt`)
+**Stickiness** (`figures/08_stickiness/stickiness__{lyapunov,trapping}.png`, `figures/08_stickiness/sticky_zones.png`, `results/stickiness.txt`)
 - Sticky episodes sit on island boundaries at every E (sticky_zones), as the cantorus picture predicts.
 - Trapping-time survival has power-law tails P(τ>t) ~ t^-γ with γ ≈ 1.1–1.6 at all E ≥ 0.115 — no exponential cutoff
   appears: stickiness does not switch off while islands survive.
@@ -88,14 +88,14 @@ at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stick
   stickiness; in Lyapunov times, the fraction of chaotic ICs needing >40 λ⁻¹ to be detected falls 0.20 → 0.07
   (E 0.115 → 0.155), and the fraction of orbit time in long traps (τ>300) falls 0.13±0.02 → 0.05±0.02.
 - **Both measures rise again at E=0.163** (0.11, 0.12±0.02). Candidate cause, not yet tested: the stability changes of
-  the stable-triple period-1 family between E≈0.153 and 0.166 (`figures/periodic_families_hh.png`).
+  the stable-triple period-1 family between E≈0.153 and 0.166 (`figures/01_hh_phase_space/periodic_families_hh.png`).
 - E=0.105: the sea is a thin separatrix layer; the distance-based "core" fails there (no long excursions found).
   Needs a different trapping definition (e.g. windowed rotation number).
 - Flight times between sticky episodes / island-switching statistics are too noisy (~100–200 episodes per E)
   to test "faster transitions between resonances" directly. Labelling episodes by resonance (Phase 2–3 actions,
   or windowed frequency ratios) is the way to do it properly.
 
-**Poisson counts** (`figures/poisson_summary.png`, `figures/poisson_maps.png`, `results/poisson_summary.txt`)
+**Poisson counts** (`figures/08_stickiness/poisson_summary.png`, `figures/08_stickiness/poisson_maps.png`, `results/poisson_summary.txt`)
 - Interior cells of the sea: dispersion D falls from 1.7–4.3 (m=1, correlated successive crossings) to 1.0–1.15
   by m≈32–64 for E ≥ 0.115 → counts consistent with Poisson once thinned: the bulk sea is ergodic and well mixed.
   D(m=1) shrinks with E (4.3 → 1.7, E 0.115 → 0.155) = faster decorrelation; rises again at 0.163 (3.6).
@@ -111,7 +111,7 @@ at E = 0.105, 0.115, 0.125, 0.135, 0.145, 0.155, 0.163. Analyses: `scripts/stick
    A second, independent cycle (polar cut, or the `y = const` cut) gives `J₂`.
    Cross-check against the stepping method in the note.
 2. **Map the Toda orbit families first.** The Toda SoS has ≥2 families separated by
-   separatrices (see `figures/sos_compare.png`). `J(H, I)` is smooth only within each;
+   separatrices (see `figures/01_hh_phase_space/sos_compare.png`). `J(H, I)` is smooth only within each;
    fit one spline per family.
 3. Frequencies `Ω = ∂H/∂J` from the spline; verify against NAFF (note's check 1).
 4. Angles: `θ = θ₀ + Ωt` along an orbit; plot θ₂ vs θ₁, slope Ω₂/Ω₁ (note's check 2).
@@ -136,7 +136,7 @@ independently by Newton) are straight lines with slope Ω to 1e-10. h₀ = orbit
 ⚠ The note's formula Ωᵢ = 2δE/(Jᵢ₊ − Jᵢ₋) is **not** Ωᵢ: at fixed I both actions change. E.g. at E=1/12 it gives
 (1.04, 2.54) where the true Ω = (1.008, 0.088); Ω must come from inverting the full Jacobian ∂(J)/∂(E,I).
 
-**Findings** (`figures/toda_actions.png`, `results/toda_tori_E*.npz`, E = 0.05 … 0.163):
+**Findings** (`figures/02_toda_tori/toda_actions.png`, `results/toda_tori_E*.npz`, E = 0.05 … 0.163):
 - Toda has **no separatrix** at these energies: all tori at given E are one family, I ∈ [−I_max, I_max], from the
   ccw loop orbit to the cw loop orbit (the section's closed ovals vs C-shaped arcs is only section geometry).
 - J₁ ≈ E/ω (0.049 → 0.155) ≈ constant across the family; J₂ runs from 0 (one loop) to J₁ (the other),
@@ -169,7 +169,7 @@ independently by Newton) are straight lines with slope Ω to 1e-10. h₀ = orbit
 **Method.** First-order averaged Hamiltonian H̄(J) = H_T(J) + h₀(J). An HH orbit of energy E sits near the
 torus with H̄ = E (Toda energy E_T = E − h₀). Tori are built on an (E_T, u = I/I_max) grid around that
 surface; splines give Ω, Ω̄ = Ω + ∂h₀/∂J and the Hessian ∂Ω̄/∂J (symmetric to 1e-5…1e-10: built-in check).
-Resonances = zeros of K·Ω̄ (the note's k·Ω plot, `figures/resonances_kOmega.png`, dashed = bare Toda Ω).
+Resonances = zeros of K·Ω̄ (the note's k·Ω plot, `figures/03_first_order_toda/resonances_kOmega__{pendulum,zeros}.png`, dashed = bare Toda Ω).
 Pendulum H = ½G p² + 2|h_K| cos(K·θ + arg h_K), G = K·(∂Ω̄/∂J)·K, half-width Δp = 2√(2|h_K|/|G|).
 
 **Resonances found** (h_k vanish by symmetry unless allowed; the 3-fold symmetry leaves few):
@@ -179,7 +179,7 @@ Pendulum H = ½G p² + 2|h_K| cos(K·θ + arg h_K), G = K·(∂Ω̄/∂J)·K, ha
 - Secondary resonances inside islands (e.g. HH's 5-island chain at E=0.125) are not first-order
   resonances of Toda tori; they need the pendulum's own action-angle variables (second order).
 
-**Comparison with the HH section** (`figures/phase3_summary.png`, `results/islands_phase.txt`, `loop_rotation.txt`).
+**Comparison with the HH section** (`figures/03_first_order_toda/phase3_summary.png`, `results/islands_phase.txt`, `loop_rotation.txt`).
 Measured island = separatrix of the HH unstable triple orbit (its unstable manifold, plus the stable one
 by reversibility), crossing the line y = 0 through the island centre.
 
@@ -235,7 +235,7 @@ First order: J₁′ = J₁ + Σ_{k≠0} k₁ h_k/(k·Ω) (the (0,3) resonance h
   oscillates along HH orbits.
 - J₁ varies little between tori (it is the fast action, ≈ E/Ω₁), so it is a weak discriminator of tori.
 
-**2. Stability and islands** (`scripts/stability_compare.py`, `figures/stability_compare.png`). Oscillator:
+**2. Stability and islands** (`scripts/stability_compare.py`, `figures/04_toda_vs_oscillator/stability_compare.png`). Oscillator:
 periodic orbits of the normal form K_N (seeded by mapping HH's orbits into normal-form coordinates with the
 same Lie series) and their residues; island/X point from the level sets of G_N. Toda: first-order pendulum.
 
@@ -255,7 +255,7 @@ same Lie series) and their residues; island/X point from the level sets of G_N. 
   ∝ √(G|h|) does not. A second-order Toda theory is the fair next step.
 - Normal-form series is asymptotic: N=10 is worse than N=8 for the X point and stability above E≈0.12.
 
-**3. Weak loop resonances** (`scripts/loop_chains.py`, `figures/loop_chains.png`): (1,−4) ↔ ρ = 1/5 chain,
+**3. Weak loop resonances** (`scripts/loop_chains.py`, `figures/04_toda_vs_oscillator/loop_chains.png`): (1,−4) ↔ ρ = 1/5 chain,
 (1,−7) ↔ 1/8 at 0.145. HH has the 1/5 chain (seen as a jump of ρ: the line p_y = 0 passes through its X
 points) at y ≈ 0.065 (E=0.105), −0.01 (0.125); Toda first order puts it at 0.23, 0.14 — misplaced because the
 first-order loop rotation number is too low. Width in rotation-number units (jump of ρ across 1/5 in HH vs
@@ -272,9 +272,9 @@ enough when Δ shifts the slow twist by ~100%.
 
 ## Loose ends closed
 
-- **Truncation path, figure** (`figures/toda_to_hh_scaling.png`): N ≥ 4 points are zero chaotic fraction (N=5:
+- **Truncation path, figure** (`figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png`): N ≥ 4 points are zero chaotic fraction (N=5:
   2–4 pixels of ~7500 at E ≥ 0.15) — now drawn and labelled.
-- **Terms needed vs energy** (`scripts/truncation_onset.py`, `figures/toda_to_hh_order.png`): onset (chaotic
+- **Terms needed vs energy** (`scripts/truncation_onset.py`, `figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png`): onset (chaotic
   fraction > 1e-3): N=3 E<1/12; N=4 none up to E=1 (1 pixel at 0.75; isotropic r⁴/2 dominates → near-central,
   near-integrable); N=5 ≈0.2; N=6 ≈0.3–0.45; N=8 between 0.3 and 0.6 (0.0073 at 0.6). Smooth path Φ_HH + (s−3)P₄: 10% of the quartic term cuts chaos at
   E=0.125 from 57% to 16%, 20% → 1%, 40% → 0 (at E=0.163: 95% → 61% → 18% → 0.4% → 0).
@@ -294,7 +294,7 @@ enough when Δ shifts the slow twist by ~100%.
     above E ≈ 0.08–0.12.
   · Removing D₆₊ from HH: 57% → 40% (0.125), 82% → 69% (0.15): secondary.
   (First reading, "Toda's central part adds twist that detunes resonances", was tested and is WRONG in direction — next item.)
-- **Twist test** (`scripts/twist_test.py`, `figures/twist_test.png`, `docs/sections/twist.md`; 96 potential×E pairs).
+- **Twist test** (`scripts/twist_test.py`, `figures/05_origin_of_chaos/twist_test.png`, `docs/sections/twist.md`; 96 potential×E pairs).
   Span of section rotation numbers ρ_loop (loop-orbit residue) vs chaos: no chaos > 1e-3 anywhere with ρ_loop < 0.19,
   > 9% everywhere with ρ_loop > 0.27; in between anisotropy strength decides. Chaos-free potentials have the SMALL span
   (Toda 0.08–0.13; Toda central + HH anisotropy 0.05), HH the large one (0.198 at 1/12, 0.325 at 0.125). Toda's r⁴/2
@@ -409,7 +409,9 @@ enough when Δ shifts the slow twist by ~100%.
 - Vasiliev 2019, MNRAS 482, 1525 (AGAMA). Binney, Wright & Vasiliev 2026, MNRAS 550 (new torus generator for agama).
 - Benettin & Ponno 2013 and later (FPU as perturbed Toda — the closest analogue in the literature).
 
-## Resonant integrable reference (`scripts/resonant_reference.py`, `figures/resonant_reference.png`)
+## Resonant integrable reference (`scripts/resonant_reference.py`, `figures/07_resonant_reference_and_layer/resonant_reference.png`)
+
+> Numbers in this and the next sections (through "Calibrated H_ref") were obtained in this order and some were later superseded: the E = 0.125 grid repair (2026-12-03) and the k₁ ≤ 7 harmonics (2026-12-04). Current values: README §3, `results/*_k7*.txt`, and the k₁ ≤ 7 tables at the end of this file.
 
 - **Why** (normal form, all 3-fold ½r² + c₃r³sin3θ + c₄r⁴ + c₅r⁵sin3θ + c₆r⁶cos6θ): K = τ + aτ² + bL² + … + γ(τ²−L²)^{3/2}cos6ψ,
   b = 21/4 c₃² − c₄/2, γ = 63/2 c₃⁴ − 13c₃²c₄ + 7/2 c₃c₅ + 5/2 c₆. HH b = 7/12, γ = 7/18; Toda b = 1/3, γ = 0 exactly
@@ -429,7 +431,7 @@ enough when Δ shifts the slow twist by ~100%.
   H_ref's separatrix: that gap is the chaotic layer, the target of first order about H_ref. Island rotation inherits
   the known stable-triple error (−8%, −18%).
 
-## Chaotic layer from first order about H_ref (`scripts/chaotic_layer.py`, `figures/chaotic_layer.png`, `results/chaotic_layer.txt`)
+## Chaotic layer from first order about H_ref (`scripts/chaotic_layer.py`, `figures/07_resonant_reference_and_layer/chaotic_layer__{island,loop}.png`, `results/chaotic_layer.txt`)
 
 - **Method:** H = H_ref + R exactly; R's θ₁-dependent part is Σ_{k₁≠0} h_k e^{ik·θ} (all h_k real, k₁ + k₂ ≡ 0 mod 3).
   Integrate H_ref's own orbit over one period on each of its tori (sampled log-densely towards the separatrix; energy
@@ -461,7 +463,7 @@ enough when Δ shifts the slow twist by ~100%.
   matches dJ/dE exactly. (ii) The k₁ + k₂ ≡ 0 (mod 3) rule applies to the loop side only (island tori have no such rule).
   Edges changed by ≤ 1e-4.
 
-## Second order about H_ref (`scripts/second_order_layer.py`, `figures/second_order_layer.png`, `results/second_order_layer.txt`)
+## Second order about H_ref (`scripts/second_order_layer.py`, `figures/07_resonant_reference_and_layer/second_order_layer__{island,loop}.png`, `results/second_order_layer.txt`)
 
 - **Method:** one Lie step about H_ref. V2_K = (i/2) Σ_{k+k'=K} [V_k (k·∂_I w_{k'}) − w_{k'} (k'·∂_I V_k)], w_k = V_k/(i D_k),
   D_k = mΩ₁' + nν; action derivatives from four neighbouring H_ref orbits (∂_{I₁} = ∂_{J₁}|_E + Ω₁'∂_E, ∂_{I₂} = ν∂_E).
@@ -653,3 +655,138 @@ enough when Δ shifts the slow twist by ~100%.
   - first-order loop 2/3 edge: 0.0784 (k₁ ≤ 7: 0.0813), HH 0.1006.
 - Run these with `.venv/Scripts/python`. The system Python's SciPy returns shape (1,) from
   RectBivariateSpline.ev on scalars, and Grid._omegabar then fails.
+
+## Methodology audit (2026-12-04, `scripts/method_checks.py`, full write-up `docs/sections/method_checks.md`)
+
+Each step was checked against something computed independently.
+- **Analytic review.**
+  - Member rescaling and the area factor √κ/a: correct.
+  - Angle origin on {x = 0, p_y = 0}: a Lagrangian surface, so the angles are canonical.
+  - H₂ = −½Σk·∂(|h_k|²/k·Ω): correct; the half-plane sum absorbs the ½.
+  - C_K: correct, and the dropped {h_R, w} cross terms vanish for both K = (0,3) and (1,−4).
+  - H_ref island and circulating action integrals and frequencies: correct.
+  - Dropped h₍₀,₆₎: 3e-4 to 1.4e-3 of h₍₀,₃₎. Im h₍₀,₃₎/|h₍₀,₃₎| ≤ 1.5e-9. No nudged u nodes.
+- **grid.** ∂J/∂(E,I)·B = 1 to ≤1e-5 (median 1e-7). The 2nd-order Hessian is symmetric to ≤1.3e-4. The mirror
+  relation holds to ≤4e-10 on every node at all three energies.
+- **canon.** Poisson brackets of (θ, J) from fresh tori through displaced points are canonical to ≤1e-6, at
+  u = ±, on both p_x signs. No sign flip.
+- **cross.** The section x = 0, p_x > 0 is crossed at Ω₁ + Ω₂ on u > 0 and at Ω₁ on u < 0. The cycle class
+  changes at the resonant torus, as the mirror map requires.
+  - Rotation about the cw loop is Ω₂/(Ω₁+Ω₂) to 1e-6.
+  - The u < 0 tori are C-arcs on this section. The H_ref formulas (loop on u > 0, island straddling u = 0) are
+    right.
+- **fourier.** The stored h_k match windowed orbit time averages to 2e-7, phases included, at u = ±0.485.
+- **eps.** H_ε = member + εΔ″ at E = 0.105, ε = 1 … 1/8, rotation number vs area against H_ref at 1st and 2nd
+  order:
+  - 1st-order error ∝ ε²;
+  - island 2nd-order error falls faster than ε², so C₍₀,₃₎ and H₂ are complete there;
+  - **loop-side 2nd-order error is still ∝ ε² with k₁ ≤ 3 harmonics** (~half the 1st-order error): an ε² term
+    is missing. Suspected the k₁ = 4–7 harmonics missing from H₂ (`resonant_reference.py` used structural_rows.pkl).
+  - **Confirmed (`eps --k7`):** with k₁ ≤ 7 the loop 2nd-order error is 6.2e-4 / 7.9e-5 / 8.5e-6 / 2.7e-6
+    (ε = 1 … 1/8), ∝ ε³. So the second-order average is correct, but only with the fast harmonics. HH itself
+    (ε = 1): loop error 4× smaller than with k₁ ≤ 3.
+  - Island 2nd order (k₁ ≤ 7): 1.1e-2 / 1.4e-3 / 3.0e-4; the ratio to first order shrinks ∝ ε, so there is no
+    missing ε² term. The power is not pinned down with three ε values.
+  - Action: `--k7` added to `resonant_reference.py` (outputs `*_k7*`, plus an rms summary
+    `results/resonant_reference{,_k7}.txt`). The whole layer pipeline was rerun with `--k7`.
+  - The dense-energy scripts of better_reference.md (chirikov_*, second_order_full, chains_second_order,
+    chaotic_fraction, structural_toda) still use k₁ ≤ 3. k₁ ≤ 7 tori exist only at E = 1/12, 0.105 and 0.125.
+
+### Basis-jump corruption was in more files (found 2026-12-04, `fix_mirror_rows.py --scan`)
+
+- Scanning every `*rows*.pkl` with the mirror relation found the same u < 0 basis jump (J₁ → −1…−8 at
+  u = −0.97…−0.68) in:
+  - `dense_rows.pkl` at E = 0.13 / 0.135 / 0.15 (14 / 35 / 4 nodes). These rows feed chirikov_dense,
+    second_order_full, chains_second_order and chaotic_fraction at those energies.
+  - `sensitivity_rows.pkl`, all four E = 0.125 members (70 nodes).
+  - `structural_rows_deformation_fit.pkl` at E = 1/12 (8 nodes).
+- Clean: `structural_rows.pkl` (all six energies), `resonance_rows.pkl` (plain Toda), `structural_rows_k7.pkl`.
+- **Repair.** Every file was repaired from the mirror. The u ≥ 0 sides were checked smooth first: max relative
+  2nd difference of J ≤ 7e-4, the same as the clean files. Every file now passes the mirror check to ≤2e-10.
+  Originals are kept as `*.pkl.bak`.
+- **Independent check of the repair.** `rows_k7.py` rebuilds tori directly from the stored frequencies. On the
+  repaired nodes it reproduces the stored J to 1e-12 and h to 9e-13.
+- **Effect on the k₁ ≤ 3 reruns.**
+  - `sensitivity_members.txt`: E = 0.125 rows change by ≤1e-4 relative.
+  - `structural_toda_deformation_fit.txt`: E = 1/12, two columns change by 0.6% and 1%.
+  - No conclusion changes. The corrupt nodes are at u ≤ −0.68, which these first-order quantities barely use.
+  - The dense-energy results at 0.13–0.15 are being redone with k₁ ≤ 7 (below).
+
+### Everything on k₁ ≤ 7 (2026-12-04)
+
+- **One switch.** `--k7` is now handled centrally in `resonances.py`. It sets K1_MAX = 7, and `load_rows_file()`
+  maps `structural_rows`, `dense_rows` and `resonance_rows` to their `*_k7.pkl` versions with h = h7. Outputs of the
+  dense-energy scripts get the suffix `_k7`. The older per-script patch in chaotic_layer.py is now a no-op.
+- **`scripts/rows_k7.py`** adds k₁ ≤ 7 harmonics to the stored tori without recomputing them. Each node is
+  rebuilt from its stored frequencies, V = 2πB⁻¹, polished by Gauss–Newton, from the stored start point, so the
+  basis and angle origin are exactly those of the stored rows. Checks:
+  - J vs stored: ≤2e-10;
+  - k₁ ≤ 3 h vs stored: ≤8e-10. This also checks the member (a, κ) used for Δ″;
+  - vs the independently built `structural_rows_k7.pkl` at 1/12, 0.105 and 0.125: ≤4e-10.
+
+  Outputs:
+  - `structural_rows_k7.pkl` now has all six energies. The 3-energy original is `structural_rows_k7_3E.pkl.bak`.
+  - `dense_rows_k7.pkl`: ten energies.
+  - `resonance_rows_k7.pkl`: plain Toda, a = κ = 1.
+- **Layer pipeline rerun with `--k7`.** chaotic_layer, calibrated_reference, and second_order_layer (with and
+  without `--cal`). The results are identical to before; they already used k₁ ≤ 7.
+- **`resonant_reference.py --k7`** (new; `results/resonant_reference{,_k7}.txt`). Error of ρ against regular HH
+  tori, rms (median), over 10–80% of the separatrix area, chain-locked orbits excluded:
+
+  | E | loop, k₁ ≤ 3 | loop, k₁ ≤ 7 | island, k₁ ≤ 3 | island, k₁ ≤ 7 |
+  |---|---|---|---|---|
+  | 1/12 | 0.0016 (−0.0016) | 0.0003 (−0.0003) | 0.0028 | 0.0035 |
+  | 0.105 | 0.0028 (−0.0027) | 0.0007 (−0.0006) | 0.0103 | 0.0114 |
+  | 0.125 | 0.0158 (−0.0052) | 0.0129 (−0.0001) | 0.0359 | 0.0373 |
+
+  - **Loop side:** 4–5× better, with the bias gone. This is exactly what the ε-scaling test predicted.
+  - **Island side:** ~10% worse. The island error is beyond second order (calibrated_reference absorbs it), so
+    the k₁ ≤ 3 island numbers were partly a cancellation of errors.
+- **Dense-energy scripts rerun with `--k7`.** These are chirikov_overlap, structural_toda, second_order_resonant,
+  asymmetric_resonance, second_order_two_harmonic, chirikov_dense, second_order_full, chains_second_order and
+  chaotic_fraction. Outputs are `*_k7.txt`; the k₁ ≤ 3 originals are kept. Full table in
+  `docs/sections/better_reference.md` §9.
+  - **First order** is unchanged: onset s values, chaotic_fraction, loop ρ at 1st order.
+  - **Second-order loop ρ error vs HH:** −1.3/−2.2/−4.1/−11.4% → −0.3/−0.9/−2.5/−9.8% (1/12, 0.105, 0.125, 0.145).
+  - **Stable triple R_s (2nd):** −7.0/−14.2/−21.5% → −8.0/−15.1/−23.0%, slightly worse (beyond-2nd-order error;
+    k₁ ≤ 3 was partly cancelling).
+  - **R_u (2nd):** +0.1/+1.2/+6.9% → −0.4/+1.1/+4.4%.
+  - **1/5 width ratio:** 0.64–1.15 → 0.68–1.19.
+  - **C₀₃/h₀₃:** 8% → 6%.
+  - **s_main (2nd):** unchanged to 1%.
+  - **Plain Toda 2nd order at 0.145** (asymmetric_resonance): with k₁ ≤ 7 the stable fixed point lies just
+    beyond the E_T grid top (0.1639). Left as nan.
+
+## Figures reorganised and reviewed (2026-12-04)
+
+- **Layout.** `figures/<folder>/`, nine folders in the order of the reasoning plus `archive_k1le3/` for the
+  superseded k₁ ≤ 3 versions of `--k7` figures. One table in `todahh/plotstyle.py` (`FOLDERS`, `figpath`) sets
+  every figure's location. All scripts save through `ps.figpath`.
+- **Guides.** Conventions are in `docs/figures/STYLE.md`. Each figure must say:
+  - numerical vs which order of perturbation theory, resonant PT, H_ref, or calibrated H_ref;
+  - HH energy E vs Toda energy E_T vs member units;
+  - areas in HH units.
+
+  Overview: `docs/figures/README.md`. One guide per folder: `docs/figures/<folder>.md`, with redraw command,
+  what is computed, panel-by-panel reading, key numbers and caveats.
+- **Review.** Every figure was reviewed and redrawn from cached data. No numbers changed; every rewritten results
+  file was diffed.
+  - Crowded figures were split into `<name>__<part>.png`: resonances_kOmega, compare_integrals_maps (per energy),
+    toda_to_hh_maps/scaling/order, harmonic_channels_maps, second_order, stickiness, orbit_gallery, chaotic_layer,
+    second_order_layer(_cal).
+  - On-plot text boxes were moved into the guides.
+- **Fixed along the way:**
+  - `compare_integrals_maps` silently dropped the structural-member J₁′.
+  - `reference_comparison` plotted the k₁ ≤ 3 second-order numbers; it now has `--k7`.
+  - Second-order chains that reach the separatrix ("series not valid") are now drawn faded.
+  - A chain-locked HH orbit at area 0.49 no longer stretches the resonant_reference axis.
+  - The twist-corrected Toda H_T + h₀ + H₂ is renamed H_tw (twist.md, second_order.py), so "H_ref" means only
+    the resonant reference.
+  - Stale figure statements in phase1, toda_phase3, head_to_head and GUIDE were fixed. All 352 figure references
+    in the docs point to existing files.
+- **Still k₁ ≤ 3:**
+  - `second_order.py`: plain-Toda twist reference, an earlier stage;
+  - the plain-Toda "+ 2nd-order average" curve in `reference_comparison`;
+  - folder 03, which is first order only.
+
+  All are noted in their guides.

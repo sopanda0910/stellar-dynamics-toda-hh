@@ -27,7 +27,8 @@ island interior as regular.
 Thresholds s_c = 1 (Chirikov) and 2/3 (the usual empirical value); compared with
 HH's measured chaotic fraction (SALI, t = 3000).
 
-Writes results/chaotic_fraction.txt, figures/chaotic_fraction.png
+Writes results/chaotic_fraction.txt, figures/06_structural_member/chaotic_fraction.png
+Usage: python scripts/chaotic_fraction.py --k7 [--plot]   (--plot: redraw from the saved table)
 """
 import pickle
 import sys
@@ -40,7 +41,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import analyse  # noqa: E402
+from resonances import analyse, load_rows_file, SUF7# noqa: E402
 from chirikov_overlap import zones  # noqa: E402
 from chirikov_dense import ENERGIES_D, OLD, fit_member  # noqa: E402
 from second_order import rows_of  # noqa: E402
@@ -94,9 +95,9 @@ def hh_loop_areas():
 
 
 def main():
-    struct_old = pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes())
-    dense = pickle.loads((ROOT / "results" / "dense_rows.pkl").read_bytes())
-    toda = pickle.loads((ROOT / "results" / "resonance_rows.pkl").read_bytes())
+    struct_old = load_rows_file("structural_rows.pkl")
+    dense = load_rows_file("dense_rows.pkl")
+    toda = load_rows_file("resonance_rows.pkl")
     hh = hh_loop_areas()
     rows = []
     for E in ENERGIES_D:
@@ -116,29 +117,29 @@ def main():
         print(f"E={E:.4f}: HH loop-island area {hh_loop:.3f} | structural predicted {L1:.3f} (s_c=1, edge rho {e1:.3f}), "
               f"{L23:.3f} (s_c=2/3, edge {e23:.3f}) | Toda {tl[0]:.3f} / {tl[1]:.3f}", flush=True)
     R = np.array(rows)
-    np.savetxt(ROOT / "results" / "chaotic_fraction.txt", R, fmt="%.5g",
+    np.savetxt(ROOT / "results" / f"chaotic_fraction{SUF7}.txt", R, fmt="%.5g",
                header="E HH_loop_island_area struct_pred_sc1 struct_pred_sc23 edge_rho_sc1 edge_rho_sc23 toda_pred_sc1 toda_pred_sc23")
     plot(R, None)
 
 
-def plot(R, reg):
+def plot(R, reg=None):
     ps.use()
     fig, ax = plt.subplots(figsize=(8.5, 5.4), layout="constrained")
     m = np.isfinite(R[:, 1])
-    ax.plot(R[m, 0], R[m, 1], "ko-", lw=2, ms=8, label="HH, measured loop-island area (both senses)")
-    ax.plot(R[:, 0], R[:, 2], "*-", color="C2", ms=10, lw=2, label="structural member, predicted (s_c = 1)")
-    ax.plot(R[:, 0], R[:, 3], "*--", color="C2", ms=8, label="structural member, predicted (s_c = 2/3)")
+    ax.plot(R[m, 0], R[m, 1], "ko-", lw=2, ms=8, label="HH loop islands, both senses (numerical orbits)")
+    ax.plot(R[:, 0], R[:, 2], "*--", color="C2", ms=10, lw=2, label="structural member, 1st-order PT, s_c = 1")
+    ax.plot(R[:, 0], R[:, 3], "*:", color="C2", ms=8, lw=1.6, label="structural member, 1st-order PT, s_c = 2/3")
     t = np.isfinite(R[:, 6])
-    ax.plot(R[t, 0], R[t, 6], "s-", color="C3", label="plain Toda, predicted (s_c = 1)")
-    ax.plot(R[t, 0], R[t, 7], "s--", color="C3", label="plain Toda, predicted (s_c = 2/3)")
-    ax.set(xlabel="energy E", ylabel="fraction of the section", xlim=(0.08, 0.152), ylim=(0, 0.7),
-           title="Surviving loop islands: area beyond the resonance cluster attached to the triple island")
-    ax.text(0.081, 0.03, "prediction: section area of tori with rotation number beyond the outer edge of the\n"
-            "overlapping resonance cluster (area from Toda actions, 1 − f, f = 1 − 2(J₁ − J₂)/J₁(0))",
-            fontsize=8, color="0.3")
-    ax.legend(fontsize=8, loc="upper right")
-    fig.savefig(ROOT / "figures" / "chaotic_fraction.png")
+    ax.plot(R[t, 0], R[t, 6], "s--", color="C3", label="plain Toda, 1st-order PT, s_c = 1")
+    ax.plot(R[t, 0], R[t, 7], "s:", color="C3", lw=1.6, label="plain Toda, 1st-order PT, s_c = 2/3")
+    ax.set(xlabel="HH energy E", ylabel="fraction of the section area (x = 0, p_x > 0)", xlim=(0.08, 0.152),
+           ylim=(0, 0.75), title="Area of the section left in loop-orbit islands, vs HH energy E")
+    ax.legend(fontsize=8.5, loc="lower left")
+    fig.savefig(ps.figpath(f"chaotic_fraction{SUF7}.png"))
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot" in sys.argv:          # redraw from results/chaotic_fraction{_k7}.txt
+        plot(np.loadtxt(ROOT / "results" / f"chaotic_fraction{SUF7}.txt"))
+    else:
+        main()

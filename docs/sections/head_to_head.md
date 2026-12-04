@@ -1,5 +1,7 @@
 # Head to head: Toda vs oscillator perturbation theory
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/04_toda_vs_oscillator.md](../figures/04_toda_vs_oscillator.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 This section covers five scripts, `scripts/toda_first_order.py`, `scripts/toda_section_nodes.py`, `scripts/compare_integrals.py`, `scripts/stability_compare.py` and `scripts/loop_chains.py`, and the five figures they make. It is the part of the project that answers its main question:
 
 > HH can be written as an integrable system plus a perturbation in two ways. Is perturbation theory about the **Toda lattice** (HH = Toda + Δ) a better description of Hénon–Heiles than the standard **Birkhoff–Gustavson** expansion about the **harmonic oscillator** (HH = H₂ + cubic)? If so, by how much, and where?
@@ -88,17 +90,17 @@ Run: `python scripts/compare_integrals.py` (compute + plot, ~6.5 min on one core
 
 ### Figures: how to read them
 
-**`figures/compare_integrals_fraction.png`**
+**`figures/04_toda_vs_oscillator/compare_integrals_fraction.png`**
 - (a) Median spread over regular orbits vs energy, log scale. **Lower = better conserved.** The x tick labels give the regular fraction of the section at each E. This panel holds the headline numbers.
 - (b–d) Fraction of regular HH orbits captured at tolerance 0.03, 0.01 and 0.003. Higher = better.
 - Line key: oscillator normal form N = 4, 6, 8, 10 are dashed blue (darker = higher N); Toda zeroth order $J_1$ is light red; Toda first order $J_1'$ is thick dark red; Hénon's raw $I$ is grey dotted.
 
-**`figures/compare_integrals_maps.png`** shows where on the section each integral works. Rows are energies and columns are integrals. Each pixel is one HH orbit launched there, coloured by log₁₀ spread (colour bar: yellow = conserved to 1e-4, purple = wobbles as much as the spread between tori). The red line is the boundary of HH's chaotic region; inside it the colour means nothing. White is outside the energy surface. Things to look for:
+**`figures/04_toda_vs_oscillator/compare_integrals_maps__{E0.083,E0.105,E0.125,E0.145,E0.163}.png`** shows where on the section each integral works, one file per HH energy. The top row is the oscillator normal form (N = 4, 6, 8, 10). The bottom row is the Toda-based integrals: plain Toda J₁, Hénon's I, first-order J₁′ about plain Toda, and first-order J₁′ about the structural member. The last of these was missing from the earlier combined figure because of a plotting bug, and is now shown. Each pixel is one HH orbit launched there, coloured by log₁₀ spread (colour bar: yellow = conserved to 1e-4, purple = wobbles as much as the spread between tori). The red line is the boundary of HH's chaotic region; inside it the colour means nothing. White is outside the energy surface. Things to look for:
 - the triple-orbit islands at $(y,p_y)\approx(0,\pm0.2)$, which are bright for every theory and brightest for $J_1$ at E ≥ 0.105;
 - the region around the loop orbit (right-hand oval), where $J_1$ is purple (it barely varies between those tori) and $J_1'$ is markedly better;
 - the crescent at the left edge (orbits near the other loop), where all oscillator orders do well.
 
-**`figures/compare_integrals_sections.png`** compares each integral's level curves with the true section at E = 1/12 and 0.125. A theory's level curves are its predicted invariant curves. Black: HH section points (every 37th orbit of the launch grid). Blue: 30 equally spaced level values of $G_8$. Red: the same for $J_1'$. Only the shapes matter here; the level values themselves carry no meaning, so there is no colour bar. Both theories reproduce the loop ovals and the triple islands at E = 1/12. At 0.125, $J_1'$ places the separatrix structure differently from HH near the right-hand oval. The jagged red contours at the right edge come from interpolating near the zero-velocity curve.
+**`figures/04_toda_vs_oscillator/compare_integrals_sections.png`** compares each integral's level curves with the true section at E = 1/12 and 0.125. A theory's level curves are its predicted invariant curves. Black: HH section points (every 37th orbit of the launch grid). Blue: 30 equally spaced level values of $G_8$. Red: the same for $J_1'$. Only the shapes matter here; the level values themselves carry no meaning, so there is no colour bar. Both theories reproduce the loop ovals and the triple islands at E = 1/12. At 0.125, $J_1'$ places the separatrix structure differently from HH near the right-hand oval. The jagged red contours at the right edge come from interpolating near the zero-velocity curve.
 
 ### Results (`results/compare_integrals.txt`)
 Median spread on regular orbits:
@@ -112,6 +114,7 @@ Median spread on regular orbits:
 | Toda $J_1$ (0th) | 0.35 | 0.26 | 0.19 | 0.12 | 0.40 |
 | Toda $J_1'$ (1st) | 0.057 | 0.069 | 0.067 | 0.064 | 0.18 |
 | Hénon's $I$ (raw) | 0.044 | 0.056 | 0.052 | 0.046 | 0.046 |
+| structural member $J_1'$ (1st; [better_reference](better_reference.md) §7) | 0.014 | 0.025 | 0.029 | 0.044 | 0.053 |
 
 Fraction captured at spread < 0.03, E = 1/12: N=10 1.00, N=8 0.74, Hénon I 0.30, N=6 0.28, $J_1'$ 0.19, $J_1$ 0.14, N=4 0.04.
 
@@ -140,7 +143,7 @@ Integrals measure average quality. Stability is a sharper test because it depend
 
 Run: `python scripts/stability_compare.py [nproc]` (computes all N × E in a multiprocessing pool; not re-timed here) or `python scripts/stability_compare.py --plot` (seconds, from `results/stability_compare.txt` + `stability_toda_pendulum.txt`).
 
-### Figure: `figures/stability_compare.png`
+### Figure: `figures/04_toda_vs_oscillator/stability_compare.png`
 Black = HH measured, blue = oscillator normal form (darker and longer dashes = higher N), red triangles = Toda first order. Grey bands in the residue panels mark instability (R < 0 or R > 1).
 - (a) Loop-orbit residue. Toda here = $\sin^2(\pi\rho)$ from first-order frequencies. N = 4/6 overlap, as do N = 8/10.
 - (b) Stable-triple residue. HH rises through R = 1 at E ≈ 0.135 (period-doubling), comes back below 1 at ≈ 0.151, and drops below 0 near 0.163. Oscillator N = 4 has R ≡ 0: its triple orbits are not isolated, so only sporadic Newton solutions exist.
@@ -181,7 +184,7 @@ In the Toda (fast, slow) basis the loop rotation number is $\rho=\Omega_2/(\Omeg
 
 Run: `python scripts/loop_chains.py` (integrates; T = 15000 × 900 orbits × 3 energies, roughly several minutes; not re-timed here) or `python scripts/loop_chains.py --plot` (seconds, from `results/loop_chains_E*.npz`; rewrites `results/loop_chains.txt` with identical numbers).
 
-### Figure: `figures/loop_chains.png`
+### Figure: `figures/04_toda_vs_oscillator/loop_chains.png`
 One panel per E. The x axis is y along $p_y=0$ (left: X point; right: loop orbit). The y axis is ρ.
 - Black dots: HH, one orbit each. The scatter at the left is chaotic orbits (ρ undefined).
 - Blue: bare Toda ρ (zeroth order). Red: Toda + ∂h₀/∂J (first order).

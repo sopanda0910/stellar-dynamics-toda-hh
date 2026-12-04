@@ -1,11 +1,11 @@
 """The plots and checks that toda.pdf asks for, drawn as figures.
 
-1. figures/note_potential_contours.png  Toda contours (red) over HH contours (black), the note's figure 1.
-2. figures/note_check1_spectrum.png     Check 1: the spectrum of x + i p_x along a Toda orbit; every
+1. figures/01_hh_phase_space/note_potential_contours.png  Toda contours (red) over HH contours (black), the note's figure 1.
+2. figures/02_toda_tori/note_check1_spectrum.png     Check 1: the spectrum of x + i p_x along a Toda orbit; every
                                         line is an integer combination k1 Omega_1 + k2 Omega_2.
-3. figures/note_check2_angles.png       Check 2: the angles theta(t) of points along an orbit are straight
+3. figures/02_toda_tori/note_check2_angles.png       Check 2: the angles theta(t) of points along an orbit are straight
                                         lines; slope Omega_2 / Omega_1 in theta space.
-4. figures/note_actions_stepping.png    The note's own action recipe: walk round the torus along a cut
+4. figures/02_toda_tori/note_actions_stepping.png    The note's own action recipe: walk round the torus along a cut
                                         (dy = 0 summing p_x dx; dx = 0 summing p_y dy; fixed R; fixed phi)
                                         and compare (1/2pi) oint p.dq with the period-lattice actions.
 
@@ -47,24 +47,25 @@ def log(s):
 
 # ------------------------------------------------------------------ 1. contours
 def fig_contours():
-    x = np.linspace(-0.85, 0.85, 500)
+    x = np.linspace(-0.98, 0.98, 500)
     y = np.linspace(-0.75, 1.05, 500)
     X, Y = np.meshgrid(x, y)
     levels = [1 / 96, 1 / 48, 1 / 24, 1 / 12, 1 / 8, 1 / 6, 0.25, 0.4]
-    fig, ax = plt.subplots(figsize=(6.4, 6.6))
+    fig, ax = plt.subplots(figsize=(7.2, 6.6))
     ax.contour(X, Y, phi_hh(X, Y), levels=levels, colors="k", linewidths=1.0)
     ax.contour(X, Y, phi_toda(X, Y), levels=levels, colors="#c2352b", linewidths=1.0)
     ax.contour(X, Y, phi_hh(X, Y), levels=[1 / 6], colors="k", linewidths=2.2)
-    ax.plot([0, np.sqrt(3) / 2, -np.sqrt(3) / 2], [1, -0.5, -0.5], "k^", ms=6)
+    ax.plot([0, np.sqrt(3) / 2, -np.sqrt(3) / 2], [1, -0.5, -0.5], "^", ms=10, mfc="gold", mec="k",
+            mew=1.0, zorder=5)
     ax.plot([], [], "k-", label="Hénon–Heiles Φ_HH")
     ax.plot([], [], "-", color="#c2352b", label="Toda Φ_T")
     ax.plot([], [], "k-", lw=2.2, label="HH escape contour Φ = 1/6")
-    ax.plot([], [], "k^", label="HH saddle points")
+    ax.plot([], [], "^", ms=8, mfc="gold", mec="k", label="HH saddle points (Φ_HH = 1/6)")
     ax.set(xlabel="x", ylabel="y", aspect="equal", xlim=(x[0], x[-1]), ylim=(y[0], y[-1]),
-           title="Equipotentials Φ = 1/96, 1/48, 1/24, 1/12, 1/8, 1/6, 0.25, 0.4\n"
-                 "identical near the origin (Δ = O(r⁴)); Toda stays closed where HH opens")
-    ax.legend(loc="lower right", fontsize=8.5, framealpha=0.9)
-    fig.savefig(FIG / "note_potential_contours.png")
+           title="HH and Toda equipotentials Φ = 1/96, 1/48, 1/24, 1/12, 1/8, 1/6, 0.25, 0.4\n"
+                 "identical near the origin (Δ = Φ_HH − Φ_T = O(r⁴)); Toda stays closed where HH opens")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=2, fontsize=8.5, framealpha=0.9)
+    fig.savefig(ps.figpath("note_potential_contours.png"))
     plt.close(fig)
 
 
@@ -97,17 +98,19 @@ def fig_spectrum(tor):
                fontsize=7.5, color="#c2352b", bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.8))
     a.plot([], [], color="#c2352b", label="NAFF lines, labelled by (k₁, k₂)")
     a.set(xlim=(-lim, lim), ylim=(1e-9, 1), xlabel="angular frequency ω",
-          ylabel="|amplitude|", title=f"Toda orbit at E = 1/12 on a torus with Ω = ({tor.Omega[0]:.4f}, {tor.Omega[1]:.4f})")
+          ylabel="|amplitude|", title=f"one Toda orbit (numerical), Toda energy E_T = 1/12, on the torus with "
+                f"Ω = ({tor.Omega[0]:.4f}, {tor.Omega[1]:.4f})")
     a.legend(loc="upper left", fontsize=8.5)
     b = ax[1]
     for i, (w, A, k, err) in enumerate(rows):
         b.semilogy(i, max(err, 1e-16), "o", color="#c2352b")
     b.set(xticks=range(len(rows)), xticklabels=[f"({k[0]},{k[1]})" for *_, k, _ in rows],
-          ylabel="|ω − (k₁Ω₁ + k₂Ω₂)|", ylim=(1e-14, 1e-2),
+          xlabel="NAFF line, labelled by its (k₁, k₂)", ylabel="|ω − (k₁Ω₁ + k₂Ω₂)|", ylim=(1e-14, 1e-2),
           title="every line is an integer combination\nof the torus frequencies")
     b.tick_params(axis="x", rotation=60, labelsize=8)
-    fig.suptitle("toda.pdf check 1: the frequencies in an orbit's spectrum are k·Ω for integer k", fontsize=12)
-    fig.savefig(FIG / "note_check1_spectrum.png")
+    fig.suptitle("Check of the Toda tori: every line in a Toda orbit's spectrum is k·Ω, an integer combination "
+                 "of the torus frequencies from the period lattice", fontsize=12)
+    fig.savefig(ps.figpath("note_check1_spectrum.png"))
     plt.close(fig)
     log("check 1 (NAFF lines of x + i p_x):")
     for w, A, k, err in rows:
@@ -151,11 +154,12 @@ def fig_angles(tor):
     a.semilogy(ts[1:], np.abs(resid[1:, 0]) + 1e-17, color="#1f5f9e", label="|θ₁ − Ω₁t|")
     a.semilogy(ts[1:], np.abs(resid[1:, 1]) + 1e-17, color="#1d7a46", label="|θ₂ − Ω₂t|")
     a.set(xlabel="time t", ylabel="deviation from a straight line (rad)", ylim=(1e-15, 1e-5),
-          title=f"fitted slope / Ω − 1 = ({slope[0] / tor.Omega[0] - 1:+.1e}, {slope[1] / tor.Omega[1] - 1:+.1e})")
+          title=f"deviation from θ = Ωt;\nfitted slope / Ω − 1 = ({slope[0] / tor.Omega[0] - 1:+.1e}, "
+                f"{slope[1] / tor.Omega[1] - 1:+.1e})")
     a.legend(fontsize=8.5)
-    fig.suptitle("toda.pdf check 2: angles of points along a Toda orbit (E = 1/12), recovered from the "
-                 "phase-space point alone", fontsize=12)
-    fig.savefig(FIG / "note_check2_angles.png")
+    fig.suptitle("Check of the Toda angles: angles θ of points along one Toda orbit (Toda energy E_T = 1/12), "
+                 "recovered from each phase-space point alone, advance as θ = Ωt", fontsize=12)
+    fig.savefig(ps.figpath("note_check2_angles.png"))
     plt.close(fig)
     log(f"check 2: slope/Omega - 1 = {slope / tor.Omega - 1}, max |theta - Omega t| = {np.abs(resid).max():.1e}")
 
@@ -251,7 +255,7 @@ def fig_stepping(tors):
                label=f"{r['cut']}: n = ({n[0]}, {n[1]})" + ("" if kind == "wrap" else "  contractible"))
         a.plot(r["z1"][0], r["z1"][1], "*", color=CUT_COL[r["cut"]], ms=9, mec="k", mew=0.5)
     a.set(aspect="equal", xlabel="x", ylabel="y",
-          title=f"the note's cuts on one Toda torus (E = 1/12, I = {show.I:+.3f})\n"
+          title=f"the cuts on one Toda torus (Toda energy E_T = 1/12, I = {show.I:+.3f})\n"
                 "solid: the cut wraps the torus; dotted: a contractible loop (∮p·dq = 0); ★ = start")
     a.legend(fontsize=7.3, loc="lower left", framealpha=0.92)
     b = ax[1]
@@ -262,18 +266,22 @@ def fig_stepping(tors):
                 b.semilogy([r["tor"].I for r in rr], [abs(r["A"] - r["pred"]) / r["tor"].J[0] + 1e-16 for r in rr],
                            mk, color=CUT_COL[name], ms=6, ls="none",
                            label=f"{name}, " + ("wraps (n ≠ 0)" if kind == "wrap" else "contractible (n = 0)"))
-    for r in nz:
+    labelled = set()
+    for r in nz:                                     # one label per (torus, cut, n): starts repeat them
         n = r["ni"].astype(int)
+        if (r["tor"].I, r["cut"], tuple(n)) in labelled:
+            continue
+        labelled.add((r["tor"].I, r["cut"], tuple(n)))
         b.annotate(f"({n[0]},{n[1]})", (r["tor"].I, abs(r["A"] - r["pred"]) / r["tor"].J[0] + 1e-16),
                    fontsize=6.5, color=CUT_COL[r["cut"]], xytext=(3, 3), textcoords="offset points")
-    b.set(xlabel="Hénon's integral I (position across the torus family)",
+    b.set(xlabel="Hénon's integral I of the torus (position across the torus family; Toda energy E_T = 1/12)",
           ylabel="|(1/2π)∮p·dq − n·J| / J₁", ylim=(1e-16, 1e-3),
           title="the stepping sum equals n·J, an integer combination of the\nperiod-lattice actions "
                 "(labels: n); contractible cuts give 0")
     b.legend(fontsize=7.5, ncol=2, loc="upper left")
-    fig.suptitle("toda.pdf page 1: actions by walking round the torus along a cut, against the period-lattice "
-                 "actions", fontsize=12)
-    fig.savefig(FIG / "note_actions_stepping.png")
+    fig.suptitle("Check of the Toda actions: (1/2π)∮p·dq summed along a cut round the torus, against the "
+                 "period-lattice actions J", fontsize=12)
+    fig.savefig(ps.figpath("note_actions_stepping.png"))
     plt.close(fig)
 
 

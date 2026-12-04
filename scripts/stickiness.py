@@ -23,7 +23,7 @@ Measurements, for each E (long orbits from scripts/make_data.py):
 Structure: analyse(E) does all the numbers for one energy (a few seconds,
 reads only saved data); plot_summary() and plot_zones() only draw.
 
-Writes figures/stickiness.png, figures/sticky_zones.png, results/stickiness.txt
+Writes figures/stickiness__{trapping,lyapunov}.png, figures/08_stickiness/sticky_zones.png, results/stickiness.txt
 """
 import sys
 from pathlib import Path
@@ -128,86 +128,79 @@ def analyse(E):
 
 
 def plot_summary(res, R):
-    """figures/stickiness.png: 2x2 panels."""
+    """stickiness__trapping.png (trapping-time tails; stickiness vs E) and
+    stickiness__lyapunov.png (Lyapunov exponent of the sea; chaos-detection times in Lyapunov units)."""
     ps.use()
-    fig, ax = plt.subplots(2, 2, figsize=(14, 10.5), layout="constrained")
     gam = {r[0]: r[8] for r in R}
+    src = ("Hénon–Heiles, numerical orbits: 16 chaotic orbits × t = 10⁵ per energy, crossings of the section "
+           "x = 0, p_x > 0")
 
-    # (a) survival of trapping times
-    a = ax[0, 0]
+    # ---------------- trapping times and stickiness vs E
+    fig, ax = plt.subplots(1, 2, figsize=(14, 5.8), layout="constrained")
+    a = ax[0]
     for r in res:
         ts = np.sort(r["tau"])
         S = 1.0 - np.arange(len(ts)) / len(ts)
         g = gam[r["E"]]
-        lab = f"E = {r['E']}" + (f"   γ = {g:.2f}" if np.isfinite(g) else "   (thin sea: no τ > 300)")
+        lab = f"E = {r['E']}" + (f"   γ = {g:.2f}" if np.isfinite(g) else "   (no τ > 300)")
         a.loglog(ts, S, "-", color=ps.energy_color(r["E"]), lw=1.4, label=lab)
     tt = np.logspace(np.log10(TAU_LONG), 4, 20)
-    a.loglog(tt, 0.3 * (tt / TAU_LONG) ** -1.5, "k--", lw=1, label="guide: P ∝ τ^−1.5")
+    a.loglog(tt, 0.3 * (tt / TAU_LONG) ** -1.5, "k--", lw=1, label="guide: slope −1.5")
     a.axvline(TAU_LONG, color="0.4", lw=0.8, ls=":")
-    a.text(TAU_LONG * 1.08, 0.5, "τ = 300:\n'long trap'\nthreshold", fontsize=8, color="0.3", va="top")
-    a.set_xlabel("trapping time τ  (time between successive visits to the core of the sea)")
-    a.set_ylabel("P(τ' > τ)   survival probability")
-    a.set_title("(a) Distribution of trapping times: power-law tails\n"
-                "γ = tail exponent P ∝ τ^−γ for τ > 300 (maximum-likelihood fit)")
-    a.legend(fontsize=7.5, loc="lower left")
+    a.set_xlabel("trapping time τ  (time outside the core of the sea, HH time units)")
+    a.set_ylabel("P(τ' > τ)   fraction of excursions longer than τ")
+    a.set_title(f"(a) Trapping-time distribution; γ = tail slope for τ > {TAU_LONG:g} (dotted)")
+    a.legend(fontsize=7.5, loc="lower left", title="HH energy E", title_fontsize=8)
 
-    # (b) stickiness measures vs E
-    a = ax[0, 1]
-    a.errorbar(R[:, 0], R[:, 5], yerr=R[:, 11], fmt="o-", capsize=3, color="C0",
-               label="fraction of orbit time spent in long traps (τ > 300)\n"
-                     "(error bar: scatter over the 16 orbits)")
+    a = ax[1]
+    a.errorbar(R[1:, 0], R[1:, 5], yerr=R[1:, 11], fmt="o-", capsize=3, color="C0",
+               label=f"time fraction in long traps (τ > {TAU_LONG:g}) ± 16-orbit scatter")
+    a.plot(R[:1, 0], R[:1, 5], "o", mfc="white", color="C0",
+           label="  (hollow: core definition fails, value not meaningful)")
     a.plot(R[:, 0], R[:, 12], "^-", color="C1",
-           label=f"fraction of chaotic initial conditions needing\n> {N_LYAP} Lyapunov times "
-                 "to be detected as chaotic (chaos map)")
-    a.plot(R[:, 0], 1 - R[:, 1], "s--", color="0.5",
-           label="chaotic area fraction of the section (chaos map)")
-    a.set_xlabel("energy E")
+           label=f"chaotic launch points needing > {N_LYAP} Lyapunov times to be detected")
+    a.plot(R[:, 0], 1 - R[:, 1], "s--", color="0.5", label="chaotic area fraction of the section")
+    a.set_xlabel("HH energy E")
     a.set_ylabel("fraction")
     a.set_ylim(-0.03, 1.28)
-    a.set_title("(b) Does stickiness fall as the chaotic sea grows?")
-    a.legend(fontsize=7.5, loc="upper left")
-    a.annotate("E = 0.105: sea is a thin layer,\ncore definition fails (value 0 not meaningful)",
-               (0.105, 0.0), xytext=(0.118, 0.45), fontsize=7.5,
-               arrowprops=dict(arrowstyle="->", lw=0.6))
-    a.annotate("rise at E = 0.163", (0.163, 0.12), xytext=(0.150, 0.3), fontsize=7.5,
-               arrowprops=dict(arrowstyle="->", lw=0.6))
+    a.set_title("(b) Two stickiness measures vs the size of the chaotic sea")
+    h, l = a.get_legend_handles_labels()            # errorbar entry is listed last: put it first
+    a.legend([h[k] for k in (3, 0, 1, 2)], [l[k] for k in (3, 0, 1, 2)], fontsize=7.5, loc="upper left")
+    fig.suptitle("Does stickiness fall as the energy increases and the chaotic sea grows?\n" + src, fontsize=11.5)
+    fig.savefig(ps.figpath("stickiness__trapping.png"), dpi=130, bbox_inches="tight")
+    plt.close(fig)
 
-    # (c) Lyapunov exponent
-    a = ax[1, 0]
+    # ---------------- Lyapunov clock and chaos-detection times
+    fig, ax = plt.subplots(1, 2, figsize=(14, 5.8), layout="constrained")
+    a = ax[0]
     a.plot(R[:, 0], R[:, 13], "o-", color="k")
     for E, lam in zip(R[:, 0], R[:, 13]):
         a.annotate(f"1/λ = {1 / lam:.0f}", (E, lam), xytext=(8, -4), textcoords="offset points",
                    fontsize=7.5, ha="left", va="top")
-    a.set_xlabel("energy E")
+    a.set_xlabel("HH energy E")
     a.set_ylabel("median finite-time Lyapunov exponent λ\nof the chaotic sea (t = 3000)")
-    a.set_title("(c) Chaos gets faster with E: Lyapunov exponent of the sea\n"
-                "(labels: Lyapunov time 1/λ in time units)")
+    a.set_title("(a) Lyapunov exponent of the sea  (labels: Lyapunov time 1/λ)")
 
-    # (d) chaos-detection survival in Lyapunov times
-    a = ax[1, 1]
+    a = ax[1]
     for r in res:
         tch = r["tch_lyap"]
         if len(tch):
             a.loglog(tch, 1 - np.arange(len(tch)) / len(tch), color=ps.energy_color(r["E"]),
                      lw=1.4, label=f"E = {r['E']}")
     a.axvline(N_LYAP, color="k", lw=0.8, ls=":")
-    a.text(N_LYAP * 1.06, 1.5e-4, f"{N_LYAP} Lyapunov times", fontsize=8)
     a.set_xlabel("λ · t_chaos   (time until SALI < 10⁻⁸, in Lyapunov times 1/λ)")
-    a.set_ylabel("fraction of chaotic initial conditions\nnot yet detected as chaotic")
-    a.set_title("(d) Slow-to-detect (sticky) initial conditions, time in Lyapunov units\n"
-                "(chaos map, 120 × 120 launch points, main chaotic sea only)")
-    a.legend(fontsize=7.5, loc="lower left")
-
-    fig.suptitle("Does stickiness fall as E increases and the chaotic sea grows?  "
-                 "(Hénon–Heiles; 16 chaotic orbits × t = 10⁵ per energy)", fontsize=12)
-    ps.energy_colorbar(fig, ax[0, 0], label="energy E (line colour)")
-    ps.energy_colorbar(fig, ax[1, 1], label="energy E (line colour)")
-    fig.savefig(ROOT / "figures" / "stickiness.png", dpi=130, bbox_inches="tight")
+    a.set_ylabel("fraction of chaotic launch points\nnot yet detected as chaotic")
+    a.set_title(f"(b) Chaos-detection times; dotted: {N_LYAP} Lyapunov times")
+    a.legend(fontsize=7.5, loc="lower left", title="HH energy E", title_fontsize=8)
+    fig.suptitle("The Lyapunov clock of the chaotic sea, and how long sticky launch points hide their chaos\n"
+                 "Hénon–Heiles, numerical: SALI chaos map of the section x = 0, p_x > 0, 120 × 120 launch "
+                 "points, t = 3000, main chaotic sea only", fontsize=11.5)
+    fig.savefig(ps.figpath("stickiness__lyapunov.png"), dpi=130, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_zones(res):
-    """figures/sticky_zones.png: where the crossings of long traps lie, one panel per E."""
+    """figures/08_stickiness/sticky_zones.png: where the crossings of long traps lie, one panel per E."""
     ps.use()
     ncol = 4
     fig, axs = plt.subplots(2, ncol, figsize=(17, 9), layout="constrained")
@@ -243,16 +236,15 @@ def plot_zones(res):
                               label=f"section crossings made during long\ntraps (τ > {TAU_LONG:g}); "
                                     "density: colour bar")],
                loc="upper left", fontsize=9, frameon=False)
-    leg.text(0.0, 0.42, "A trap = a run of crossings outside the core;\n"
-             "its length τ = time between leaving and\nre-entering the core.", fontsize=9,
-             transform=leg.transAxes, va="top")
-    fig.suptitle("Where do chaotic orbits stick?  Section points of long trapping episodes "
-                 "(τ > 300) lie along island edges at every E", fontsize=12)
+    fig.suptitle("Where do chaotic orbits stick?  Section crossings made during long trapping episodes "
+                 f"(τ > {TAU_LONG:g} outside the core of the sea)\n"
+                 "Hénon–Heiles, numerical orbits (16 × t = 10⁵ per HH energy E), section x = 0, p_x > 0",
+                 fontsize=12)
     if hist is not None:
         cax = leg.inset_axes([0.05, 0.12, 0.85, 0.06])
         fig.colorbar(hist, cax=cax, orientation="horizontal",
                      label="crossings made during long traps,\nper bin (80 × 80 bins; log scale)")
-    fig.savefig(ROOT / "figures" / "sticky_zones.png", dpi=120, bbox_inches="tight")
+    fig.savefig(ps.figpath("sticky_zones.png"), dpi=120, bbox_inches="tight")
     plt.close(fig)
 
 

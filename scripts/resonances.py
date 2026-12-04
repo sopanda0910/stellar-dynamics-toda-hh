@@ -18,7 +18,7 @@ The Hessian dOmegabar/dJ must be symmetric: a built-in check.
 Basis: fast/slow, continued from the cw loop end (u = +1) exactly as in
 scripts/toda_J_table.py, so J here and in the table agree.
 
-Writes results/resonances_E<E>.npz, figures/resonances_kOmega.png
+Writes results/resonances_E<E>.npz, figures/03_first_order_toda/resonances_kOmega__{pendulum,zeros}.png
 
 Usage: python scripts/resonances.py              (analyse cached tori, save npz, plot; ~1 min)
        python scripts/resonances.py --plot       (same, but do not rewrite the npz files)
@@ -45,6 +45,26 @@ ENERGIES = [0.03, 0.05, 1 / 12, 0.105, 0.125, 0.145]
 U = np.linspace(-0.97, 0.97, 41)
 N_FFT = 64
 K1_MAX, K2_MAX = 3, 30
+
+# --k7 (any script that imports this module): fast harmonics k1 <= 7 everywhere. Delta is quartic and higher, so
+# |h_k1| peaks at k1 = 4; with k1 <= 3 the second-order average misses an eps^2 term on the loop side
+# (docs/sections/method_checks.md section 6). Rows come from the *_k7.pkl files built by scripts/rows_k7.py
+# (same tori, "h" replaced by the k1 <= 7 array "h7"); outputs of the scripts that honour it get SUF7 = "_k7".
+K7 = "--k7" in sys.argv
+SUF7 = "_k7" if K7 else ""
+if K7:
+    K1_MAX = 7
+K7_FILES = {"structural_rows.pkl": "structural_rows_k7.pkl", "dense_rows.pkl": "dense_rows_k7.pkl",
+            "resonance_rows.pkl": "resonance_rows_k7.pkl"}
+
+
+def load_rows_file(name):
+    """Torus rows from results/<name>; under --k7 the k1 <= 7 version with h = h7."""
+    import pickle
+    if not K7:
+        return pickle.loads((ROOT / "results" / name).read_bytes())
+    rows = pickle.loads((ROOT / "results" / K7_FILES[name]).read_bytes())
+    return [dict(r, rows=None if r["rows"] is None else [dict(t, h=t["h7"]) for t in r["rows"]]) for r in rows]
 
 
 def rows_for(E):
@@ -272,20 +292,21 @@ HOWTO = (
 
 
 def plot(results):
-    """Rows 1-2: the note's plot of k.Omega along each energy surface, one
-    panel per E (dashed: bare Toda Omega; solid: Omegabar = Omega + dh0/dJ);
-    markers = resonances that survive (|h_K| > 1e-9).
-    Row 3: pendulum ingredients of every resonance found, vs E."""
+    """Two figures.
+    resonances_kOmega__zeros: the note's plot of k.Omega along each HH energy surface, one panel per E
+      (dashed: bare Toda Omega, zeroth order; solid: Omegabar = Omega + dh0/dJ, first order);
+      markers = resonances that survive (|h_K| > 1e-9).
+    resonances_kOmega__pendulum: pendulum ingredients of every resonance found, vs E."""
+    import matplotlib as mpl
     ps.use()
-    fig = plt.figure(figsize=(15, 13), layout="constrained")
-    gs = fig.add_gridspec(3, 3, height_ratios=[1, 1, 0.95])
-    top = [fig.add_subplot(gs[r, c]) for r in range(2) for c in range(3)]
-    bot = [fig.add_subplot(gs[2, c]) for c in range(3)]
     ks = [(0, 1), (1, -4), (1, -5), (1, -6), (1, -7), (1, -8), (1, -10), (1, -12), (1, -16)]
     cmap = plt.get_cmap("plasma")
     kcol = {(0, 1): "k"}
     for j, k in enumerate(ks[1:]):
         kcol[k] = cmap(0.05 + 0.8 * j / (len(ks) - 2))
+    # ---------------------------------------------------------------- figure 1: zeros of k.Omega
+    fig, axs = plt.subplots(2, 3, figsize=(15, 9.6), layout="constrained", sharey=True)
+    top = list(axs.ravel())
     for a, res in zip(top, results):
         u = res["us"]
         for k in ks:
@@ -308,22 +329,34 @@ def plot(results):
                        bbox=dict(fc="w", ec="none", alpha=0.8, pad=0.5))
         a.set_ylim(-0.6, 0.6)
         a.set_xlim(-1, 1)
-        a.set_title(f"E = {res['E']:.4f}")
-        a.set_xlabel("u = I / I_max   (−1: ccw loop, +1: cw loop)")
-        a.set_ylabel(r"$\mathbf{k}\cdot\bar\Omega$   (resonance where = 0)")
-    # legend for the k curves
-    hk = [plt.Line2D([], [], color=kcol[k], lw=1.8,
-                     label=f"k = {k}" + (r"  (= $\bar\Omega_2$, the slow frequency)" if k == (0, 1) else ""))
-          for k in ks]
-    hk += [plt.Line2D([], [], color="0.4", ls="-", lw=1.5, label=r"solid: $\bar\Omega = \Omega + \partial h_0/\partial J$ (first order)"),
-           plt.Line2D([], [], color="0.4", ls="--", lw=0.9, label=r"dashed: bare Toda $\Omega$ (zeroth order)")]
+        a.set_title(f"HH energy E = {res['E']:.4f}")
+        a.set_xlabel("u = I / I_max on the Toda torus family")
+        if a in (top[0], top[3]):
+            a.set_ylabel(r"$\mathbf{k}\cdot\Omega$   (torus resonant with k where = 0)")
+    for a, lab in zip(top, "abcdef"):
+        a.set_title(f"({lab}) " + a.get_title())
+    # colour of each k = (1, k2) curve: a discrete colour bar
+    k1s = ks[1:]
+    dcmap = mpl.colors.ListedColormap([kcol[k] for k in k1s])
+    norm = mpl.colors.BoundaryNorm(np.arange(len(k1s) + 1), len(k1s))
+    cb = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=dcmap), ax=top, shrink=0.6, aspect=25,
+                      ticks=np.arange(len(k1s)) + 0.5)
+    cb.ax.set_yticklabels([f"({k[0]}, {k[1]})" for k in k1s])
+    cb.set_label("curve colour: k = (k₁, k₂)")
+    hk = [plt.Line2D([], [], color="k", lw=1.5, label=r"k = (0, 1): the slow frequency $\bar\Omega_2$"),
+          plt.Line2D([], [], color="0.4", ls="-", lw=1.5,
+                     label=r"solid: 1st-order PT, $\mathbf{k}\cdot\bar\Omega$ with $\bar\Omega = \Omega + \partial h_0/\partial J$"),
+          plt.Line2D([], [], color="0.4", ls="--", lw=0.9, label=r"dashed: 0th order (Toda), $\mathbf{k}\cdot\Omega$")]
     hk += [plt.Line2D([], [], ls="none", marker=RES_STYLE[k][0], mfc=RES_STYLE[k][1], mec="k", ms=8,
-                      label="resonance found: " + _res_label(k)) for k in RES_STYLE]
-    top[2].legend(handles=hk, loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=8.5,
-                  title="curves and markers (all panels)", title_fontsize=9)
-    top[5].text(1.04, 0.98, HOWTO, transform=top[5].transAxes, va="top", fontsize=8.5,
-                bbox=dict(fc="0.96", ec="0.7"))
-    # row 3: pendulum ingredients vs E
+                      label="resonance with |h_K| > 1e-9: " + _res_label(k)) for k in RES_STYLE]
+    fig.legend(handles=hk, loc="outside lower center", ncol=2, fontsize=9)
+    fig.suptitle("Where first-order Toda perturbation theory puts HH's resonances: zeros of "
+                 r"$\mathbf{k}\cdot\bar\Omega$ along each HH energy surface"
+                 "\n(u = −1: ccw loop orbit, u = 0: resonant torus I = 0, u = +1: cw loop orbit)", fontsize=12)
+    fig.savefig(ps.figpath("resonances_kOmega__zeros.png"))
+    plt.close(fig)
+    # ---------------------------------------------------------------- figure 2: pendulum model vs E
+    fig, bot = plt.subplots(1, 3, figsize=(15, 5.2), layout="constrained")
     pts = {}
     for res in results:
         seen = set()
@@ -336,23 +369,23 @@ def plot(results):
     for kc, v in sorted(pts.items()):
         v = np.array(v)
         m, c = RES_STYLE.get(kc, ("D", "0.3"))
-        kw = dict(marker=m, color=c, mec="k", mew=0.6, ms=7, lw=1.2, label=_res_label(kc))
+        kw = dict(marker=m, color=c, mec="k", mew=0.6, ms=7, lw=1.2, ls="--", label=_res_label(kc))
         bot[0].semilogy(v[:, 0], v[:, 1], **kw)
         bot[1].plot(v[:, 0], v[:, 2], **kw)
         bot[2].semilogy(v[:, 0], v[:, 3], **kw)
-    bot[0].set(xlabel="energy E", ylabel="|h_K|  (Fourier amplitude of Δ at the resonance)",
-               title="(g) Resonance strength |h_K|")
-    bot[1].set(xlabel="energy E", ylabel=r"$G = \mathbf{K}\cdot(\partial\bar\Omega/\partial \mathbf{J})\cdot\mathbf{K}$",
-               title="(h) Pendulum 'mass' G (twist along K)")
-    bot[2].set(xlabel="energy E", ylabel="Δp = 2 √(2|h_K| / |G|)   (action units)",
-               title="(i) Predicted island half-width in the resonant action p")
-    for a, lab in zip(top, "abcdef"):
-        a.set_title(f"({lab}) " + a.get_title())
-    fig.suptitle("Where does HH = Toda + Δ resonate, and how strongly?  Zeros of " + r"$\mathbf{k}\cdot\bar\Omega$" + " along each "
-                 "HH energy surface (a–f) and the pendulum model of each resonance (g–i)\n"
-                 "Pendulum: H = ½ G p² + 2|h_K| cos(K·θ + arg h_K);  only resonances with "
-                 "|h_K| > 1e-9 are kept (the 3-fold symmetry kills most k)", fontsize=11)
-    fig.savefig(ROOT / "figures" / "resonances_kOmega.png")
+    bot[0].set(xlabel="HH energy E", ylabel="|h_K|   (HH energy units)",
+               title="(a) Resonance strength: Fourier amplitude |h_K| of Δ")
+    bot[1].set(xlabel="HH energy E",
+               ylabel=r"$G = \mathbf{K}\cdot(\partial\bar\Omega/\partial \mathbf{J})\cdot\mathbf{K}$",
+               title="(b) Pendulum 'mass' G (twist along K)")
+    bot[2].set(xlabel="HH energy E", ylabel="Δp = 2 √(2|h_K| / |G|)   (HH action units)",
+               title="(c) Island half-width Δp in the resonant action")
+    h, l = bot[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="outside lower center", ncol=2, fontsize=9)
+    fig.suptitle("1st-order PT pendulum model H = ½ G p² + 2|h_K| cos(K·θ + arg h_K) of each resonance "
+                 "found, vs HH energy (mirror pairs u → −u have identical values)", fontsize=12)
+    fig.savefig(ps.figpath("resonances_kOmega__pendulum.png"))
+    plt.close(fig)
 
 
 if __name__ == "__main__":

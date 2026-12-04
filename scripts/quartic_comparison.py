@@ -7,7 +7,7 @@ the same three energies. Right: chaotic fraction vs energy for both.
 Uses the chaos maps cached by scripts/truncation_onset.py and the numbers in
 results/truncation_onset.txt; no new integrations if those exist.
 
-Writes figures/quartic_comparison.png
+Writes figures/05_origin_of_chaos/quartic_comparison.png
 
 Usage:
   python scripts/quartic_comparison.py
@@ -29,6 +29,7 @@ from toda_to_hh import metrics  # noqa: E402
 
 ENERGIES = [0.125, 0.15, 0.163]
 POTS = [("hh", "Hénon–Heiles", "k"), (name_trunc(4), "HH + r⁴/2", "C0")]
+LEG = {"hh": "Hénon–Heiles (numerical orbits)", name_trunc(4): "HH + r⁴/2 (numerical orbits)"}
 
 
 def main():
@@ -61,7 +62,7 @@ def main():
     res, _ = load_results()
     for N, (name, label, col) in zip([3, 4], POTS):
         rr = sorted([r for r in res if r["kind"] == "trunc" and r["p"] == N], key=lambda r: r["E"])
-        a.plot([r["E"] for r in rr], [r["chaotic"] for r in rr], "s-", ms=6, color=col, label=label)
+        a.plot([r["E"] for r in rr], [r["chaotic"] for r in rr], "s-", ms=6, color=col, label=LEG[name])
     a.axvline(1 / 6, color="k", ls=":", lw=1.2)
     a.text(1 / 6 * 1.04, 0.97, "HH escape\nE = 1/6", fontsize=8.5, va="top",
            transform=a.get_xaxis_transform())
@@ -71,18 +72,16 @@ def main():
     a.set_xticks([0.1, 0.15, 0.2, 0.3, 0.5, 1.0])
     a.set_xticklabels(["0.1", "0.15", "0.2", "0.3", "0.5", "1"])
     a.set_ylim(-0.03, 1.05)
-    a.set(xlabel="energy E  (log scale)", ylabel="chaotic fraction of the section",
-          title="Chaotic fraction vs energy")
+    a.set(xlabel="energy E of the potential  (log scale)", ylabel="chaotic fraction of the section",
+          title="Chaotic fraction vs energy\n(grey lines: energies of the maps)")
     a.legend(loc="center right")
-    a.text(0.97, 0.3, "HH + r⁴/2 has no chaotic pixel\nat any energy tested, up to E = 1\n"
-           "(grey lines: energies of the maps)",
-           transform=a.transAxes, ha="right", va="center", fontsize=8.5, color="0.25")
 
-    fig.suptitle("Adding Toda's quartic term r⁴/2 to the Hénon–Heiles potential removes the chaos\n"
-                 "Φ_HH = r²/2 + (r³/3) sin3θ   vs   Φ_HH + r⁴/2;   log₁₀ SALI on the x = 0 section "
-                 f"(black = chaotic), {N_MAP}×{N_MAP} initial conditions, T = {T_MAP:g}",
+    fig.suptitle("Does adding Toda's quartic term r⁴/2 to Hénon–Heiles remove the chaos?   "
+                 "Φ_HH = r²/2 + (r³/3) sin3θ  vs  Φ_HH + r⁴/2\n"
+                 "numerical orbits: log₁₀ SALI on the section x = 0, p_x > 0 (black = chaotic), "
+                 f"{N_MAP}×{N_MAP} launch points, t = {T_MAP:g}",
                  fontsize=12)
-    out = ROOT / "figures" / "quartic_comparison.png"
+    out = ps.figpath("quartic_comparison.png")
     fig.savefig(out, dpi=130)
     print("wrote", out)
 

@@ -27,7 +27,7 @@ Usage
   python scripts/stability_compare.py --plot    # re-plot from saved results (seconds)
 
 Writes results/stability_compare.txt, results/stability_toda_pendulum.txt,
-figures/stability_compare.png
+figures/04_toda_vs_oscillator/stability_compare.png
 """
 import sys
 from pathlib import Path
@@ -300,6 +300,7 @@ _OSC_LS = {4: (0, (1, 1.5)), 6: (0, (5, 2)), 8: (0, (6, 2, 1.5, 2)), 10: (0, (10
 OSC = lambda N: dict(color=plt.cm.Blues(0.4 + 0.55 * (N - 4) / 6), ls=_OSC_LS[N], lw=1.8)
 TODA = dict(color="#b2182b", ls="-", marker="^", lw=2.2, ms=6)
 HH = dict(color="k", ls="-", lw=2.4)
+TODA0 = dict(color="#b2182b", ls=":", marker="P", lw=2.0, ms=7)   # zeroth-order Toda (X point)
 
 
 def _shade_residue(a, lo, hi):
@@ -319,9 +320,9 @@ def plot(R, TP, fam):
     fig, ax = plt.subplots(2, 3, figsize=(16, 10.4))
     rlab = "residue R = (2 − Tr M)/4"
     # ---- residues (row 0): loop, stable triple, unstable triple
-    titles = {0: "(a) loop orbit: residue",
-              2: "(b) stable triple orbit (island centre): residue",
-              1: "(c) unstable triple orbit (X point): residue"}
+    titles = {0: "(a) Residue of the loop orbit",
+              2: "(b) Residue of the stable triple orbit (island centre)",
+              1: "(c) Residue of the unstable triple orbit (X point)"}
     for c, f in enumerate((0, 2, 1)):
         a = ax[0, c]
         a.plot(fam[f][:, 1], fam[f][:, 5], **HH)
@@ -331,29 +332,16 @@ def plot(R, TP, fam):
         if f == 0:
             a.plot(loop[:, 0], np.sin(np.pi * loop[:, 3]) ** 2, **TODA)
             _shade_residue(a, -0.1, 1.3)
-            a.text(0.03, 0.97, "Toda: R = sin²(πρ), ρ from the Toda + ∂h₀/∂J\nfrequencies "
-                   "(N=4 ≈ N=6 and N=8 ≈ N=10: curves overlap)", transform=a.transAxes, va="top", fontsize=8)
         elif f == 2:
             a.plot(TP[:, 0], TP[:, 1], **TODA)
             _shade_residue(a, -0.1, 1.6)
-            a.text(0.03, 0.97, "Toda: pendulum, R = sin²(πν/Ω̄₁), ν = √(2G|h|)\n"
-                   "N=4: R ≡ 0 (triple orbits not isolated;\nonly sporadic points converge)",
-                   transform=a.transAxes, va="top", fontsize=8)
         else:
             a.plot(TP[:, 0], TP[:, 2], **TODA)
             a.set_yscale("symlog", linthresh=0.01)
             a.axhspan(-3, 0, color="0.88", zorder=0)
             a.set_ylim(-2, 0.004)
-            a.text(0.97, 0.97, "Toda: pendulum, R = −sinh²(πν/Ω̄₁)\nN=4: R ≡ 0 (degenerate)\n"
-                   "axis: linear for |R| < 0.01, log beyond", transform=a.transAxes, va="top",
-                   ha="right", fontsize=8)
-        if f != 1:
-            a.text(0.03, 0.6, "grey: unstable (R < 0 or R > 1)\nwhite: stable (0 < R < 1)",
-                   transform=a.transAxes, va="bottom", fontsize=8, color="0.3")
-        else:
-            a.text(0.03, 0.03, "grey: R < 0, unstable (hyperbolic)\nmore negative = more unstable",
-                   transform=a.transAxes, va="bottom", fontsize=8, color="0.3")
-        a.set(xlabel="energy E", ylabel=rlab, title=titles[f])
+        a.set(xlabel="HH energy E", ylabel=rlab + ("   (linear for |R| < 0.01)" if f == 1 else ""),
+              title=titles[f])
     # ---- island width
     a = ax[1, 0]
     a.plot(meas[:, 0], meas[:, 3] - meas[:, 2], marker="o", ms=6, **HH)
@@ -361,26 +349,17 @@ def plot(R, TP, fam):
         s = R[R[:, 0] == N]
         a.plot(s[:, 1], s[:, 10] - s[:, 9], **OSC(N))
     a.plot(ph[:, 0], ph[:, 6] - ph[:, 5], **TODA)
-    a.annotate("HH island breaking up\n(stable triple unstable\nfrom E ≈ 0.135)", (meas[-1, 0], meas[-1, 3] - meas[-1, 2]),
-               (0.105, 0.04), fontsize=8, arrowprops=dict(arrowstyle="->", color="0.4"))
-    a.text(0.03, 0.97, "oscillator: island edges from level sets of G_N\n"
-           "Toda: pendulum separatrix (using the phase of h_(0,3))\n"
-           "N=4: no island; N=6: edges found only for E ≤ 0.095",
-           transform=a.transAxes, va="top", fontsize=8)
-    a.set(xlabel="energy E", ylabel="island width along the line y = 0  (Δp_y)",
-          title="(d) width of the triple-orbit island")
-    # ---- X point
+    a.set(xlabel="HH energy E", ylabel="island width Δp_y on the line y = 0 of the section",
+          title="(d) Width of the triple-orbit island")
+    # ---- X point (the Toda value is zeroth order: dotted)
     a = ax[1, 1]
     a.plot(meas[:, 0], meas[:, 6], marker="o", ms=6, **HH)
     for N in ORDERS:
         s = R[R[:, 0] == N]
         a.plot(s[:, 1], s[:, 8], **OSC(N))
-    a.plot(meas[:, 0], meas[:, 7], **TODA)
-    a.text(0.97, 0.97, "oscillator: saddle of G_N on p_y = 0\n"
-           "Toda: point of the resonant torus I = 0\n(zeroth order)", transform=a.transAxes,
-           va="top", ha="right", fontsize=8)
-    a.set(xlabel="energy E", ylabel="y of the X point on the line p_y = 0",
-          title="(e) position of the X point (unstable triple orbit)")
+    a.plot(meas[:, 0], meas[:, 7], **TODA0)
+    a.set(xlabel="HH energy E", ylabel="y of the X point on the line p_y = 0 of the section",
+          title="(e) Position of the X point (unstable triple orbit)")
     # ---- stable triple period
     a = ax[1, 2]
     a.plot(fam[2][:, 1], fam[2][:, 4], **HH)
@@ -388,21 +367,20 @@ def plot(R, TP, fam):
         s = R[R[:, 0] == N]
         a.plot(s[:, 1], s[:, 7], **OSC(N))
     a.plot(TP[:, 0], TP[:, 3], **TODA)
-    a.text(0.03, 0.97, "Toda: one fast period 2π/Ω̄₁ of the resonant torus", transform=a.transAxes,
-           va="top", fontsize=8)
-    a.set(xlabel="energy E", ylabel="period T of the stable triple orbit",
-          title="(f) period of the stable triple orbit")
+    a.set(xlabel="HH energy E", ylabel="period T of the stable triple orbit (HH time units)",
+          title="(f) Period of the stable triple orbit")
     from matplotlib.lines import Line2D
-    hand = [Line2D([], [], **HH, label="HH, measured (Newton-converged periodic orbits / separatrix)")] + \
-           [Line2D([], [], **OSC(N), label=f"oscillator normal form, order N={N}") for N in ORDERS] + \
-           [Line2D([], [], **TODA, label="Toda first order (pendulum about the (0,3) resonance; "
-                   "panel (a): Toda + ∂h₀/∂J)")]
+    from matplotlib.patches import Patch
+    hand = [Line2D([], [], **HH, label="HH periodic orbit (numerical); (d): from its separatrix")] + \
+           [Line2D([], [], **OSC(N), label=f"oscillator normal form, N = {N}") for N in ORDERS] + \
+           [Line2D([], [], **TODA, label="1st-order PT (Toda): pendulum of the (0,3) resonance; (a): Toda + ∂h₀/∂J"),
+            Line2D([], [], **TODA0, label="0th order (Toda): torus I = 0, panel (e) only"),
+            Patch(color="0.88", label="grey band: unstable orbit (R < 0 or R > 1)")]
     fig.legend(handles=hand, loc="lower center", ncol=3, frameon=False, fontsize=9)
-    fig.suptitle("Which perturbation theory predicts HH's periodic orbits, their stability and the "
-                 "triple-orbit island better:\noscillator (Birkhoff–Gustavson normal form, order N) or "
-                 "Toda first order?", fontsize=12)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
-    fig.savefig(ROOT / "figures" / "stability_compare.png", dpi=110)
+    fig.suptitle("Periodic orbits, stability and the triple-orbit island of HH: oscillator normal form "
+                 "(order N) vs first-order Toda perturbation theory", fontsize=12)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(ps.figpath("stability_compare.png"), dpi=110)
     plt.close(fig)
 
 

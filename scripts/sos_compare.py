@@ -15,7 +15,7 @@ The section points are cached in results/sos_compare_E<E>.npz (computing them
 takes ~5 s per orbit); --recompute ignores the cache.
 
 Usage:  python scripts/sos_compare.py [E1 E2 ...] [--recompute]  (default 0.05 0.0833)
-Writes figures/sos_compare.png
+Writes figures/01_hh_phase_space/sos_compare.png
 """
 import sys
 from pathlib import Path
@@ -32,7 +32,7 @@ from todahh import phi_toda, phi_hh, sos_points, henon_integral, start_on_x0  # 
 from todahh import plotstyle as ps  # noqa: E402
 
 PHI = {"toda": phi_toda, "hh": phi_hh}
-NAME = {"toda": "Toda (integrable)", "hh": "Hénon–Heiles"}
+NAME = {"toda": "Toda tori (exact, numerical),  Toda energy E_T", "hh": "HH (numerical orbits),  HH energy E"}
 T_END = 1500.0
 
 
@@ -81,7 +81,7 @@ def main(energies, recompute=False):
             ok = ke > 0
             ax.plot(yy[ok], np.sqrt(ke[ok]), color="0.6", lw=0.8)
             ax.plot(yy[ok], -np.sqrt(ke[ok]), color="0.6", lw=0.8)
-            ax.set_title(f"{NAME[pot]},  E = {E:.4g}")
+            ax.set_title(f"{NAME[pot]} = {E:.4g}")
             ax.set_xlabel(ps.SECTION_Y)
             ax.set_ylabel("p_y  (momentum along y)")
             ax.set_aspect("equal")
@@ -89,27 +89,10 @@ def main(energies, recompute=False):
                           shrink=0.85, pad=0.02)
         cb.set_label("Hénon's Toda integral I at the launch point\n"
                      "(I = 0: Toda's resonant torus; ±I_max: the two loop orbits)")
-    # explanatory notes below the panels (kept off the data)
-    fig.text(0.06, -0.005,
-             "How to read: each colour is one orbit; ▲ = its launch point on p_y = 0; grey curve = edge "
-             "of the allowed region, p_y² = 2[E − Φ(0, y)].\n"
-             "Toda (left): every orbit stays on one smooth closed curve (an invariant torus). Nested "
-             "ovals on the right: orbits around the loop orbit\n"
-             "circulating one way; small oval on the left: around the opposite-sense loop; crescents "
-             "between: the tori in between (grey ≈ I = 0).\n"
-             "HH (right): most curves survive (KAM) but are deformed. The new structure near I = 0 — "
-             "islands around the stable triple orbits at\n"
-             "(0, ±0.20), bounded by a thin chaotic separatrix through the unstable triple orbits — lies "
-             "between these launch points and is seen\n"
-             "properly in chaos_maps_hh.png. In HH the colour is only a label of the launch point "
-             "(I is not conserved). Rings that look dashed\n"
-             "are tori with near-rational rotation number not yet filled in by t = 1500 (Toda has them "
-             "too), not by themselves island chains.",
-             fontsize=8.6, va="top", ha="left")
     fig.suptitle("How does the Hénon–Heiles surface of section differ from that of the integrable "
-                 "Toda potential?\nSection x = 0, p_x > 0; 14 orbits per panel, each followed "
-                 f"to t = {T_END:g}", fontsize=12)
-    out = ROOT / "figures" / "sos_compare.png"
+                 "Toda potential at the same energy?\nSection x = 0, p_x > 0 in (y, p_y); 14 orbits "
+                 f"per panel launched on p_y = 0 (▲), each followed to t = {T_END:g}", fontsize=12)
+    out = ps.figpath("sos_compare.png")
     out.parent.mkdir(exist_ok=True)
     fig.savefig(out, dpi=130, bbox_inches="tight")
     print("wrote", out)

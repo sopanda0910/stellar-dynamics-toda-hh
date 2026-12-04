@@ -22,7 +22,7 @@ Measured for every potential with a cached chaos map: HH + beta r^4/2
 rho_loop from the loop orbit's residue, R = sin^2(pi rho) (R > 1: the loop
 orbit has period-doubled, rho passed 1/2).
 
-Writes results/twist_test.txt, figures/twist_test.png
+Writes results/twist_test.txt, figures/05_origin_of_chaos/twist_test.png
 """
 import sys
 from multiprocessing import Pool
@@ -148,15 +148,18 @@ def plot(res):
     ps.use()
     fig, ax = plt.subplots(1, 2, figsize=(14, 5.8), sharey=True)
     mk = {"HH + βr⁴/2": "o", "angular channels": "s", "Toda": "*"}
-    for a, key, xl in [(ax[0], "rho", "rotation number about the loop orbit ρ_loop\n"
-                                       "(span of section rotation numbers across the torus family)"),
+    FAM_LABEL = {"HH + βr⁴/2": "HH + βr⁴/2, β = 0 … 1  (β = 0: HH)",
+                 "angular channels": "Φ_Toda + λ₀D₀ + λ₃D₃ + λ₆D₆₊",
+                 "Toda": "Toda"}
+    for a, key, xl in [(ax[0], "rho", "rotation number ρ_loop about the loop orbit, from its residue\n"
+                                       "(= span of section rotation numbers across the torus family)"),
                        (ax[1], "eps", "anisotropy ε = max |Φ − ⟨Φ⟩_θ| / E over the allowed region\n"
                                       "(size of the angle-dependent part of the potential)")]:
         for fam in mk:
             sel = [r for r in res if r["fam"] == fam and np.isfinite(r[key])]
             a.scatter([r[key] for r in sel], [max(r["chaotic"], 3e-5) for r in sel],
                       c=[ps.energy_color(r["E"]) for r in sel], marker=mk[fam], s=55 if fam != "Toda" else 140,
-                      edgecolor="k", lw=0.5, label=fam)
+                      edgecolor="k", lw=0.5, label=FAM_LABEL[fam])
         a.set_yscale("log")
         a.set_ylim(2e-5, 1.5)
         a.set_xlabel(xl)
@@ -164,14 +167,15 @@ def plot(res):
     for q in (3, 4, 5):
         ax[0].axvline(1 / q, color="0.5", ls=":", lw=0.8)
         ax[0].text(1 / q, 1.2, f"1/{q}", ha="center", fontsize=8, color="0.4")
-    ax[0].set_ylabel("chaotic fraction of the section (log; grey band = 0)")
-    ax[0].set_title("H1: chaos set by the range of rotation numbers?")
-    ax[1].set_title("H2: chaos set by the size of the anisotropy?")
-    ax[0].legend(loc="lower right")
-    ps.energy_colorbar(fig, ax, lo=0.02)
-    fig.suptitle("What decides how chaotic a potential is?  Each point: one potential at one energy "
-                 "(colour = E)", fontsize=12)
-    fig.savefig(ROOT / "figures" / "twist_test.png")
+    ax[0].set_ylabel("chaotic fraction of the section\n(log scale; grey band = exactly 0)")
+    ax[0].set_title("(a) Chaos vs ρ_loop  (1/5, 1/4, 1/3 marked)")
+    ax[1].set_title("(b) Chaos vs anisotropy ε")
+    ax[0].legend(loc="upper left", fontsize=8)
+    ps.energy_colorbar(fig, ax, lo=0.02, label="energy E of the potential (marker colour)")
+    fig.suptitle("What decides how chaotic a potential is: the span of rotation numbers, or the size of the "
+                 "anisotropy?\nEach point: one potential at one energy; all numerical (SALI chaos maps of the "
+                 "section x = 0, p_x > 0, t = 3000; loop-orbit residue)", fontsize=11.5)
+    fig.savefig(ps.figpath("twist_test.png"))
 
 
 if __name__ == "__main__":

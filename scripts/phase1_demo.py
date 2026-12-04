@@ -23,7 +23,7 @@ Usage
 With no names all three figures are drawn. --recompute ignores the caches
 (chaos maps ~1 min per energy per 1e4 orbits; the T=3000 fraction curve ~15 min).
 
-Writes figures/chaos_maps_hh.png, regular_fraction_hh.png, periodic_orbits_hh.png
+Writes figures/01_hh_phase_space/chaos_maps_hh.png, regular_fraction_hh.png, periodic_orbits_hh.png
 """
 import sys
 import time
@@ -191,27 +191,17 @@ def chaos_maps():
         Line2D([], [], ls="none", marker="s", ms=11, mfc="k", mec="0.5",
                label="black: chaotic orbit (SALI < 10⁻⁸ by t = 2000)"),
         Line2D([], [], ls="none", marker="o", ms=9, mew=2, mfc="none", mec="cyan",
-               path_effects=_halo, label="stable period-1 orbit, 0 < R < 1\n(centre of a regular island)"),
+               path_effects=_halo, label="HH periodic orbit (numerical), stable:\n"
+                                         "period-1, 0 < R < 1 (centre of an island)"),
         Line2D([], [], ls="none", marker="x", ms=9, mew=2.2, color="cyan", path_effects=_halo,
-               label="unstable period-1 orbit, R < 0 or R > 1\n(X-point; chaos starts here)"),
+               label="HH periodic orbit (numerical), unstable:\nperiod-1, R < 0 or R > 1 (X-point)"),
     ]
     key.legend(handles=handles, loc="upper left", frameon=False, fontsize=9,
                labelspacing=1.0, borderaxespad=0.0)
-    key.text(0.0, 0.36,
-             "Each pixel is one orbit launched on the section x = 0\n"
-             "with p_x > 0 fixed by the energy E, integrated to t = 2000.\n"
-             "Colour = log₁₀ of the minimum SALI reached.\n"
-             "White outside the coloured region: energetically\n"
-             "forbidden (p_y² > 2[E − Φ(0, y)]).\n\n"
-             "Orbit markers: grid-seeded Newton search\n"
-             "(scan_periodic); it misses some orbits at high E\n"
-             "(see periodic_families_hh.png for the full families).\n"
-             "R = Greene residue (2 − Tr M)/4 of the return map.",
-             transform=key.transAxes, va="top", fontsize=9)
-    fig.suptitle("Where is the Hénon–Heiles potential chaotic?  Chaos indicator SALI on the "
-                 "surface of section x = 0, p_x > 0, at five energies (escape at E = 1/6)",
+    fig.suptitle("Where is Hénon–Heiles chaotic?  SALI of HH (numerical orbits, t = 2000) on the "
+                 "section x = 0, p_x > 0, at five HH energies E (escape at E = 1/6)",
                  fontsize=12)
-    fig.savefig(FIG / "chaos_maps_hh.png", dpi=120, bbox_inches="tight")
+    fig.savefig(ps.figpath("chaos_maps_hh.png"), dpi=120, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -225,7 +215,7 @@ def regular_fraction():
     for T in FRAC_T:
         Es, fr = load_fraction(T)
         data[T] = (Es, fr)
-        ax.plot(Es, fr, label=lab[T], **style[T])
+        ax.plot(Es, fr, label="HH (numerical orbits), " + lab[T], **style[T])
     Es = data[3000.0][0]
     ax.fill_between(Es, data[3000.0][1], data[500.0][1], color="tab:orange", alpha=0.25,
                     label="sticky chaotic orbits: still look regular\nat T = 500, flagged chaotic by T = 3000")
@@ -235,16 +225,16 @@ def regular_fraction():
     for E in MAP_E:
         ax.axvline(E, color="tab:blue", lw=1.0, ls=(0, (4, 3)), alpha=0.7, zorder=0)
     ax.plot([], [], color="tab:blue", lw=1.0, ls=(0, (4, 3)), alpha=0.7,
-            label="energies of the maps in chaos_maps_hh.png")
+            label="energies of the SALI maps (chaos_maps_hh)")
     ax.set_xlim(0.055, 0.172); ax.set_ylim(-0.02, 1.04)
-    ax.set_xlabel("energy E")
+    ax.set_xlabel("HH energy E")
     ax.set_ylabel("regular fraction of the section area\n(points with SALI ≥ 10⁻⁸)")
     ax.set_title(f"{FRAC_N}×{FRAC_N} launch grid on the section x = 0, p_x > 0;\n"
                  "orbit called chaotic if SALI drops below 10⁻⁸ before time T", fontsize=9.5)
     ax.legend(loc="lower left", fontsize=8.5, framealpha=0.95)
     fig.suptitle("How much of Hénon–Heiles phase space is regular, as a function of energy?",
                  fontsize=11.5, y=1.04)
-    fig.savefig(FIG / "regular_fraction_hh.png", dpi=130, bbox_inches="tight")
+    fig.savefig(ps.figpath("regular_fraction_hh.png"), dpi=130, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -265,7 +255,7 @@ def periodic_orbit_shapes(energies=(1 / 12, 1 / 8)):
             w = orbit_points(po)
             name = FAMILY_NAME.get(k, "other")
             stab = "stable" if po.stable else "unstable"
-            lab = (f"{name}: {stab}, T = {po.T:.3f}, R = {po.residue:+.3f}"
+            lab = (f"{name}: {stab}, period T = {po.T:.3f}, R = {po.residue:+.3f}"
                    if k not in seen else None)
             seen.add(k)
             ax.plot(w[0], w[1], "-", color=FAMILY_COLOR.get(k, "k"), lw=1.8, label=lab)
@@ -277,35 +267,20 @@ def periodic_orbit_shapes(energies=(1 / 12, 1 / 8)):
             # search cannot find it; drawn here from the symmetry.
             yy = np.linspace(-0.7, 0.9, 4000)
             ok = yy[phi_hh(0.0, yy) < E]
-            ax.plot([0, 0], [ok.min(), ok.max()], color=FAMILY_COLOR[2], lw=2.2, ls=(0, (1, 1.5)),
-                    label="stable triple, 3rd member along the y-axis\n(lies in the section plane; "
-                          "drawn by symmetry)")
+            ax.plot([0, 0], [ok.min(), ok.max()], color=FAMILY_COLOR[2], lw=1.8)
         ax.plot([], [], color="0.35", label="zero-velocity curve Φ(x, y) = E")
         ax.plot([], [], color="0.75", label="escape contour Φ = 1/6 (through the 3 saddles)")
-        ax.plot([], [], ls="none", marker="o", mfc="none", mec="k", label="section crossing (x = 0, "
-                "p_x > 0): stable")
-        ax.plot([], [], ls="none", marker="x", color="k", label="section crossing: unstable")
+        ax.plot([], [], ls="none", marker="o", mfc="none", mec="k", mew=1.8,
+                label="crossing of the section x = 0, p_x > 0:  ○ stable,  × unstable")
         ax.set_aspect("equal"); ax.set_xlim(-0.65, 0.65); ax.set_ylim(-0.95, 0.8)
         ax.set_xlabel("x"); ax.set_ylabel("y")
-        ax.set_title(f"E = {MAP_E_NAME[Ek]} = {E:.4f}: the {len(scan[Ek])} period-1 section points\n"
-                     "found by scan_periodic, integrated over one period")
+        npt = len(scan[Ek])
+        ax.set_title(f"HH energy E = {MAP_E_NAME[Ek]} = {E:.4f}: the {npt} period-1 section "
+                     f"point{'s' if npt > 1 else ''}\nfound by the seed scan, each integrated over one period")
         ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.08), framealpha=0.95)
-    ax0, ax1 = np.atleast_1d(axes)[:2]
-    ax0.text(0.02, 0.015,
-             "Loop orbit: drawn twice (clockwise and anticlockwise copies overlap);\n"
-             "they cross x = 0 with p_x > 0 at the top and bottom respectively.\n"
-             "Triples: 3 copies related by the 120° rotation symmetry of HH.",
-             transform=ax0.transAxes, fontsize=7.8, va="bottom",
-             bbox=dict(fc="white", ec="0.7", alpha=0.95))
-    ax1.text(0.02, 0.015,
-             "At E = 1/8 the coarse seed grid finds only one loop crossing; the\n"
-             "triple orbits still exist (found by continuation, see\n"
-             "periodic_families_hh.png).",
-             transform=ax1.transAxes, fontsize=7.8, va="bottom",
-             bbox=dict(fc="white", ec="0.7", alpha=0.95))
-    fig.suptitle("What do the Hénon–Heiles period-1 orbits (island centres and X-points) look like "
-                 "in the (x, y) plane?", fontsize=12)
-    fig.savefig(FIG / "periodic_orbits_hh.png", dpi=130, bbox_inches="tight")
+    fig.suptitle("HH periodic orbits (numerical): what the period-1 orbits (island centres and "
+                 "X-points) look like in the (x, y) plane", fontsize=12)
+    fig.savefig(ps.figpath("periodic_orbits_hh.png"), dpi=130, bbox_inches="tight")
     plt.close(fig)
 
 

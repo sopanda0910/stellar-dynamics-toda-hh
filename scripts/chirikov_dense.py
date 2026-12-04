@@ -12,7 +12,7 @@ onset energies (s = 2/3, 1) and the effective threshold, i.e. the value of s
 at which HH is 10 / 30 / 50 % chaotic. Plain Toda (6 energies, from
 results/chirikov_overlap.txt) is shown for comparison.
 
-Writes results/chirikov_dense.txt, figures/chirikov_dense.png
+Writes results/chirikov_dense.txt, figures/06_structural_member/chirikov_dense.png
 """
 import pickle
 import sys
@@ -27,7 +27,7 @@ from scipy.optimize import least_squares
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import analyse  # noqa: E402
+from resonances import analyse, load_rows_file, SUF7# noqa: E402
 from chirikov_overlap import zones, overlap  # noqa: E402
 from sensitivity_members import row, rows_m  # noqa: E402
 from toda_family_fit import region  # noqa: E402
@@ -50,11 +50,11 @@ def main():
     for E in ENERGIES_D:
         key = round(E, 5)
         members[key] = tuple(OLD[key][1:4]) if key in OLD else tuple(fit_member(E))
-    old_rows = pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes())
+    old_rows = load_rows_file("structural_rows.pkl")
     cache = ROOT / "results" / "dense_rows.pkl"
     new = [k for k in members if k not in OLD]
     if cache.exists():
-        dense = pickle.loads(cache.read_bytes())
+        dense = load_rows_file("dense_rows.pkl")
     else:
         tasks = [((k, 0.0, 0.0), k, a, kap, ET) for k in new for (a, kap, c) in [members[k]]
                  for ET in rows_m(k, a, kap, c)]
@@ -77,7 +77,7 @@ def main():
         print(f"E={k:.4f} a={a:.3f} kappa={kap:.3f}: rho_loop={rl:.3f} s_max={s_max:.2f} {pair} s_main={s_main:.2f}",
               flush=True)
     R = np.array(table)
-    np.savetxt(ROOT / "results" / "chirikov_dense.txt", R, fmt="%.6g", header="E a kappa rho_loop s_max s_main")
+    np.savetxt(ROOT / "results" / f"chirikov_dense{SUF7}.txt", R, fmt="%.6g", header="E a kappa rho_loop s_max s_main")
     plot(R)
 
 
@@ -90,34 +90,36 @@ def plot(R):
     ps.use()
     reg = np.loadtxt(ROOT / "results" / "regular_fraction_hh.txt")
     chaos = lambda E: np.interp(E, reg[:, 0], 1 - reg[:, 1])
-    T = np.loadtxt(ROOT / "results" / "chirikov_overlap.txt")
+    T = np.loadtxt(ROOT / "results" / f"chirikov_overlap{SUF7}.txt")
     fig, ax = plt.subplots(1, 2, figsize=(15, 5.6), layout="constrained")
     a = ax[0]
-    a.plot(R[:, 0], R[:, 4], "*-", color="C2", ms=10, lw=2, label="structural member: all resonances (s_max)")
-    a.plot(R[:, 0], R[:, 5], "*--", color="C2", ms=8, label="structural member: triple island + 1/5 only")
-    a.plot(T[:, 0], T[:, 2], "s-", color="C3", label="plain Toda: all resonances")
-    a.plot(T[:, 0], T[:, 3], "s--", color="C3", label="plain Toda: triple island + 1/5 only")
+    a.plot(R[:, 0], R[:, 4], "*--", color="C2", ms=10, lw=2, label="structural member: all resonances (s_max)")
+    a.plot(R[:, 0], R[:, 5], "*:", color="C2", ms=8, lw=1.6, label="structural member: triple island + 1/5 (s_main)")
+    a.plot(T[:, 0], T[:, 2], "s--", color="C3", label="plain Toda: all resonances (s_max)")
+    a.plot(T[:, 0], T[:, 3], "s:", color="C3", lw=1.6, label="plain Toda: triple island + 1/5 (s_main)")
     a.axhline(1, color="k", lw=0.8); a.axhline(2 / 3, color="k", lw=0.8, ls=":")
-    a.set(xlabel="energy E", ylabel="Chirikov overlap parameter s", title="(a) predicted overlap vs energy",
-          xlim=(0.08, 0.152))
+    a.text(0.1515, 1.02, "s = 1", ha="right", fontsize=8.5); a.text(0.1515, 0.69, "s = 2/3", ha="right", fontsize=8.5)
+    a.set(xlabel="HH energy E", ylabel="Chirikov overlap parameter s (1st-order PT)",
+          title="(a) Predicted overlap s vs HH energy E", xlim=(0.08, 0.152))
     t = a.twinx()
     t.fill_between(reg[:, 0], 0, 1 - reg[:, 1], color="0.6", alpha=0.25)
-    t.set_ylim(0, 1); t.set_ylabel("HH measured chaotic fraction (grey)"); t.grid(False)
-    a.legend(fontsize=8, loc="upper left")
+    t.set_ylim(0, 1); t.set_ylabel("HH chaotic fraction of the section (grey, numerical)"); t.grid(False)
+    a.set_zorder(t.get_zorder() + 1); a.patch.set_visible(False)
+    a.legend(fontsize=8.5, loc="upper left")
     b = ax[1]
-    for (E, s, lab, st) in [(R[:, 0], R[:, 4], "structural, s_max", dict(color="C2", marker="*", ms=10)),
-                            (R[:, 0], R[:, 5], "structural, triple + 1/5", dict(color="C2", marker="*", ls="--")),
-                            (T[:, 0], T[:, 2], "plain Toda, s_max", dict(color="C3", marker="s")),
-                            (T[:, 0], T[:, 3], "plain Toda, triple + 1/5", dict(color="C3", marker="s", ls="--"))]:
+    for (E, s, lab, st) in [(R[:, 0], R[:, 4], "structural member, s_max", dict(color="C2", marker="*", ms=10, ls="--")),
+                            (R[:, 0], R[:, 5], "structural member, s_main", dict(color="C2", marker="*", ls=":")),
+                            (T[:, 0], T[:, 2], "plain Toda, s_max", dict(color="C3", marker="s", ls="--")),
+                            (T[:, 0], T[:, 3], "plain Toda, s_main", dict(color="C3", marker="s", ls=":"))]:
         m = E <= 0.152
         b.plot(s[m], chaos(E[m]), label=lab, **st)
-    b.axvspan(2 / 3, 1, color="0.85", zorder=0)
-    b.text(0.83, 0.92, "standard Chirikov\nthreshold 2/3 – 1", ha="center", fontsize=8, color="0.3")
-    b.set(xlabel="predicted overlap s", ylabel="HH measured chaotic fraction",
-          title="(b) effective threshold: measured chaos against predicted overlap", ylim=(-0.02, 1))
-    b.legend(fontsize=8, loc="lower right")
-    fig.suptitle("Chaos onset of Hénon–Heiles from resonance overlap, dense energy grid", fontsize=12)
-    fig.savefig(ROOT / "figures" / "chirikov_dense.png")
+    b.axvspan(2 / 3, 1, color="0.85", zorder=0, label="Chirikov range 2/3 ≤ s ≤ 1")
+    b.set(xlabel="predicted overlap s (1st-order PT)", ylabel="HH chaotic fraction at the same E (numerical)",
+          title="(b) Effective threshold: HH's chaos against the predicted overlap", ylim=(-0.02, 1))
+    b.legend(fontsize=8.5, loc="lower right")
+    fig.suptitle("Chaos onset in Hénon–Heiles from first-order resonance overlap, dense grid of HH energies",
+                 fontsize=12)
+    fig.savefig(ps.figpath(f"chirikov_dense{SUF7}.png"))
     Ed = np.linspace(R[0, 0], R[-1, 0], 400)
     for name, E, s in (("structural s_max", R[:, 0], R[:, 4]), ("structural s_main", R[:, 0], R[:, 5]),
                        ("Toda s_max", T[:, 0], T[:, 2]), ("Toda s_main", T[:, 0], T[:, 3])):
@@ -129,6 +131,6 @@ def plot(R):
 
 if __name__ == "__main__":
     if "--plot" in sys.argv:
-        plot(np.loadtxt(ROOT / "results" / "chirikov_dense.txt"))
+        plot(np.loadtxt(ROOT / "results" / f"chirikov_dense{SUF7}.txt"))
     else:
         main()

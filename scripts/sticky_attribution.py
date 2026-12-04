@@ -13,7 +13,7 @@ period-double (R = 1 at E ~ 0.147) their islands become period-2 pairs, which
 are attributed to the parent loop orbit by following the section map.
 Report the sticky time per class.
 
-Writes results/sticky_attribution.txt, figures/sticky_attribution.png
+Writes results/sticky_attribution.txt, figures/08_stickiness/sticky_attribution.png
 """
 import sys
 from pathlib import Path
@@ -129,9 +129,9 @@ def reverse_image(E, y, p):
 CLASS_COLOUR = {"loop": "C0", "partner loop": "C9", "stable triple": "C3", "other": "C2"}
 CLASS_SHORT = {"loop": "loop-orbit island(s)", "partner loop": "time-reversed loop (crescent)",
                "stable triple": "stable-triple islands", "other": "other islands"}
-CLASS_LABEL = {"loop": "loop-orbit island: contains the loop orbit's section point\n(y_loop, 0), y_loop > 0, or the period-2 island pair\naround it once the loop orbit has period-doubled",
-               "partner loop": "time-reversed loop orbit's island (the y < 0 'crescent'),\nor its period-2 island pair",
-               "stable triple": "stable-triple island (contains (0, ±p_t))",
+CLASS_LABEL = {"loop": "loop-orbit island (y > 0),\nor its period-2 pair after period doubling",
+               "partner loop": "time-reversed loop orbit's island\n(the y < 0 crescent), or its period-2 pair",
+               "stable triple": "stable-triple-orbit islands",
                "other": "other islands (satellites, higher-period chains)"}
 
 
@@ -160,7 +160,7 @@ def analyse(E, fam):
 
 
 def plot(res, R):
-    """figures/sticky_attribution.png: island classes per E + sticky time per class vs E."""
+    """figures/08_stickiness/sticky_attribution.png: island classes per E + sticky time per class vs E."""
     ps.use()
     n = len(res)
     fig = plt.figure(figsize=(17, 9.2), layout="constrained")
@@ -182,23 +182,17 @@ def plot(res, R):
         a.grid(False)
     for a, r in zip(axs, res):
         a.plot(r["y_partner"], 0.0, "+", color="m", ms=9, mew=1.6)
-        if r["E"] > 0.148:
-            a.text(0.02, 0.02, "both loop orbits have period-doubled (R = 1 at E = 0.147):\n"
-                   "their islands are now pairs of period-2 islands", transform=a.transAxes,
-                   fontsize=7.5, bbox=dict(fc="white", ec="0.6", alpha=0.9))
     # legend slot
     leg = fig.add_subplot(gs[1, 2])
     leg.axis("off")
     handles = [Patch(color=CLASS_COLOUR[k], label=CLASS_LABEL[k]) for k in CLASSES]
     handles += [Patch(color="0.93", label="main chaotic sea"),
                 Line2D([], [], ls="", marker="s", ms=4, color="k", alpha=0.5,
-                       label=f"section crossings during long traps (τ > {TAU_LONG:g});\n"
-                             "each trap is assigned to the island it spends\n"
-                             "most crossings next to"),
+                       label=f"section crossings during long traps (τ > {TAU_LONG:g})"),
                 Line2D([], [], ls="", marker="x", color="m", mew=1.6,
-                       label="loop periodic orbit's section point (y_loop, 0)"),
+                       label="loop orbit's section point"),
                 Line2D([], [], ls="", marker="+", color="m", mew=1.6, ms=9,
-                       label="time-reversed loop orbit's section point (y2, 0)")]
+                       label="time-reversed loop orbit's section point")]
     leg.legend(handles=handles, loc="center left", fontsize=8.5, frameon=False)
 
     b = fig.add_subplot(gs[:, 3])
@@ -206,14 +200,15 @@ def plot(res, R):
         b.plot(R[:, 0], R[:, 1 + j], "o-", color=CLASS_COLOUR[k], label=CLASS_SHORT[k])
     b.plot(R[:, 0], R[:, 1:1 + len(CLASSES)].sum(1), "k--", marker=".", label="all islands (total sticky fraction)")
     b.set_xticks(R[:, 0])
-    b.set_xlabel("energy E")
+    b.set_xlabel("HH energy E")
     b.set_ylabel("fraction of total orbit time spent in long traps (τ > 300)")
-    b.set_title("Sticky time split by island class\n(16 orbits: uncertainty ≈ ±0.02)")
+    b.set_title("Time in long traps, by the island class\nthe trap hugs (16 orbits: ±0.02)")
     b.legend(fontsize=8, loc="upper left")
     b.set_ylim(-0.005, 0.2)
-    fig.suptitle("Why does stickiness rise again at E = 0.163?  "
-                 "Long traps attributed to the islands they hug", fontsize=12)
-    fig.savefig(ROOT / "figures" / "sticky_attribution.png", dpi=120, bbox_inches="tight")
+    fig.suptitle("Why does stickiness rise again at E = 0.163?  Long traps attributed to the islands they hug\n"
+                 "Hénon–Heiles, numerical orbits (16 × t = 10⁵ per HH energy E); section x = 0, p_x > 0; "
+                 "islands from the SALI chaos map, classified by HH periodic orbit", fontsize=12)
+    fig.savefig(ps.figpath("sticky_attribution.png"), dpi=120, bbox_inches="tight")
     plt.close(fig)
 
 

@@ -18,7 +18,7 @@ HH points (x=0, y=0, p_y) at energy E where I = I_r +- dI. The predicted
 X point is Toda's I = 0 point on the line p_y = 0 (zeroth order).
 
 Writes results/islands_compare.txt, results/islands_compare_manifolds.npz,
-figures/islands_compare.png
+figures/03_first_order_toda/islands_compare.png
 
 Usage: python scripts/islands_compare.py         (measure + predict + plot, single core)
        python scripts/islands_compare.py --plot  (redraw from the saved results)
@@ -178,13 +178,13 @@ def compute():
 
 
 def plot():
-    """Figure from results/islands_compare.txt + islands_compare_manifolds.npz."""
+    """Figure from results/islands_compare.txt + islands_compare_manifolds.npz.
+    Six section panels, one per HH energy. The width-vs-E summary is in phase3_summary.png (a)."""
     ps.use()
     R = np.loadtxt(ROOT / "results" / "islands_compare.txt")
     M = np.load(MANIFOLDS)
-    fig = plt.figure(figsize=(17, 9.6), layout="constrained")
-    gs = fig.add_gridspec(2, 4, width_ratios=[1, 1, 1, 1.15])
-    secs = [fig.add_subplot(gs[r, c]) for r in range(2) for c in range(3)]
+    fig, axs = plt.subplots(2, 3, figsize=(14, 9.6), layout="constrained")
+    secs = axs.ravel()
     for c, (a, row) in enumerate(zip(secs, R)):
         E, pc, p_in, p_out, q_in, q_out, yX, yXp = row[:8]
         pts = M[f"pts_{c}"]
@@ -203,52 +203,32 @@ def plot():
         a.plot(yX, 0, "o", ms=7, color="C0", mec="k")
         a.plot(yXp, 0, "P", ms=8, color="C3", mec="k", mew=0.6)
         a.plot(0, pc, "*", ms=10, color="C2", mec="k", mew=0.5)
-        a.set_title(f"E = {E:.4f}:  HH width {p_out - p_in:.3f}, predicted {q_out - q_in:.3f}")
-        a.set_xlabel("y   (section x = 0, p_x > 0)")
-        a.set_ylabel("p_y")
+        a.set_title(f"HH energy E = {E:.4f}\n"
+                    f"width on y = 0:  HH {p_out - p_in:.3f},  1st-order PT {q_out - q_in:.3f}")
+        a.set_xlabel(ps.SECTION_Y)
+        a.set_ylabel(ps.SECTION_PY)
         a.set_aspect("equal", adjustable="datalim")
     handles = [
         plt.Line2D([], [], ls="none", marker=".", ms=8, color="0.15",
-                   label="unstable manifold of the HH X point (computed)"),
+                   label="HH (numerical): unstable manifold of the X point"),
         plt.Line2D([], [], ls="none", marker=".", ms=8, color="#9ecae1",
-                   label="stable manifold = its mirror p_y → −p_y (reversibility)"),
-        plt.Line2D([], [], color="0.5", lw=0.8, label="edge of the energy surface (p_x = 0)"),
+                   label="HH (numerical): stable manifold (mirror p_y → −p_y)"),
         plt.Line2D([], [], ls="none", marker="o", ms=7, color="C0", mec="k",
-                   label="HH X point: unstable triple orbit"),
+                   label="HH periodic orbit (numerical): unstable triple = X point"),
         plt.Line2D([], [], ls="none", marker="o", ms=7, mfc="none", mec="C0", mew=1.6,
-                   label="HH island edges on y = 0 (first manifold crossings)"),
+                   label="HH island edges on y = 0"),
         plt.Line2D([], [], ls="none", marker="*", ms=10, color="C2", mec="k",
-                   label="island centre: stable triple orbit, p_y = √(2E)/2"),
+                   label="island centre: stable triple orbit"),
         plt.Line2D([], [], ls="none", marker="P", ms=8, color="C3", mec="k",
-                   label="Toda prediction of the X point (I = 0 on p_y = 0, zeroth order)"),
+                   label="0th order (Toda): X point = torus I = 0 on p_y = 0"),
         plt.Line2D([], [], ls="none", marker="x", ms=8, mew=2, color="C3",
-                   label="Toda + pendulum island edges on y = 0 (maximum width)"),
+                   label="1st-order PT: pendulum island edges on y = 0 (maximum width)"),
+        plt.Line2D([], [], color="0.5", lw=0.8, label="edge of the HH energy surface"),
     ]
-    b = fig.add_subplot(gs[0, 3])
-    b.plot(R[:, 0], R[:, 3] - R[:, 2], "o-", color="k", label="HH measured (separatrix)")
-    b.plot(R[:, 0], R[:, 5] - R[:, 4], "x--", color="C3", mew=2, ms=8,
-           label="Toda + pendulum, maximum width")
-    b.axvline(0.135, color="0.6", ls=":", lw=1)
-    b.text(0.1345, 0.085, "stable triple orbit\nturns unstable", ha="right", fontsize=8, color="0.35")
-    b.set(xlabel="energy E", ylabel="island width on the line y = 0  (Δp_y = p_out − p_in)",
-          title="Width of the (0,3) island vs E")
-    b.legend(loc="upper left", fontsize=8)
-    leg = fig.add_subplot(gs[1, 3])
-    leg.axis("off")
-    leg.legend(handles=handles, loc="upper left", fontsize=8.5, title="symbols in the section panels",
-               title_fontsize=9, frameon=True)
-    leg.text(0.0, 0.33,
-             "The island around the stable triple orbit is bounded by the\n"
-             "separatrix: the stable/unstable manifolds of the X point.\n"
-             "Its width is read off where they cut the line y = 0 nearest\n"
-             "to the centre. Prediction: pendulum half-width Δp in the\n"
-             "resonant action, converted to Hénon's I by ΔI = |K·Ω^I| Δp\n"
-             "and mapped to p_y on y = 0. 'Maximum width' ignores the\n"
-             "resonance phase (see islands_phase.png for the full pendulum).",
-             transform=leg.transAxes, va="top", fontsize=8.5, color="0.2")
-    fig.suptitle("Does first-order Toda perturbation theory predict the HH triple-orbit island "
-                 "(resonance K = (0,3))?  Toda prediction (red) vs HH measurement (blue)", fontsize=12)
-    fig.savefig(ROOT / "figures" / "islands_compare.png")
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=9)
+    fig.suptitle("Triple-orbit island (resonance K = (0,3)) on the HH section x = 0, p_x > 0: "
+                 "HH separatrix vs first-order Toda pendulum (maximum width)", fontsize=12)
+    fig.savefig(ps.figpath("islands_compare.png"))
 
 
 def main():

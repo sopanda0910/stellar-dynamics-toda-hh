@@ -1,7 +1,9 @@
 # Which angular part of Δ makes Hénon–Heiles chaotic?
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/05_origin_of_chaos.md](../figures/05_origin_of_chaos.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 Code: `todahh/harmonics.py` (the potential family), `scripts/harmonic_channels.py` (chaos maps and figures), `tests/test_harmonics.py`.
-Figures: `figures/harmonic_channels.png`, `figures/harmonic_channels_maps.png`.
+Figures: `figures/05_origin_of_chaos/harmonic_channels.png`, `figures/05_origin_of_chaos/harmonic_channels_maps__{hh_minus,toda_plus}.png`.
 Data: `results/harmonic_channels.txt`, chaos maps `results/chaosmap_harm*_E*.npz`.
 
 ## 1. Question and motivation
@@ -72,11 +74,11 @@ which skips the terms whose coefficients vanish. Potentials are registered by na
 
 ## 4. Figures: how to read them
 
-**`figures/harmonic_channels.png`**: chaotic fraction (vertical) against the strength λ of one channel (horizontal), one curve per energy (colour and marker as in the legend).
+**`figures/05_origin_of_chaos/harmonic_channels.png`**: chaotic fraction (vertical) against the strength λ of one channel (horizontal), one curve per energy (colour and marker as in the legend).
 - **Top row (switch on in Toda).** Each panel starts from Toda (λ = 0, no chaos) and adds one channel; the box gives the channel's formula. × below the axis marks potentials that are unbound at that energy, staggered by energy.
 - **Bottom row (switch off in HH).** Each panel starts from HH (λ = 1, right edge) and scales one channel down; λ = 0 means that part of HH has been replaced by Toda's.
 
-**`figures/harmonic_channels_maps.png`**: the section maps behind those numbers. Rows are energies; colour is log₁₀ SALI (black/purple = chaotic, cream = regular; the −8 threshold is marked on the colourbar). The chaotic fraction is printed in each panel. The columns are:
+**`figures/05_origin_of_chaos/harmonic_channels_maps__{hh_minus,toda_plus}.png`**: the section maps behind those numbers. Rows are energies; colour is log₁₀ SALI (black/purple = chaotic, cream = regular; the −8 threshold is marked on the colourbar). The chaotic fraction is printed in each panel. The columns are:
 - **Toda.**
 - **Toda + ½ central part.** Toda's anisotropy with weakened confinement. The full central swap is unbound at all three energies, so half of it is shown.
 - **Toda + sin 3θ part.**

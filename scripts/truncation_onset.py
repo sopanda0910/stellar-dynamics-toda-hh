@@ -13,7 +13,7 @@ For each (potential, E): delta = max |Phi - Phi_Toda| / E on the
 equipotential Phi = E. Chaotic fraction vs delta for every path (mixing,
 fractional order, truncation) on one plot.
 
-Writes results/truncation_onset.txt, figures/toda_to_hh_order.png
+Writes results/truncation_onset.txt, figures/05_origin_of_chaos/toda_to_hh_order__{fractional,vs_energy,distance}.png
 
 Usage:
   python scripts/truncation_onset.py              full run (14 worker processes;
@@ -145,35 +145,37 @@ E_MARK = {0.125: "s", 0.15: "^", 0.163: "D"}
 
 
 def plot(res, mix):
+    """Three figures, one question each:
+    toda_to_hh_order__fractional.png  how much of Toda's quartic term removes HH's chaos?
+    toda_to_hh_order__vs_energy.png   chaotic fraction vs energy for each Taylor order N
+    toda_to_hh_order__distance.png    is the chaos set by the distance delta from Toda alone?"""
     ps.use()
-    fig, ax = plt.subplots(1, 3, figsize=(18.5, 6.4), layout="constrained")
+    method = (f"numerical orbits: SALI chaos maps of the section x = 0, p_x > 0, {N_MAP}×{N_MAP} launch points, "
+              f"t = {T_MAP:g}")
 
     # (a) smooth truncation path HH -> N = 4
-    a = ax[0]
+    fig, a = plt.subplots(figsize=(7.6, 5.2), layout="constrained")
     for E in S_ENERGIES:
         rr = sorted([r for r in res if r["kind"] == "order" and r["E"] == E], key=lambda r: r["p"])
         a.plot([r["p"] for r in rr], [r["chaotic"] for r in rr], marker=E_MARK[E], ms=5,
                color=ps.energy_color(E), label=f"E = {E:.3f}")
-    a.set(xlabel="fractional Taylor order s   (Φ_s = Φ_HH + (s − 3)·P₄,  P₄ = r⁴/2 = Toda's quartic term)",
-          ylabel="chaotic fraction of the section",
-          title="(a) Sliding Toda's quartic term into HH: how much of it kills the chaos?")
+    a.set(xlabel="fractional order s:  Φ_s = Φ_HH + (s − 3)·r⁴/2   (r⁴/2 = Toda's quartic term)",
+          ylabel="chaotic fraction of the section")
     a.set_xticks([3, 3.2, 3.4, 3.6, 3.8, 4.0])
     a.set_xticklabels(["3\n(HH)", "3.2", "3.4", "3.6", "3.8", "4\n(N = 4)"])
-    a.legend(title="energy (colour)", loc="upper right")
-    a.text(0.97, 0.62, "10% of r⁴/2 (s = 3.1) removes 1/3–3/4 of the chaos;\n"
-           "s ≥ 3.4: no chaotic pixel at any of these E.\n"
-           "r⁴/2 is isotropic: it adds a central (integrable)\n"
-           "piece that outgrows HH's r³ sin3θ at large r.",
-           transform=a.transAxes, ha="right", va="top", fontsize=8.5, color="0.25")
+    a.legend(title="energy E of Φ_s", loc="upper right")
+    fig.suptitle("How much of Toda's quartic term r⁴/2 must be added to Hénon–Heiles to remove its chaos?\n"
+                 + method, fontsize=10.5)
+    fig.savefig(ps.figpath("toda_to_hh_order__fractional.png"), dpi=125)
+    plt.close(fig)
 
     # (b) chaotic fraction vs E for each truncation order
-    a = ax[1]
+    fig, a = plt.subplots(figsize=(8.4, 5.4), layout="constrained")
     for N, Es in E_SCAN.items():
         rr = sorted([r for r in res if r["kind"] == "trunc" and r["p"] == N], key=lambda r: r["E"])
         a.plot([r["E"] for r in rr], [r["chaotic"] for r in rr], marker="s", ms=5, color=N_COLOR[N],
-               label=f"N = {N}" + ("  (HH)" if N == 3 else "  (bounded; regular up to E = 1)" if N == 4
-                                  else "  (bounded)" if N % 2 == 0 else "  (escapes)"))
-    for N, e_esc, txt in [(3, 1 / 6, "HH (N = 3) escape\nE = 1/6"),
+               label=f"N = {N}" + ("  (HH)" if N == 3 else "  (bounded)" if N % 2 == 0 else "  (escapes)"))
+    for N, e_esc, txt in [(3, 1 / 6, "HH escape\nE = 1/6"),
                           (5, escape_energy(name_trunc(5)), "N = 5 escape\nE = 0.359")]:
         a.axvline(e_esc, color=N_COLOR[N], ls=":", lw=1.2)
         a.text(e_esc * 1.03, 0.97 if N == 3 else 0.2, txt, color=N_COLOR[N], fontsize=8, va="top",
@@ -181,16 +183,20 @@ def plot(res, mix):
     a.set_xscale("log")
     a.set_xticks([0.1, 0.2, 0.3, 0.5, 1.0, 1.5])
     a.set_xticklabels(["0.1", "0.2", "0.3", "0.5", "1", "1.5"])
-    a.set(xlabel="energy E  (log scale)", ylabel="chaotic fraction of the section",
-          title="(b) Chaos vs energy for each Taylor order N of Toda's exponentials")
-    a.set_ylim(-0.03, 1.2)
-    a.legend(title="Taylor order (colour)", loc="upper right")
+    a.set(xlabel="energy E of the truncated potential Φ_N  (log scale)",
+          ylabel="chaotic fraction of the section")
+    a.set_ylim(-0.03, 1.05)
+    a.legend(title="Taylor order N of Toda's exponentials", loc="upper right")
+    fig.suptitle("At what energy does each Taylor truncation Φ_N of Toda become chaotic?  (N = 3 is HH)\n"
+                 + method, fontsize=10.5)
+    fig.savefig(ps.figpath("toda_to_hh_order__vs_energy.png"), dpi=125)
+    plt.close(fig)
 
     # (c) collapse test: chaotic fraction vs distance from Toda
-    a = ax[2]
+    fig, a = plt.subplots(figsize=(9.6, 6.4), layout="constrained")
     _zero_band(a)
-    groups = [("mix", "o", "tab:gray", "mixing  Φ_Toda + λ(Φ_HH − Φ_Toda),  E ≤ 0.163"),
-              ("order", "^", "tab:purple", "fractional order s ∈ [3, 4],  E = 0.125–0.163")]
+    groups = [("mix", "o", "tab:gray", "mixing Φ_Toda + λΔ  (E ≤ 0.163)"),
+              ("order", "^", "tab:purple", "HH + (s − 3)r⁴/2  (E = 0.125–0.163)")]
     for kind, m, c, lab in groups:
         rr = [r for r in res + mix if r["kind"] == kind]
         d = np.array([r["delta"] for r in rr])
@@ -203,27 +209,15 @@ def plot(res, mix):
         d = np.array([r["delta"] for r in rr])
         f = np.array([r["chaotic"] for r in rr])
         a.plot(d, np.where(f > 0, f, FLOOR), "s", color=N_COLOR[N], ms=6.5, mec="k", mew=0.5,
-               ls="none", label=f"truncation N = {N}" + ("  (= HH, also a mixing point)" if N == 3 else ""))
+               ls="none", label=f"truncation N = {N}" + ("  (HH)" if N == 3 else ""))
     a.set_xscale("log")
     a.set(xlabel="δ = max |Φ − Φ_Toda| / E on the equipotential Φ = E   (relative distance from Toda)",
-          ylabel="chaotic fraction of the section\n(log scale; grey band = exactly 0)",
-          title="(c) Is chaos set only by the distance δ from Toda?")
+          ylabel="chaotic fraction of the section\n(log scale; grey band = exactly 0)")
     a.set_xlim(2.5e-3, 2.5)
-    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=7.8)
-    a.text(0.02, 0.98, "Mixing and fractional-order points (same shape as\n"
-           "HH, different strength) fall on one curve: yes.\n"
-           "Truncations N ≥ 5 at high E are chaotic at much\n"
-           "smaller δ, while N = 4 stays regular up to δ ≈ 0.46:\n"
-           "no. The shape of Φ − Φ_Toda (anisotropic vs\n"
-           "central) matters, not only its size.\n"
-           "Hollow / at 0: no chaotic pixel.",
-           transform=a.transAxes, ha="left", va="top", fontsize=8.2, color="0.2",
-           bbox=dict(fc="white", ec="0.8", alpha=0.9))
-    fig.suptitle("How many terms of Toda's Taylor series does it take to suppress Hénon–Heiles chaos, "
-                 "and is the chaos set by the distance from Toda alone?\n"
-                 f"SALI chaos maps of the x = 0 section, {N_MAP}×{N_MAP} initial conditions, "
-                 f"T = {T_MAP:g}", fontsize=12)
-    fig.savefig(ROOT / "figures" / "toda_to_hh_order.png", dpi=125)
+    a.legend(loc="upper left", fontsize=8, ncol=2)
+    fig.suptitle("Is the chaos set by the distance δ from Toda alone?  Every potential and energy of the three "
+                 "paths (Δ = Φ_HH − Φ_Toda)\n" + method, fontsize=10.5)
+    fig.savefig(ps.figpath("toda_to_hh_order__distance.png"), dpi=125)
     plt.close(fig)
 
 

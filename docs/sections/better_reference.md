@@ -1,5 +1,7 @@
 # Looking for a better integrable starting point than Toda
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/06_structural_member.md](../figures/06_structural_member.md) and [docs/figures/07_resonant_reference_and_layer.md](../figures/07_resonant_reference_and_layer.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 Scripts (all in `scripts/`):
 - `toda_family_fit.py`: structural fit of the Toda family to HH.
 - `structural_toda.py`: perturbation theory about any Toda member.
@@ -10,7 +12,7 @@ Scripts (all in `scripts/`):
 - `chirikov_overlap.py`: predicted onset of chaos.
 - `second_order_resonant.py`: second-order resonant correction.
 
-Figures: `reference_comparison.png`, `chirikov_overlap.png`.
+Figures: `figures/06_structural_member/reference_comparison.png`, `figures/06_structural_member/chirikov_overlap.png`.
 
 ## 1. Question
 
@@ -77,7 +79,7 @@ This answers the project's original question for the structural reference: it ex
 
 Caveat: with all resonances, the largest s at E ≥ 0.105 comes from the triple island reaching very thin high-order chains (1/8, 1/11). That is why the two-resonance version is also reported; it gives the same ordering, shifted to higher E.
 
-### 5.1 Dense energy grid and the effective threshold (`chirikov_dense.py`, `figures/chirikov_dense.png`)
+### 5.1 Dense energy grid and the effective threshold (`chirikov_dense.py`, `figures/06_structural_member/chirikov_dense.png`)
 
 The structural member was refitted and its tori built at 14 energies, E = 1/12, 0.09, 0.095, …, 0.15 (60 new rows of tori; `results/chirikov_dense.txt`).
 - **The two measures behave differently with energy.**
@@ -99,7 +101,7 @@ The structural member was refitted and its tori built at 14 energies, E = 1/12, 
   - The jump at E = 0.145 shows that s_max depends on which thin chains exist.
   - HH's chaotic fraction is a finite-time (t = 3000) SALI measure interpolated from 15 energies.
 
-### 5.2 How much survives: loop-island area (`chaotic_fraction.py`, `figures/chaotic_fraction.png`)
+### 5.2 How much survives: loop-island area (`chaotic_fraction.py`, `figures/06_structural_member/chaotic_fraction.png`)
 
 **Converting rotation numbers to area.** On the section, the curve of a Toda torus u around the loop orbit encloses area 2π(J₁ − J₂). The whole section is 2πJ₁(u = 0) (checked to 0.1%). So tori with |u′| < u cover the fraction f(u) = 1 − 2(J₁ − J₂)(u)/J₁(0).
 
@@ -165,7 +167,7 @@ $$H(J,\psi)=\bar H(J)+2|h_{(0,3)}(J)|\cos\psi,\qquad \bar H=H_T+h_0\,(+\bar H_2)
 - **Loop rotation number.** At second order the structural member's loop rotation number has errors −1.3 / −2.2 / −4.1 / −11.4% at E = 1/12 / 0.105 / 0.125 / 0.145. Order 10 has −0.8 / −2.3 / −5.7 / −15.6%, so the structural member is better from E = 0.105 up.
 - **Caveat.** The second-order resonance correction is applied as a constant factor |h + C|/|h| from u = 0. Its own action dependence is not computed.
 
-### 6.2 Complete second order (`second_order_full.py`, `figures/second_order_full.png`)
+### 6.2 Complete second order (`second_order_full.py`, `figures/06_structural_member/second_order_full.png`)
 
 The second-order resonant correction is now computed on the whole torus grid as a function of the actions, C₍₀,₃₎(J), and used in the full one-resonance model. The same machinery gives the 1/5 chain at second order: location from second-order frequencies, second-order twist, amplitude |h₍₁,₋₄₎ + C₍₁,₋₄₎|. Run over 13 energies, 1/12 … 0.145; at 0.15 the second-order energy surface leaves the band of tori built. The vectorised C₍₀,₃₎ reproduces the earlier single-point value exactly.
 
@@ -182,7 +184,7 @@ The second-order resonant correction is now computed on the whole torus grid as 
 
 ## 7. Integral conservation
 
-The structural member's first-order action J₁′ was computed on exact tori at ~2,100 section nodes per energy (`toda_section_nodes.py --struct`, ~2.5 h on 14 processes). It is scored in `compare_integrals.py` exactly like the others: spread along a regular HH orbit ÷ spread between tori, median over regular orbits (lower is better); see `figures/compare_integrals_fraction.png`.
+The structural member's first-order action J₁′ was computed on exact tori at ~2,100 section nodes per energy (`toda_section_nodes.py --struct`, ~2.5 h on 14 processes). It is scored in `compare_integrals.py` exactly like the others: spread along a regular HH orbit ÷ spread between tori, median over regular orbits (lower is better); see `figures/04_toda_vs_oscillator/compare_integrals_fraction.png`.
 
 | E | 1/12 | 0.105 | 0.125 | 0.145 | 0.163 |
 |---|---|---|---|---|---|
@@ -250,3 +252,53 @@ So **H_ref(z) = E(z) is an exactly integrable Hamiltonian on all of phase space*
    - The per-energy family is a single integrable Hamiltonian (§7.2), but the per-shell first-order averages differ from its own by the 10–17% variation of P around the chaos onset.
    - Loop-island erosion: the overlap cluster is all-or-nothing, so the prediction jumps where HH erodes gradually. With second-order chains it brackets HH from E ≈ 0.13. The third-harmonic chains 1/4, 1/3 are negligible (§5.2, `chains_second_order.py`).
    - Fine rankings against the oscillator theory are within the ±5% member sensitivity (§7.1).
+
+## 9. Update (2026-12-04): fast harmonics k₁ ≤ 7, and repaired tori
+
+**Why.** The numbers above were computed with harmonics k₁ ≤ 3. Δ″ is quartic and higher, so |h_k₁| peaks at
+k₁ = 4 and only falls off past k₁ ≈ 6. The methodology audit ([method_checks.md](method_checks.md) §6) tested the
+theory as an expansion in ε, with H_ε = member + εΔ″:
+- with k₁ ≤ 3, the loop-side second-order average leaves an ε² error;
+- with k₁ ≤ 7 that error falls ∝ ε³.
+
+So the second-order results here were redone with k₁ ≤ 7:
+- `scripts/rows_k7.py` adds the k₁ ≤ 7 harmonics to the *same* stored tori;
+- every script in this document now takes `--k7`, which writes `results/*_k7.txt` and `figures/*_k7.png`.
+
+The k₁ ≤ 3 outputs are kept under their original names.
+
+**Corrupt tori.** The audit's mirror scan also found tori whose lattice basis had jumped during continuation, at
+u = −0.97 … −0.68:
+- `dense_rows.pkl` at E = 0.13, 0.135, 0.15;
+- `sensitivity_rows.pkl` at 0.125;
+- `structural_rows_deformation_fit.pkl` at 1/12.
+
+They were repaired from the exact mirror symmetry (`fix_mirror_rows.py`). The first-order results (§§4–5, 7.1)
+change by ≤1e-4 relative: those nodes barely enter them.
+
+**What changes.**
+- First-order results are unchanged: chaos onset (§5, §5.1), loop-island area (§5.2), and every first-order
+  column. First order uses only h₀ and single low harmonics.
+- Second-order results, structural member:
+
+| Quantity | E | k₁ ≤ 3 | k₁ ≤ 7 | HH |
+|---|---|---|---|---|
+| Loop ρ, 2nd order (error) | 1/12 / 0.105 / 0.125 / 0.145 | −1.3 / −2.2 / −4.1 / −11.4% | **−0.3 / −0.9 / −2.5 / −9.8%** | |
+| Stable triple R_s, 2nd (`second_order_full`) | 1/12 / 0.105 / 0.125 | −7.0 / −14.2 / −21.5% | −8.0 / −15.1 / −23.0% | 0.169 / 0.402 / 0.772 |
+| Unstable triple R_u, 2nd | 1/12 / 0.105 / 0.125 | +0.1 / +1.2 / +6.9% | −0.4 / +1.1 / +4.4% | |
+| Stable triple period, 2nd | 1/12 / 0.105 / 0.125 | −0.48 / −1.22 / −2.75% | −0.35 / −1.02 / −2.49% | |
+| 1/5 chain width, 2nd / HH | 0.100 … 0.125 | 0.72 / 0.64 / 0.67 / 0.77 / 0.92 / 1.15 | 0.78 / 0.68 / 0.70 / 0.81 / 0.96 / 1.19 | |
+| C₍₀,₃₎ / h₍₀,₃₎ (`second_order_resonant`) | 1/12 / 0.105 / 0.125 | 8.3 / 8.7 / 7.8% | 6.3 / 6.4 / 5.5% | |
+| s_main, 2nd (triple + 1/5 overlap) | 0.105 / 0.125 / 0.145 | 0.663 / 0.998 / 1.416 | 0.664 / 0.993 / 1.427 | |
+
+**Reading.**
+- **Loop frequencies.** The second-order loop rotation number improves at every energy (errors 2–4× smaller below
+  E = 0.125), as the ε test predicts.
+- **Triple orbits.** The stable residue gets about 1 point worse, while the unstable residue and the period get
+  slightly better. The stable-triple error was already known to be beyond second order (see the calibrated
+  H_ref, README §2 step 10), and the k₁ ≤ 3 value was partly a cancellation.
+- **Chain width.** The 1/5 width rises ~5%: closer to HH below 0.12, further above.
+- **Chaos onset.** The second-order overlap barely moves, so the onset energies stand.
+- **Plain-Toda comparator.** Its second-order triple orbits at E = 0.145 (`asymmetric_resonance_k7.txt`) are
+  no longer computable. With the larger k₁ ≤ 7 H₂, the stable fixed point needs E_T just above the top of that
+  row grid. All other plain-Toda entries are computed.

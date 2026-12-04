@@ -1,4 +1,16 @@
 reference torus: E=1/12 through (y, p_y) = (0.25, 0.05): I=+1.11168 J=(0.079502,0.078039) Omega=(1.007986,0.087516)
+check 1 (NAFF lines of x + i p_x):
+   omega=-1.0955014479 |a|=2.76e-01 k=(-1, -1) |omega - k.Omega|=5.2e-09
+   omega=-1.0079858011 |a|=3.86e-02 k=(-1, 0) |omega - k.Omega|=4.1e-09
+   omega=-2.1910028921 |a|=3.47e-02 k=(-2, -2) |omega - k.Omega|=6.8e-09
+   omega=+1.0955014400 |a|=1.26e-02 k=(1, 1) |omega - k.Omega|=2.7e-09
+   omega=+2.1910028922 |a|=1.29e-02 k=(2, 2) |omega - k.Omega|=6.9e-09
+   omega=-0.0875156355 |a|=1.01e-02 k=(0, -1) |omega - k.Omega|=2.0e-09
+   omega=+0.0875156376 |a|=8.46e-03 k=(0, 1) |omega - k.Omega|=1.1e-10
+   omega=-3.1989887043 |a|=1.68e-03 k=(-3, -2) |omega - k.Omega|=1.4e-08
+   omega=+3.1989887041 |a|=8.79e-04 k=(3, 2) |omega - k.Omega|=1.4e-08
+   omega=-4.3820057937 |a|=8.39e-04 k=(-4, -4) |omega - k.Omega|=2.3e-08
+check 2: slope/Omega - 1 = [ 1.32838185e-11 -2.01453743e-10], max |theta - Omega t| = 2.0e-09
    I=-0.2690 start (0.7, 1.9) fixed φ  (Σ p_R dR): failed (tracing stalled (cut near a critical level))
    I=-0.2690 start (2.5, 0.4) fixed φ  (Σ p_R dR): failed (tracing stalled (cut near a critical level))
    I=-0.2690 start (4.0, 3.3) fixed φ  (Σ p_R dR): failed (tracing stalled (cut near a critical level))

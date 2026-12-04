@@ -27,7 +27,7 @@ from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import ENERGIES, U, K1_MAX, K2_MAX, N_FFT, line_I, loop_centres, analyse  # noqa: E402
+from resonances import ENERGIES, U, K1_MAX, K2_MAX, N_FFT, line_I, loop_centres, analyse, load_rows_file, SUF7# noqa: E402
 from second_order import Grid2, rho_loop, triple_prediction  # noqa: E402
 from todahh.potentials import phi_hh, phi_toda  # noqa: E402
 from todahh.toda_torus import TodaTorus, section_point  # noqa: E402
@@ -92,7 +92,9 @@ def chain_gap(a_res, E2, K):
 
 def main():
     cache = ROOT / "results" / f"structural_rows{TAG}.pkl"
-    if cache.exists() and "--recompute" not in sys.argv:
+    if SUF7 and not TAG:
+        out = load_rows_file("structural_rows.pkl")      # --k7: the same tori with k1 <= 7 harmonics
+    elif cache.exists() and "--recompute" not in sys.argv:
         out = pickle.loads(cache.read_bytes())
     else:
         tasks = [(E, ET) for E in ENERGIES for ET in rows_s(E)]
@@ -123,7 +125,7 @@ def main():
         print(f"E={E:.4f} (a={a:.3f}, kappa={k:.3f}): loop rho 0th {loop[0]:.4f} 1st {loop[1]:.4f} 2nd {loop[2]:.4f} | "
               f"triple 1st: rho={rho1:.4f} R_s={row_[7]:.4f} R_u={row_[8]:.4f}; 2nd: R_s={row_[10]:.4f} | "
               f"T_stab={T_HH:.3f} | 1/5 gap {gap:.2e}", flush=True)
-    np.savetxt(ROOT / "results" / f"structural_toda{TAG}.txt", np.array(table), fmt="%.6g",
+    np.savetxt(ROOT / "results" / f"structural_toda{TAG}{SUF7}.txt", np.array(table), fmt="%.6g",
                header="E a kappa rho_loop_0 rho_loop_1 rho_loop_2 rho_tri_1 Rs_1 Ru_1 rho_tri_2 Rs_2 T_stab_HHunits "
                       "gap15 u15")
 

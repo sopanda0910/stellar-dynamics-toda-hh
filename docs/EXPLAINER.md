@@ -203,36 +203,36 @@ Add a small perturbation to an integrable system.
 
 ### Figures
 
-![Toda vs HH sections](../figures/sos_compare.png)
+![Toda vs HH sections](../figures/01_hh_phase_space/sos_compare.png)
 
-**`sos_compare.png`: Toda and HH sections side by side.**
+**`figures/01_hh_phase_space/sos_compare.png`: Toda and HH sections side by side.**
 - Toda, being integrable, shows only closed curves at every energy.
 - HH at the same energies has the same overall layout at low E: two loop-orbit islands and three triple-orbit islands.
 - As E rises, chaotic clouds appear in HH.
 
-![HH chaos maps](../figures/chaos_maps_hh.png)
+![HH chaos maps](../figures/01_hh_phase_space/chaos_maps_hh.png)
 
-**`chaos_maps_hh.png`: chaos maps of HH at five energies.**
+**`figures/01_hh_phase_space/chaos_maps_hh.png`: chaos maps of HH at five energies.**
 - Colour is log₁₀ SALI: dark is chaotic, light is regular. The −8 threshold is marked on the colour bar.
 - The chaotic sea starts as thin layers around the triple-orbit islands.
 - It grows until only the loop and triple islands survive.
 
-![Regular fraction](../figures/regular_fraction_hh.png)
+![Regular fraction](../figures/01_hh_phase_space/regular_fraction_hh.png)
 
-**`regular_fraction_hh.png`: regular fraction against energy.**
+**`figures/01_hh_phase_space/regular_fraction_hh.png`: regular fraction against energy.**
 - The regular fraction falls from 0.99 at E = 1/12 to 0.04 at E = 0.165.
 - Longer integration finds slightly more chaos, because sticky orbits take a long time to reveal themselves. So T ≥ 2000 is used, and T is always quoted.
 - In round numbers HH is 10% chaotic at E = 0.100, 30% at E = 0.113 and 50% at E = 0.122. These are the targets for the chaos-onset prediction in §9.
 
-![HH periodic orbits](../figures/periodic_orbits_hh.png)
+![HH periodic orbits](../figures/01_hh_phase_space/periodic_orbits_hh.png)
 
-**`periodic_orbits_hh.png`: HH's simplest periodic orbits in real space.**
+**`figures/01_hh_phase_space/periodic_orbits_hh.png`: HH's simplest periodic orbits in real space.**
 - The two loop orbits, one clockwise and one counter-clockwise.
 - The stable and the unstable triple orbits, each in three symmetric copies.
 
-![Periodic families](../figures/periodic_families_hh.png)
+![Periodic families](../figures/01_hh_phase_space/periodic_families_hh.png)
 
-**`periodic_families_hh.png`: each periodic family's period and residue against energy.**
+**`figures/01_hh_phase_space/periodic_families_hh.png`: each periodic family's period and residue against energy.**
 - The stable triple orbit loses stability at E ≈ 0.135.
 - The loop orbits period-double at E ≈ 0.147.
 - These residues are what the perturbation theories must predict.
@@ -278,9 +278,9 @@ Actions and frequencies come out exact to 7–9 digits (`tests/test_phase2.py`).
 - **The natural basis is (fast, slow).** $\Omega_1\approx1$; $\Omega_2$ is small and changes sign at u = 0.
 - **The symmetry gives a selection rule.** $h_k=0$ unless $k_2-2k_1\equiv0 \pmod 3$. The rule is linear in $k$, so it holds at every order of perturbation theory.
 
-![Toda actions](../figures/toda_actions.png)
+![Toda actions](../figures/02_toda_tori/toda_actions.png)
 
-**`toda_actions.png`: Toda's torus family.**
+**`figures/02_toda_tori/toda_actions.png`: Toda's torus family.**
 - Actions, frequencies and rotation number across u, at several energies (colour = E).
 - The slow frequency, and with it the rotation number, passes through zero at the resonant torus u = 0.
 
@@ -317,23 +317,25 @@ Two resonances dominate:
 
 ### 5.2 Figures
 
-![Resonances](../figures/resonances_kOmega.png)
+![Resonances (pendulum)](../figures/03_first_order_toda/resonances_kOmega__pendulum.png)
 
-**`resonances_kOmega.png`: where the resonances are, and how strong.**
+![Resonances (zeros)](../figures/03_first_order_toda/resonances_kOmega__zeros.png)
+
+**`figures/03_first_order_toda/resonances_kOmega__{pendulum,zeros}.png`: where the resonances are, and how strong.**
 - $K\cdot\bar\Omega$ across the family for each low-order $K$, together with $|h_K|$.
 - Each zero crossing marks a resonant torus.
 
-![Islands](../figures/islands_compare.png)
+![Islands](../figures/03_first_order_toda/islands_compare.png)
 
-**`islands_compare.png`: triple-orbit island, theory over HH.** The predicted island boundary (its maximum width) drawn on HH's section.
+**`figures/03_first_order_toda/islands_compare.png`: triple-orbit island, theory over HH.** The predicted island boundary (its maximum width) drawn on HH's section.
 
-![Islands with phase](../figures/islands_phase.png)
+![Islands with phase](../figures/03_first_order_toda/islands_phase.png)
 
-**`islands_phase.png`: the same, including the resonance phase.** Using the phase of $h_{03}$ puts the islands at the right angle on the section, not just at the right width.
+**`figures/03_first_order_toda/islands_phase.png`: the same, including the resonance phase.** Using the phase of $h_{03}$ puts the islands at the right angle on the section, not just at the right width.
 
-![Phase 3 summary](../figures/phase3_summary.png)
+![Phase 3 summary](../figures/03_first_order_toda/phase3_summary.png)
 
-**`phase3_summary.png`: the summary of Phase 3.**
+**`figures/03_first_order_toda/phase3_summary.png`: the summary of Phase 3.**
 - **Left: triple-island width.**
   - Right to 3–8% up to E ≈ 0.125.
   - Fails at 0.145, where HH's stable triple orbit has already gone unstable.
@@ -371,28 +373,36 @@ The standard theory treats HH as $H_2+H_3$ (oscillator + cubic).
 - Toda's actions were first interpolated from a table, which biased Toda by about 2%. They are now computed exactly, on about 2,100 section points per energy.
 - Normalising by the full range of values rewarded badly conserved integrals, whose noise widens the range. The range of per-orbit means is used instead.
 
-![Integral conservation](../figures/compare_integrals_fraction.png)
+![Integral conservation](../figures/04_toda_vs_oscillator/compare_integrals_fraction.png)
 
-**`compare_integrals_fraction.png`: which approximate integral is best conserved?** Score against E for:
+**`figures/04_toda_vs_oscillator/compare_integrals_fraction.png`: which approximate integral is best conserved?** Score against E for:
 - each oscillator order N;
 - plain Toda's $J_1'$;
 - the structural member's $J_1'$ (added later, §11).
 
-![Integral maps](../figures/compare_integrals_maps.png)
+![Integral maps (E0.083)](../figures/04_toda_vs_oscillator/compare_integrals_maps__E0.083.png)
 
-**`compare_integrals_maps.png`: where each integral works.**
+![Integral maps (E0.105)](../figures/04_toda_vs_oscillator/compare_integrals_maps__E0.105.png)
+
+![Integral maps (E0.125)](../figures/04_toda_vs_oscillator/compare_integrals_maps__E0.125.png)
+
+![Integral maps (E0.145)](../figures/04_toda_vs_oscillator/compare_integrals_maps__E0.145.png)
+
+![Integral maps (E0.163)](../figures/04_toda_vs_oscillator/compare_integrals_maps__E0.163.png)
+
+**`figures/04_toda_vs_oscillator/compare_integrals_maps__{E0.083,E0.105,E0.125,E0.145,E0.163}.png`: where each integral works.**
 - Per-orbit conservation, mapped over the section.
 - Toda's zeroth-order action $J_1$ is the best-conserved quantity inside the triple-orbit island.
 
-![Integral level curves](../figures/compare_integrals_sections.png)
+![Integral level curves](../figures/04_toda_vs_oscillator/compare_integrals_sections.png)
 
-**`compare_integrals_sections.png`: level curves over HH's section.** Gustavson's $G_8$ and Toda's $J_1'$ drawn over the true section points. A good integral's level curves follow the orbits.
+**`figures/04_toda_vs_oscillator/compare_integrals_sections.png`: level curves over HH's section.** Gustavson's $G_8$ and Toda's $J_1'$ drawn over the true section points. A good integral's level curves follow the orbits.
 
 ### 6.3 Test 2: stability of periodic orbits
 
-![Stability](../figures/stability_compare.png)
+![Stability](../figures/04_toda_vs_oscillator/stability_compare.png)
 
-**`stability_compare.png`: stability, every theory against HH.**
+**`figures/04_toda_vs_oscillator/stability_compare.png`: stability, every theory against HH.**
 - Panels: triple-orbit residues, X-point position, island width and periods.
 - Sources: each oscillator order, Toda's pendulum, and HH itself.
 - Toda's first order underestimates the triple residues by 47–77% (E = 1/12 to 0.125).
@@ -401,9 +411,9 @@ The standard theory treats HH as $H_2+H_3$ (oscillator + cubic).
 
 Toda predicts a 1/5 island chain around the loop orbit. HH has this chain. The oscillator normal form cannot have one at all: once truncated it is integrable, and it has no resonance between the loop and triple islands.
 
-![Loop chains](../figures/loop_chains.png)
+![Loop chains](../figures/04_toda_vs_oscillator/loop_chains.png)
 
-**`loop_chains.png`: rotation number about the loop orbit.** Measured in HH along the line $p_y=0$. The island chains show up as plateaus.
+**`figures/04_toda_vs_oscillator/loop_chains.png`: rotation number about the loop orbit.** Measured in HH along the line $p_y=0$. The island chains show up as plateaus.
 
 > **Corrected later.**
 > - This figure's chain width was measured along $p_y=0$. That line passes through the chain's X-points, where the islands have zero width.
@@ -443,17 +453,25 @@ Toda predicts a 1/5 island chain around the loop orbit. HH has this chain. The o
   - even N ≥ 6 end in an anisotropic $\cos6\theta$ term.
 - **Fractional order.** Adding 10%, 20% or 40% of Toda's quartic term to HH cuts its chaos at E = 0.125 from 57% to 16%, 1% and 0 respectively.
 
-![Toda to HH maps](../figures/toda_to_hh_maps.png)
+![Toda to HH maps (mixing)](../figures/05_origin_of_chaos/toda_to_hh_maps__mixing.png)
 
-**`toda_to_hh_maps.png`: chaos maps along the two paths.** The mixing path and the truncation path, shown as rows of section maps.
+![Toda to HH maps (truncation)](../figures/05_origin_of_chaos/toda_to_hh_maps__truncation.png)
 
-![Toda to HH scaling](../figures/toda_to_hh_scaling.png)
+**`figures/05_origin_of_chaos/toda_to_hh_maps__{mixing,truncation}.png`: chaos maps along the two paths.** The mixing path and the truncation path, shown as rows of section maps.
 
-**`toda_to_hh_scaling.png`: how the chaos scales along the paths.** Chaotic fraction, Lyapunov exponent and stickiness against λ and E.
+![Toda to HH scaling (mixing)](../figures/05_origin_of_chaos/toda_to_hh_scaling__mixing.png)
 
-![Truncation order](../figures/toda_to_hh_order.png)
+![Toda to HH scaling (truncation)](../figures/05_origin_of_chaos/toda_to_hh_scaling__truncation.png)
 
-**`toda_to_hh_order.png`: is the distance from Toda what matters?**
+**`figures/05_origin_of_chaos/toda_to_hh_scaling__{mixing,truncation}.png`: how the chaos scales along the paths.** Chaotic fraction, Lyapunov exponent and stickiness against λ and E.
+
+![Truncation order (distance)](../figures/05_origin_of_chaos/toda_to_hh_order__distance.png)
+
+![Truncation order (fractional)](../figures/05_origin_of_chaos/toda_to_hh_order__fractional.png)
+
+![Truncation order (vs_energy)](../figures/05_origin_of_chaos/toda_to_hh_order__vs_energy.png)
+
+**`figures/05_origin_of_chaos/toda_to_hh_order__{distance,fractional,vs_energy}.png`: is the distance from Toda what matters?**
 - No. Potentials equally far from Toda can be fully regular or strongly chaotic.
 - That pointed to the angular split as the sharper test.
 
@@ -470,13 +488,15 @@ Each part was switched on in Toda, or off in HH (`scripts/harmonic_channels.py`)
 - The anisotropic parts alone, added to Toda, create no chaos.
 - The 6-fold and higher harmonics are secondary. Removing them takes HH from 57% to 40% chaotic at E = 0.125.
 
-![Harmonic channels](../figures/harmonic_channels.png)
+![Harmonic channels](../figures/05_origin_of_chaos/harmonic_channels.png)
 
-**`harmonic_channels.png`: which angular part of Δ makes HH chaotic?** Chaotic fraction against E, with each channel switched on (in Toda) or off (in HH).
+**`figures/05_origin_of_chaos/harmonic_channels.png`: which angular part of Δ makes HH chaotic?** Chaotic fraction against E, with each channel switched on (in Toda) or off (in HH).
 
-![Harmonic channel maps](../figures/harmonic_channels_maps.png)
+![Harmonic channel maps (hh_minus)](../figures/05_origin_of_chaos/harmonic_channels_maps__hh_minus.png)
 
-**`harmonic_channels_maps.png`: the channel potentials' chaos maps.** Same colour scale as the HH chaos maps.
+![Harmonic channel maps (toda_plus)](../figures/05_origin_of_chaos/harmonic_channels_maps__toda_plus.png)
+
+**`figures/05_origin_of_chaos/harmonic_channels_maps__{hh_minus,toda_plus}.png`: the channel potentials' chaos maps.** Same colour scale as the HH chaos maps.
 
 ### 7.3 Why the central part matters: the twist test
 
@@ -503,9 +523,9 @@ Each part was switched on in Toda, or off in HH (`scripts/harmonic_channels.py`)
 
 Toda has $c_4/c_3^2=(1/2)/(1/3)^2=4.5$, so its quartic term cancels most of the cubic precession. HH has $c_4=0$, so nothing cancels it.
 
-![Twist test](../figures/twist_test.png)
+![Twist test](../figures/05_origin_of_chaos/twist_test.png)
 
-**`twist_test.png`: what decides the chaos.**
+**`figures/05_origin_of_chaos/twist_test.png`: what decides the chaos.**
 - Each point is one potential at one energy (colour = E).
 - **Left:** chaotic fraction against $\rho_\text{loop}$, with 1/5, 1/4 and 1/3 marked. The threshold is sharp.
 - **Right:** chaotic fraction against the anisotropy size ε. There is no threshold: Toda itself has ε = 0.40–0.67 and no chaos.
@@ -523,9 +543,11 @@ $$H_\text{ref}(J)=H_T+h_0+\bar H_2,\qquad \bar H_2=-\tfrac12\sum_{k\ne0}k\cdot\p
 
 the first- and second-order averages of Δ (`scripts/second_order.py`).
 
-![Second-order average](../figures/second_order.png)
+![Second-order average (loop)](../figures/05_origin_of_chaos/second_order__loop.png)
 
-**`second_order.png`: the second-order average.**
+![Second-order average (triple)](../figures/05_origin_of_chaos/second_order__triple.png)
+
+**`figures/05_origin_of_chaos/second_order__{loop,triple}.png`: the second-order average.**
 - It halves every frequency error: loop rotation number, rotation profile, chain location.
 - It does not fix the triple-orbit residues.
 - Lesson: frequencies were not the real problem. Resonance *strengths* were.
@@ -598,9 +620,9 @@ What the table shows:
   - The gain comes from a smaller perturbation, which gives the right resonance strengths.
 - **Torus deformation is the wrong target.** Minimising it gives a member closer to plain Toda, and that member predicts worse.
 
-![Reference comparison](../figures/reference_comparison.png)
+![Reference comparison](../figures/06_structural_member/reference_comparison.png)
 
-**`reference_comparison.png`: which integrable starting point predicts HH best?**
+**`figures/06_structural_member/reference_comparison.png`: which integrable starting point predicts HH best?**
 - Black is HH; each coloured curve is one perturbation theory.
 - **Panels:**
   - loop rotation number;
@@ -644,9 +666,9 @@ Two versions are reported:
 - Plain Toda predicts it too late.
 - The truncated oscillator theory has no competing resonances, so it cannot predict the onset at all.
 
-![Chirikov overlap](../figures/chirikov_overlap.png)
+![Chirikov overlap](../figures/06_structural_member/chirikov_overlap.png)
 
-**`chirikov_overlap.png`: predicted overlap against energy.** The first version, on the coarse energy grid.
+**`figures/06_structural_member/chirikov_overlap.png`: predicted overlap against energy.** The first version, on the coarse energy grid.
 
 ### 9.2 Dense energy grid and the effective threshold (`scripts/chirikov_dense.py`)
 
@@ -665,9 +687,9 @@ The structural member was refitted, and its tori rebuilt, at 14 energies.
 - The structural member's thresholds fall in Chirikov's standard range of 2/3 to 1. Its resonance widths are therefore the right size.
 - Plain Toda would need a threshold of 0.3–0.45. That is another way of saying its widths are 2–3× too small.
 
-![Chirikov dense](../figures/chirikov_dense.png)
+![Chirikov dense](../figures/06_structural_member/chirikov_dense.png)
 
-**`chirikov_dense.png`: overlap and HH's chaos.**
+**`figures/06_structural_member/chirikov_dense.png`: overlap and HH's chaos.**
 - **(a)** Predicted overlap against E. HH's measured chaotic fraction is shaded grey (right axis).
   - The jump in $s_\text{max}$ at E = 0.145 is a thin new chain (1/11) entering next to the triple island.
 - **(b)** HH's chaotic fraction against the predicted $s$. The grey band is Chirikov's 2/3–1 range.
@@ -688,9 +710,9 @@ The next question: does the theory predict not just *when* chaos starts but *how
 
 **What the overlap model can predict is where tori survive.** Resonance zones attached to the triple island through overlap form a cluster. The prediction is the area beyond that cluster's outer edge, which is where the loop islands live.
 
-![Chaotic fraction](../figures/chaotic_fraction.png)
+![Chaotic fraction](../figures/06_structural_member/chaotic_fraction.png)
 
-**`chaotic_fraction.png`: surviving loop islands.**
+**`figures/06_structural_member/chaotic_fraction.png`: surviving loop islands.**
 - Black: HH's measured loop-island area, both senses of rotation.
 - Green: the structural member, with first-order widths.
 - Red: plain Toda.
@@ -795,9 +817,9 @@ $$H(J,\psi)=\bar H(J)+2|h_{(0,3)}(J)|\cos\psi .$$
 
 **The test.** `scripts/chains_second_order.py` computes them at second order. Their half-widths are ≤ 1.4×10⁻⁴, about 400× narrower than the 1/5 chain. They are negligible.
 
-![Second order full](../figures/second_order_full.png)
+![Second order full](../figures/06_structural_member/second_order_full.png)
 
-**`second_order_full.png`: second-order theory about the structural member.**
+**`figures/06_structural_member/second_order_full.png`: second-order theory about the structural member.**
 - **(a) Triple-orbit residues.**
   - Black: HH. Light green: first order. Dark green: second order with the action-dependent correction $C(J)$.
   - The unstable branch (dashed) matches almost exactly.
@@ -899,33 +921,39 @@ So $H_\text{ref}=E(z)$ is exactly integrable on all of phase space.
 - **Section counts are Poisson in the bulk of the sea.** The dispersion index (variance / mean) is ≈ 1 there. It is above 1 at island edges, where stickiness correlates successive visits.
 - **The stickiness rise at E = 0.163 comes from period-2 islands.** These islands are created when both loop orbits period-double. The rise does not come from the triple orbit, as first suspected.
 
-![Stickiness](../figures/stickiness.png)
+![Stickiness (lyapunov)](../figures/08_stickiness/stickiness__lyapunov.png)
 
-**`stickiness.png`: stickiness against energy.** Trapping-time distributions (colour = E) and summary measures. Panel (d) is in Lyapunov-time units.
+![Stickiness (trapping)](../figures/08_stickiness/stickiness__trapping.png)
 
-![Sticky zones](../figures/sticky_zones.png)
+**`figures/08_stickiness/stickiness__{lyapunov,trapping}.png`: stickiness against energy.** Trapping-time distributions (colour = E) and summary measures. Panel (d) is in Lyapunov-time units.
 
-**`sticky_zones.png`: where traps happen.** Section points of long trapping episodes, drawn over the island map.
+![Sticky zones](../figures/08_stickiness/sticky_zones.png)
 
-![Sticky attribution](../figures/sticky_attribution.png)
+**`figures/08_stickiness/sticky_zones.png`: where traps happen.** Section points of long trapping episodes, drawn over the island map.
 
-**`sticky_attribution.png`: which islands cause the E = 0.163 rise?** Traps attributed to island families. The period-2 islands dominate.
+![Sticky attribution](../figures/08_stickiness/sticky_attribution.png)
 
-![Poisson summary](../figures/poisson_summary.png)
+**`figures/08_stickiness/sticky_attribution.png`: which islands cause the E = 0.163 rise?** Traps attributed to island families. The period-2 islands dominate.
 
-**`poisson_summary.png`: are the sea's counts Poisson?** Dispersion index against thinning and energy.
+![Poisson summary](../figures/08_stickiness/poisson_summary.png)
 
-![Poisson maps](../figures/poisson_maps.png)
+**`figures/08_stickiness/poisson_summary.png`: are the sea's counts Poisson?** Dispersion index against thinning and energy.
 
-**`poisson_maps.png`: where they are not.** The local dispersion is high only along island edges.
+![Poisson maps](../figures/08_stickiness/poisson_maps.png)
 
-![Orbit gallery 0.125](../figures/orbit_gallery_E0.125.png)
+**`figures/08_stickiness/poisson_maps.png`: where they are not.** The local dispersion is high only along island edges.
 
-**`orbit_gallery_E0.125.png`: orbits in real space at E = 0.125.** Regular, sticky and chaotic orbits side by side.
+![Orbit gallery 0.125 (chaotic)](../figures/08_stickiness/orbit_gallery_E0.125__chaotic.png)
 
-![Orbit gallery 0.155](../figures/orbit_gallery_E0.155.png)
+![Orbit gallery 0.125 (regular)](../figures/08_stickiness/orbit_gallery_E0.125__regular.png)
 
-**`orbit_gallery_E0.155.png`: the same at E = 0.155.**
+**`figures/08_stickiness/orbit_gallery_E0.125__{chaotic,regular}.png`: orbits in real space at E = 0.125.** Regular, sticky and chaotic orbits side by side.
+
+![Orbit gallery 0.155 (chaotic)](../figures/08_stickiness/orbit_gallery_E0.155__chaotic.png)
+
+![Orbit gallery 0.155 (regular)](../figures/08_stickiness/orbit_gallery_E0.155__regular.png)
+
+**`figures/08_stickiness/orbit_gallery_E0.155__{chaotic,regular}.png`: the same at E = 0.155.**
 
 Interactive viewers:
 - `explorer/index.html`: click on the section and see the orbit in real space.

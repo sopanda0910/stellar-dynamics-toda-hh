@@ -1,0 +1,7 @@
+== cross
+u=+0.8: crossing freq 1.188984;  Om = (1.053580, +0.135376) -> best O1+O2 (1.188956)  | about cw loop rho 0.113862: O2/(O1+O2) 0.113862, |O2|/O1 0.128492
+u=+0.4: crossing freq 1.161353;  Om = (1.096127, +0.065267) -> best O1+O2 (1.161394)  | about cw loop rho 0.056197: O2/(O1+O2) 0.056197, |O2|/O1 0.059543
+u=+0.1: crossing freq 1.139101;  Om = (1.122819, +0.016149) -> best O1+O2 (1.138969)  | about cw loop rho 0.014177: O2/(O1+O2) 0.014179, |O2|/O1 0.014383
+u=-0.1: crossing freq 1.139422;  Om = (1.138969, -0.016149) -> best O1 (1.138969)
+u=-0.4: crossing freq 1.161189;  Om = (1.161394, -0.065267) -> best O1 (1.161394)  | about ccw loop rho 0.011167: O2/(O1+O2) -0.059543, |O2|/O1 0.056197
+u=-0.8: crossing freq 1.189103;  Om = (1.188956, -0.135376) -> best O1 (1.188956)  | about ccw loop rho 0.024776: O2/(O1+O2) -0.128492, |O2|/O1 0.113862

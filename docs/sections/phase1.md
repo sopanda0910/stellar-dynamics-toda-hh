@@ -1,8 +1,10 @@
 # Phase 1 — surfaces of section, chaos maps and periodic orbits of Hénon–Heiles
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/01_hh_phase_space.md](../figures/01_hh_phase_space.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 Scripts covered here: `scripts/sos_compare.py`, `scripts/phase1_demo.py`, `scripts/periodic_families.py`.
-Figures: `figures/sos_compare.png`, `chaos_maps_hh.png`, `regular_fraction_hh.png`,
-`periodic_orbits_hh.png`, `periodic_families_hh.png`.
+Figures: `figures/01_hh_phase_space/sos_compare.png`, `figures/01_hh_phase_space/chaos_maps_hh.png`, `figures/01_hh_phase_space/regular_fraction_hh.png`,
+`figures/01_hh_phase_space/periodic_orbits_hh.png`, `figures/01_hh_phase_space/periodic_families_hh.png`.
 Library code used (documented in depth elsewhere): `todahh/potentials.py`, `orbits.py`, `fastint.py`,
 `grid.py`, `periodic.py`, `plotstyle.py`.
 
@@ -113,7 +115,7 @@ where the first thin chaotic layer appears. For Toda the relevant torus is $I = 
 orbit on it is periodic with $T = 5.9497$ at $E=1/12$, Phase 2); HH breaks it into **3 stable + 3
 unstable** period-1 orbits — the "stable triple" and "unstable triple" families below.
 
-## 2. `scripts/sos_compare.py` → `figures/sos_compare.png`
+## 2. `scripts/sos_compare.py` → `figures/01_hh_phase_space/sos_compare.png`
 
 ### Question
 How does the HH surface of section differ from that of the integrable Toda potential at the same energy?
@@ -156,11 +158,10 @@ curve that is symmetric about $p_y=0$ crosses it, so one line of launch points s
 * **HH panels (right):** the same overall pattern — most tori survive (KAM) but are deformed. The
   important new structure is near $I=0$: islands around the stable triple orbits at $(0, \pm0.20)$, bounded
   by a thin chaotic separatrix through the unstable triple orbits. With launch points only on $p_y = 0$
-  this sample barely shows it; it is seen properly in the $E = 1/12$ panel of `chaos_maps_hh.png`. These are
+  this sample barely shows it; it is seen properly in the $E = 1/12$ panel of `figures/01_hh_phase_space/chaos_maps_hh.png`. These are
   the islands Phase 3 tries to predict.
 * Rings that look dashed (in both Toda and HH) are tori whose rotation number is close to rational, not
   yet filled in by $t=1500$; they are not by themselves evidence of island chains.
-* The explanatory text under the panels repeats this guide.
 
 ### Caveats
 * 14 orbits is a picture, not a census: small islands between launch lines are missed. Quantitative
@@ -187,10 +188,10 @@ reproduce exactly what the original figures showed (same calls, same arguments).
 Run: `python scripts/phase1_demo.py [maps] [fraction] [orbits] [--recompute]` (no names = all three
 figures). `--recompute` ignores the caches.
 
-### 3.1 Chaos maps → `figures/chaos_maps_hh.png`
+### 3.1 Chaos maps → `figures/01_hh_phase_space/chaos_maps_hh.png`
 
 **Question.** Where on the section is HH chaotic, and how does that change with energy? This is the
-quantitative version of `sos_compare.png`: every point of the section is classified, so island
+quantitative version of `figures/01_hh_phase_space/sos_compare.png`: every point of the section is classified, so island
 boundaries and areas can be measured.
 
 **Method.**
@@ -251,7 +252,7 @@ boundaries and areas can be measured.
 * The stable triple member that moves along the $y$-axis lies *in* the plane $x=0$, never crosses it
   transversally, and so never appears on this section.
 
-### 3.2 Regular fraction vs energy → `figures/regular_fraction_hh.png`
+### 3.2 Regular fraction vs energy → `figures/01_hh_phase_space/regular_fraction_hh.png`
 
 **Question.** How much of HH phase space is regular, as a function of $E$ — the classic Hénon–Heiles
 (1964) curve — and how much does the answer depend on integration time?
@@ -299,7 +300,7 @@ $1/6$. Dashed blue vertical lines: the five energies of the chaos maps.
 **Caveat.** "Regular" means "not flagged chaotic by time $T$"; the curve converges from above as $T$ grows.
 The project uses $T \ge 2000$ for this reason and quotes the $T$-dependence.
 
-### 3.3 Periodic-orbit shapes → `figures/periodic_orbits_hh.png`
+### 3.3 Periodic-orbit shapes → `figures/01_hh_phase_space/periodic_orbits_hh.png`
 
 **Question.** What do the period-1 orbits look like in configuration space? This connects section
 points (circles and crosses on the maps) to physical orbits and identifies the families.
@@ -332,7 +333,7 @@ orbits and the missing orbits at $E = 1/8$.
 * At $E = 1/8$ the scan finds only the loop orbit ($T = 6.076$, $R = 0.726$); the others exist (see 4)
   but are not found from the coarse seed grid.
 
-## 4. `scripts/periodic_families.py` → `figures/periodic_families_hh.png`, `results/periodic_families_hh.txt`
+## 4. `scripts/periodic_families.py` → `figures/01_hh_phase_space/periodic_families_hh.png`, `results/periodic_families_hh.txt`
 
 ### Question
 How does the stability of each period-1 family change with energy? An island exists around a stable

@@ -19,7 +19,7 @@ This needs angle origins consistent from torus to torus, so every orbit starts o
 symmetry line (theta1 = 0 and a turning point of u at theta2 = 0 or pi/3); V_k are then real.
 
 Chain widths and the layer edge as in chaotic_layer.py, with |V1 + V2| in place of |V1|.
-Writes results/second_order_layer_E*.pkl, results/second_order_layer.txt, figures/second_order_layer.png
+Writes results/second_order_layer_E*.pkl, results/second_order_layer.txt, figures/07_.../second_order_layer[_cal]__{loop,island}.png
 Usage: python scripts/second_order_layer.py [--plot] [--k7] [--cal]   (--k7: k1 <= 7 harmonics, outputs *_k7*;
        --cal: H_ref calibrated on the HH triple orbits, scripts/calibrated_reference.py, outputs *_cal*)
 """
@@ -333,39 +333,56 @@ def main():
 
 
 def plot():
+    """Two figures, one per side of the triple separatrix:
+    second_order_layer[_cal]__loop and second_order_layer[_cal]__island (+ _k7 under --k7)."""
     ps.use()
-    fig, ax = plt.subplots(2, len(ENERGIES), figsize=(5.6 * len(ENERGIES), 9), layout="constrained")
-    for j, E in enumerate(ENERGIES):
-        r = pickle.loads((ROOT / "results" / f"second_order_layer{SUF}_E{E:.4f}.pkl").read_bytes())
-        H = np.load(ROOT / "results" / f"hh_rho_area_E{E:.4f}.npz")["rows"]
-        for i, (kind, code, lab) in enumerate((("circ", 0, "loop side"), ("lib", 1, "inside triple island"))):
-            a = ax[i, j]; R = r[kind]
+    rs = {E: pickle.loads((ROOT / "results" / f"second_order_layer{SUF}_E{E:.4f}.pkl").read_bytes()) for E in ENERGIES}
+    stem = "second_order_layer" + ("_cal" if CAL else "")
+    k7 = "_k7" if cl.K7 else ""
+    ref = r"calibrated $H_\mathrm{ref}$ (3 HH inputs)" if CAL else r"$H_\mathrm{ref}$ (resonant, 2nd order)"
+    for kind, code, part, lab, centre in (("circ", 0, "loop", "loop side of the triple separatrix", "loop orbit"),
+                                          ("lib", 1, "island", "inside the triple-orbit island", "stable triple orbit")):
+        fig, ax = plt.subplots(1, len(ENERGIES), figsize=(5.6 * len(ENERGIES), 5.2), layout="constrained")
+        for j, E in enumerate(ENERGIES):
+            r = rs[E]
+            H = np.load(ROOT / "results" / f"hh_rho_area_E{E:.4f}.npz")["rows"]
+            a = ax[j]; R = r[kind]
             h = H[H[:, 0] == code]
             A_cut = 2 * R["A_sx"] if kind == "lib" else 1.5 * R["A_sx"]
             e_hh, _, _ = hh_edge(h, A_cut)
             hl = h[h[:, 2] < A_cut]
-            a.plot(hl[:, 2], hl[:, 1], ".", color="0.35", ms=3, label="HH regular orbits")
+            a.plot(hl[:, 2], hl[:, 1], ".", color="0.35", ms=3, label="HH regular orbits (numerical)")
             o = np.argsort(R["area"])
-            a.plot(R["area"][o], R["rho"][o], "-", color="#00441b", lw=1.5, label=r"$H_\mathrm{ref}$ tori")
+            a.plot(R["area"][o], R["rho"][o], "-", color="#00441b", lw=1.5, label=ref + " tori")
             for c in R["ch"]:
                 y = c["p"] / c["q"]
                 if c["dA1"] > 2e-4:
                     a.plot([c["A"] - c["dA1"], c["A"] + c["dA1"]], [y + 0.003, y + 0.003], "-", color="C0", lw=2,
                            alpha=0.8, solid_capstyle="butt")
                 if c["dA"] > 2e-4:
+                    bad = c["A"] + c["dA"] > R["A_sx"]          # same test as the report: series not valid
                     a.plot([c["A"] - c["dA"], c["A"] + c["dA"]], [y - 0.003, y - 0.003], "-", color="C3", lw=2,
-                           alpha=0.8, solid_capstyle="butt")
-            a.plot([], [], "-", color="C0", lw=2, label="chain width, 1st order")
-            a.plot([], [], "-", color="C3", lw=2, label="chain width, 2nd order")
+                           alpha=0.18 if bad else 0.8, solid_capstyle="butt")
+            a.plot([], [], "-", color="C0", lw=2, label="p/q chain full width, 1st order about the reference")
+            a.plot([], [], "-", color="C3", lw=2, label="p/q chain full width, 2nd order about the reference")
+            a.plot([], [], "-", color="C3", lw=2, alpha=0.18,
+                   label="2nd order, chain reaches the separatrix (series not valid)")
             if R["rho"].min() < 0.06:
                 for key, col, nm in (("dA1", "C0", "1st"), ("dA", "C3", "2nd")):
                     e, _ = layer_edge(primaries(R["ch"], key), R["A_sx"], 2 / 3)
-                    a.axvline(e, color=col, ls="--", lw=1.2, label=f"predicted edge, {nm} order (2/3 rule)")
-            a.axvline(e_hh, color="k", ls=":", lw=1.2, label="HH last unlocked torus")
-            a.set(xlabel="enclosed section area", ylabel="rotation number", title=f"E = {E:.4f}: {lab}")
-            a.legend(fontsize=7)
-    fig.suptitle("Resonance chains about $H_\\mathrm{ref}$: first vs second order", fontsize=12)
-    fig.savefig(ROOT / "figures" / f"second_order_layer{SUF}.png")
+                    a.axvline(e, color=col, ls="--", lw=1.2, label=f"predicted layer edge, {nm} order (2/3 rule)")
+            a.axvline(R["A_sx"], color="#00441b", ls="-.", lw=0.9, label="separatrix of the reference")
+            a.axvline(e_hh, color="k", ls=":", lw=1.2, label="HH last unlocked regular torus")
+            Elab = "1/12" if abs(E - 1 / 12) < 1e-9 else f"{E:g}"
+            a.set(xlabel="enclosed section area (HH units)", ylabel=f"rotation number ρ about the {centre}",
+                  title=f"HH energy E = {Elab}")
+        h_, l_ = ax[0].get_legend_handles_labels()
+        fig.legend(h_, l_, loc="outside lower center", ncol=4, fontsize=9)
+        what = r"the calibrated $H_\mathrm{ref}$" if CAL else r"$H_\mathrm{ref}$"
+        fig.suptitle(r"Resonance chains and layer edge, 1st vs 2nd order about " + what + ", " + lab
+                     + r"  (section x = 0, p$_x$ > 0)", fontsize=12)
+        fig.savefig(ps.figpath(f"{stem}__{part}{k7}.png"))
+        plt.close(fig)
 
 
 if __name__ == "__main__":

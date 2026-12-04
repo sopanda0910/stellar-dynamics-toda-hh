@@ -26,6 +26,7 @@ Each part of the work has a detailed section document: physics, method and param
 | [sections/better_reference.md](sections/better_reference.md) | **a better integrable starting point**: structurally fitted Toda member, other integrable Toda systems, chaos-onset prediction, second-order resonant theory |
 | [sections/literature.md](sections/literature.md) | prior work, what appears new, what must be cited |
 | [sections/stickiness.md](sections/stickiness.md) | stickiness, Poisson statistics of the chaotic sea, real-space orbits |
+| [sections/method_checks.md](sections/method_checks.md) | **methodology audit**: canonicity of the angle–action variables, the section's cycle class on each side of u = 0, h_k against orbit averages, and perturbation theory tested as an expansion in ε |
 
 `PLAN.md` (project root) is the running lab notebook. It records results in the order they were obtained.
 
@@ -66,7 +67,7 @@ Toda is *integrable*: Hénon found its second integral $I$. Its Taylor series re
   - HH keeps the anisotropy but loses that $r^4/2$, so its rotation numbers reach the 1/5–1/3 resonances, which overlap ([twist](sections/twist.md)).
   - Restoring just 20–40% of Toda's quartic term removes HH's chaos at $E=0.125$.
   - Replacing a quarter of HH's central part by Toda's removes all detectable chaos even at $E=0.15$, where HH is 82% chaotic. Changing only the anisotropic parts of Δ never creates chaos in Toda.
-  - Truncating Toda at order 4 ($\Phi_{HH}+r^4/2$, which is central at both small and large r) gives no chaos at any energy tested, up to $E=1$.
+  - Truncating Toda at order 4 ($\Phi_{HH}+r^4/2$, which is central at both small and large r) gives essentially no chaos at any energy tested up to $E=1$ (a single chaotic pixel out of 7,978, at $E=0.75$).
 
 ---
 
@@ -191,51 +192,47 @@ So a single "distance from Toda" lumps a stabilising part with a destabilising p
 
 ## 4. Figure index
 
-Each figure is explained panel by panel in its section document.
+Figures live in `figures/<folder>/`, one folder per stage of the work and in the order of the reasoning. Each
+folder has a guide in `docs/figures/<folder>.md`. A guide entry gives, for every figure:
+- the exact redraw command;
+- what is computed: numerical orbits or which order of perturbation theory, and which Hamiltonian;
+- whether energies are HH energies E or Toda/member energies;
+- how to read each panel, the key numbers, and the caveats.
 
-| Figure | Made by | Answers | Doc |
-|---|---|---|---|
-| `chaos_maps_hh.png` | `phase1_demo.py` | Where on the HH section is the motion chaotic, at five energies? | phase1 §3.1 |
-| `regular_fraction_hh.png` | `phase1_demo.py` | How does the regular fraction fall with E, and how much does integration time matter? | phase1 §3.2 |
-| `periodic_orbits_hh.png` | `phase1_demo.py` | What do HH's period-1 orbits look like? | phase1 §3.3 |
-| `periodic_families_hh.png` | `periodic_families.py` | How do period, residue and stability of each family change with E? | phase1 §4 |
-| `sos_compare.png` | `sos_compare.py` | Toda vs HH sections side by side | phase1 §2 |
-| `toda_actions.png` | `toda_actions.py` | Actions, frequencies and rotation numbers across Toda's torus family | toda_phase3 §3 |
-| `resonances_kOmega.png` | `resonances.py` | Where are the first-order resonances, and how strong are they? | toda_phase3 §3 |
-| `islands_compare.png` | `islands_compare.py` | HH triple-orbit island vs pendulum (maximum width) | toda_phase3 §3 |
-| `islands_phase.png` | `islands_phase.py` | The same with the resonance phase included | toda_phase3 §3 |
-| `phase3_summary.png` | `phase3_summary.py` | Island width and loop rotation number vs E: theory against HH | toda_phase3 §3 |
-| `compare_integrals_fraction.png` | `compare_integrals.py` | Which approximate integral is best conserved, vs E? | head_to_head §2 |
-| `compare_integrals_maps.png` | `compare_integrals.py` | Where on the section each integral works or fails | head_to_head §2 |
-| `compare_integrals_sections.png` | `compare_integrals.py` | Level curves of $G_8$ and $J_1'$ over HH's section | head_to_head §2 |
-| `stability_compare.png` | `stability_compare.py` | Residues, X point, island width, periods: oscillator orders vs Toda vs HH | head_to_head §3 |
-| `loop_chains.png` | `loop_chains.py` | Rotation number about the loop orbit and its island chains | head_to_head §4 |
-| `toda_to_hh_maps.png` | `toda_to_hh.py` | Chaos maps along the mixing and truncation paths | toda_to_hh §4.1 |
-| `toda_to_hh_scaling.png` | `toda_to_hh.py` | Chaotic fraction, Lyapunov exponent, stickiness along both paths | toda_to_hh §4.2 |
-| `toda_to_hh_order.png` | `truncation_onset.py` | How many Toda terms suppress chaos; is chaos set by the distance from Toda? | toda_to_hh §4.3 |
-| `harmonic_channels.png`, `harmonic_channels_maps.png` | `harmonic_channels.py` | Which angular part of Δ makes HH chaotic? | harmonics |
-| `twist_test.png` | `twist_test.py` | Is chaos set by the span of rotation numbers, or by the size of the anisotropy? | twist §3 |
-| `second_order.png` | `second_order.py` | Does a twist-corrected integrable reference ($H_T+h_0+\bar H_2$) predict HH's frequencies and stability better? | twist §4 |
-| `reference_comparison.png` | `reference_comparison.py` | Which integrable starting point predicts HH best (loop rotation, triple residues and period, chain width)? | better_reference §4 |
-| `chirikov_overlap.png` | `chirikov_overlap.py` | Does each starting point predict the energy at which HH becomes chaotic? | better_reference §5 |
-| `stickiness.png`, `sticky_zones.png` | `stickiness.py` | Trapping-time statistics; where traps happen | stickiness §3 |
-| `sticky_attribution.png` | `sticky_attribution.py` | Which islands cause the E = 0.163 rise? | stickiness §4 |
-| `poisson_summary.png`, `poisson_maps.png` | `poisson_counts.py` | Are the sea's section counts Poisson? Where not? | stickiness §5 |
-| `orbit_gallery_E*.png` | `orbit_gallery.py` | Regular, sticky and chaotic orbits in real space | stickiness §6 |
+The conventions are in [figures/STYLE.md](figures/STYLE.md). The overview is
+[figures/README.md](figures/README.md).
+
+| Folder | Guide | Question |
+|---|---|---|
+| `01_hh_phase_space` | [01](figures/01_hh_phase_space.md) | What does HH's phase space look like: chaos maps, regular fraction, periodic orbits, Toda vs HH sections? |
+| `02_toda_tori` | [02](figures/02_toda_tori.md) | Toda's exact tori: actions, frequencies, angles, and the checks of the note `toda.pdf` |
+| `03_first_order_toda` | [03](figures/03_first_order_toda.md) | First-order perturbation theory about Toda: resonances, the triple-orbit island as a pendulum |
+| `04_toda_vs_oscillator` | [04](figures/04_toda_vs_oscillator.md) | Toda-based theory vs the oscillator normal form: integrals, residues, loop chains |
+| `05_origin_of_chaos` | [05](figures/05_origin_of_chaos.md) | Where HH's chaos comes from: paths from Toda to HH, angular harmonics, twist |
+| `06_structural_member` | [06](figures/06_structural_member.md) | The fitted member κΦ_T(a x) as reference: predictions, chaos onset, second order |
+| `07_resonant_reference_and_layer` | [07](figures/07_resonant_reference_and_layer.md) | The integrable resonant reference H_ref and the chaotic layer from perturbation theory about it |
+| `08_stickiness` | [08](figures/08_stickiness.md) | Stickiness, Poisson statistics of the sea, real-space orbits |
+| `09_method_checks` | [09](figures/09_method_checks.md) | The methodology audit: ε-scaling of the theory, the section's cycle class |
+| `archive_k1le3` | — | Superseded k₁ ≤ 3 versions of the `--k7` figures, kept for comparison only |
 
 Interactive viewers:
 - `explorer/index.html` (`export_explorer.py`): click on the section, see the orbit in real space.
-- `explorer3d/index.html` (`orbits3d.py`): trapped and resonance-hopping orbits in 3D. Its orbits are classified by island chain and NAFF frequency ratio.
+- `explorer3d/index.html` (`orbits3d.py`): trapped and resonance-hopping orbits in 3D. Its orbits are classified
+  by island chain and NAFF frequency ratio.
 
-**Conventions used in every figure** (`todahh/plotstyle.py`):
-- Energy is always coloured on the same viridis scale (dark = low E), with a colourbar.
-- Section maps show log₁₀ SALI on the magma scale: dark = chaotic, light = regular. The −8 chaos threshold is marked on the colourbar.
-- Section axes are $y$ and $p_y$ on $x=0,\ p_x>0$.
+**Conventions used in every figure** (`todahh/plotstyle.py`, [figures/STYLE.md](figures/STYLE.md)):
+- **Energy.** Always coloured on the same viridis scale (dark = low E), with a colour bar.
+- **Section maps.** They show log₁₀ SALI on the magma scale: dark = chaotic, light = regular. The −8 chaos
+  threshold is marked on the colour bar.
+- **Section axes.** y and p_y on x = 0, p_x > 0.
+- **Saving.** Scripts save via `ps.figpath(name)`. The folder of every figure is set in one table
+  (`FOLDERS` in `todahh/plotstyle.py`). A figure split into several files is named `<name>__<part>.png`.
 
 ---
 
 ## 5. Reproducing
 
+- **`--k7`.** Every perturbation-theory script accepts `--k7`: harmonics k₁ ≤ 7 instead of 3, outputs suffixed `_k7`. Use it. With k₁ ≤ 3 the second-order average misses an ε² term (`sections/method_checks.md` §6; the comparison is in `sections/better_reference.md` §9).
 - **Interpreter.** Use `.venv/Scripts/python` (numpy, scipy, matplotlib, pytest). The system Python's newer SciPy changes `RectBivariateSpline.ev` and breaks `resonances.py`.
 - **Tests.** `.venv/Scripts/python -m pytest tests` (25 tests, ~3 min).
 - **Caches.** All expensive results are cached in `results/`.
@@ -258,6 +255,8 @@ Interactive viewers:
 | `harmonic_channels.py` | `--plot` | ~3 h (14 processes) |
 | `twist_test.py` | `--plot` | ~3 min (14 processes; needs the cached chaos maps) |
 | `second_order.py` | (always recomputes) | ~2 min (needs `results/resonance_rows.pkl`) |
+| `method_checks.py` | `plot` (figures of folder 09, seconds) | seconds to ~1 min each; `eps` ~10–20 min (measurements cached) |
+| `rows_k7.py` | (data only) | ~1 min (14 processes): adds k₁ ≤ 7 harmonics to the stored structural, dense and plain-Toda tori |
 | `stickiness.py`, `poisson_counts.py`, `sticky_attribution.py` | default (< 1 min) | needs `make_data.py E` (~13 min per E) |
 | `orbit_gallery.py` | default | `--recompute` (~1 min per E) |
 
@@ -291,8 +290,9 @@ Interactive viewers:
 ## 7. Limitations to keep in mind
 
 - **Finite-time classification.** "Chaotic" means SALI < 10⁻⁸ by t = 3000 on a 100²–120² grid. Sticky orbits and thin layers are undercounted, and single-pixel differences (~10⁻⁴) are noise.
-- **Toda theory taken to first order, plus a second-order frequency correction only.** The second-order average $\bar H_2$ halves the frequency errors (loop rotation number, rotation profile, chain location). The second-order *resonant* terms (the correction to $h_{(0,3)}$ that sets the triple-orbit stability) have not been computed.
+- **Toda theory taken to first order, plus a second-order frequency correction only.** The second-order average $\bar H_2$ halves the frequency errors (loop rotation number, rotation profile, chain location). The second-order resonant correction $C_{(0,3)}$ is now computed (`second_order_full.py`) and passes the ε-scaling test on the island side; the loop-side second-order average needs the k₁ ≤ 7 harmonics (`sections/method_checks.md` §6).
+- **Torus grids.** Lattice-basis continuation can jump at u < 0. Four row files had such nodes, and they were repaired from the mirror symmetry. Run `fix_mirror_rows.py --scan` after building any new grid.
 - **The oscillator series is asymptotic.** N = 10 is worse than N = 8 above E ≈ 0.12 for some quantities, so "best oscillator order" depends on E and on the quantity.
 - **Stickiness statistics** rest on 16 long orbits per energy (±0.02 on fractions).
 - **The last point of the stable-triple family** (E = 0.1657) may have jumped to another branch; it is unverified.
-- **Untested code.** `gustavson.py`, `grid.py`, `sea.py` and `TodaTorus.fourier` have no unit tests. They are checked indirectly through results (see library §13).
+- **Untested code.** `gustavson.py`, `grid.py` and `sea.py` have no unit tests. They are checked indirectly through results (see library §13). `TodaTorus.fourier` is now checked against orbit time averages (`method_checks.py fourier`, agreement 2e-7).

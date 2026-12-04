@@ -18,7 +18,7 @@ Families (numbering fixed by the seeding order; same in the results table):
 Usage
   python scripts/periodic_families.py            plot from results/periodic_families_hh.txt
   python scripts/periodic_families.py --compute  recompute the table (~10-20 min), then plot
-Writes figures/periodic_families_hh.png and results/periodic_families_hh.txt
+Writes figures/01_hh_phase_space/periodic_families_hh.png and results/periodic_families_hh.txt
 """
 import sys
 from pathlib import Path
@@ -104,7 +104,7 @@ def plot():
                arrowprops=dict(arrowstyle="->", color="darkgreen"))
     a.set_ylim(-1.45, 1.6)
     a.set_ylabel("Greene residue R = (2 − Tr M)/4\n(M = 2×2 monodromy of the section map)")
-    a.set_title("Stability of each period-1 family")
+    a.set_title("Stability: Greene residue of each period-1 family")
     a.legend(loc="lower left", fontsize=8.5)
 
     b = ax[1]
@@ -115,11 +115,11 @@ def plot():
                xy=(0.1636, 10.08), xytext=(0.105, 9.6), fontsize=8.5, color="darkgreen",
                arrowprops=dict(arrowstyle="->", color="darkgreen"))
     b.set_ylabel("period T (time for one return to the section)")
-    b.set_title("Period of each family")
+    b.set_title("Period of each period-1 family")
     b.legend(loc="upper left", fontsize=8.5)
     for a_ in ax:
         a_.axvline(1 / 6, color="k", lw=0.9, ls=":")
-        a_.set_xlabel("energy E")
+        a_.set_xlabel("HH energy E")
         a_.set_xlim(0.015, 0.1715)
         a_.axvline(E0, color="0.6", lw=0.6)
     ax[0].text(1 / 6 + 0.0008, 0.3, "escape E = 1/6", rotation=90, ha="left", va="center",
@@ -128,10 +128,10 @@ def plot():
                fontsize=8)
     ax[1].text(E0 + 0.001, 10.9, "seeded at E = 1/12,\ncontinued both ways", fontsize=8,
                va="top", color="0.4")
-    fig.suptitle("Hénon–Heiles period-1 orbits: at what energies does each family lose "
-                 "(or regain) stability?", fontsize=12)
+    fig.suptitle("HH periodic orbits (numerical, continued in E): at what HH energies does each "
+                 "period-1 family lose (or regain) stability?", fontsize=12)
     fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "periodic_families_hh.png", dpi=130)
+    fig.savefig(ps.figpath("periodic_families_hh.png"), dpi=130)
     plt.close(fig)
 
 

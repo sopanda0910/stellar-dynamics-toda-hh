@@ -6,13 +6,14 @@ import sys, pickle
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from resonances import load_rows_file, SUF7  # noqa: E402
 import numpy as np
 from second_order_resonant import correction, FIT, ENERGIES, rows_of
 
 fam = np.loadtxt(ROOT / "results" / "periodic_families_hh.txt")
 f = lambda k, c, E: float(np.interp(E, fam[fam[:, 0] == k][:, 1], fam[fam[:, 0] == k][:, c]))
-refs = {"Toda": (pickle.loads((ROOT / "results" / "resonance_rows.pkl").read_bytes()), False),
-        "structural": (pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes()), True)}
+refs = {"Toda": (load_rows_file("resonance_rows.pkl"), False),
+        "structural": (load_rows_file("structural_rows.pkl"), True)}
 phi = 0.1234 + np.linspace(0, 2 * np.pi, 20001)
 out = []
 for E in ENERGIES:
@@ -39,5 +40,5 @@ for E in ENERGIES:
             msg += f"\n   {name:10s} {lab}: |h06|/|h03|={abs(H6) / abs(H3):.4f}  R_s={rs_:.4f} R_u={ru_:.4f} (ratio {rs_ / -ru_:.2f})"
     print(msg, flush=True)
     out.append(line)
-np.savetxt(ROOT / "results" / "second_order_two_harmonic.txt", np.array(out), fmt="%.6g",
+np.savetxt(ROOT / "results" / f"second_order_two_harmonic{SUF7}.txt", np.array(out), fmt="%.6g",
            header="E Rs_HH Ru_HH h6/h3_toda Rs2_toda Ru2_toda h6/h3_struct Rs2_struct Ru2_struct  (2nd-order resonant, (0,3)+(0,6) pendulum)")

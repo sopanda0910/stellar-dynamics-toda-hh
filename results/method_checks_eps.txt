@@ -1,0 +1,20 @@
+== eps
+E = 0.105 (member energy 0.21110, a = 1.2066, kappa = 0.4974);  errors = predicted - measured rho
+eps=1.000: loop centre (+0.3394) island centre (-0.0000,+0.3249); 113 loop / 67 island tori
+    order 1 loop: separatrix area 0.4177;  rho error over 10-80% of it: median -4.23e-03  median|.| 4.23e-03  (n=68)
+    order 1 isl : separatrix area 0.1079;  rho error over 10-80% of it: median -2.03e-02  median|.| 2.03e-02  (n=32)
+    order 2 loop: separatrix area 0.4186;  rho error over 10-80% of it: median -2.63e-03  median|.| 2.65e-03  (n=68)
+    order 2 isl : separatrix area 0.1107;  rho error over 10-80% of it: median -9.59e-03  median|.| 9.59e-03  (n=32)
+eps=0.500: loop centre (+0.3408) island centre (-0.0000,+0.3249); 135 loop / 65 island tori
+    order 1 loop: separatrix area 0.4708;  rho error over 10-80% of it: median -1.15e-03  median|.| 1.20e-03  (n=70)
+    order 1 isl : separatrix area 0.0871;  rho error over 10-80% of it: median -4.35e-03  median|.| 4.35e-03  (n=27)
+    order 2 loop: separatrix area 0.4585;  rho error over 10-80% of it: median -6.10e-04  median|.| 6.16e-04  (n=71)
+    order 2 isl : separatrix area 0.0887;  rho error over 10-80% of it: median -8.73e-04  median|.| 8.73e-04  (n=27)
+eps=0.250: loop centre (+0.3409) island centre (-0.0000,+0.3249); 146 loop / 49 island tori
+    order 1 loop: separatrix area 0.5096;  rho error over 10-80% of it: median -2.57e-04  median|.| 2.80e-04  (n=73)
+    order 1 isl : separatrix area 0.0665;  rho error over 10-80% of it: median -1.26e-03  median|.| 1.26e-03  (n=22)
+    order 2 loop: separatrix area 0.4965;  rho error over 10-80% of it: median -1.24e-04  median|.| 1.28e-04  (n=72)
+    order 2 isl : separatrix area 0.0670;  rho error over 10-80% of it: median -1.04e-04  median|.| 1.48e-04  (n=22)
+eps=0.125: loop centre (+0.3409) island centre (-0.0000,+0.3249); 153 loop / 38 island tori
+    order 1 loop: separatrix area 0.2419;  rho error over 10-80% of it: median -1.09e-04  median|.| 1.12e-04  (n=52)
+    order 2 loop: separatrix area 0.2434;  rho error over 10-80% of it: median -4.20e-05  median|.| 4.62e-05  (n=52)

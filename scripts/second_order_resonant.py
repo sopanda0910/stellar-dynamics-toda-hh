@@ -26,7 +26,7 @@ from scipy.interpolate import RectBivariateSpline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import ENERGIES, U, K1_MAX, K2_MAX  # noqa: E402
+from resonances import ENERGIES, U, K1_MAX, K2_MAX, load_rows_file, SUF7# noqa: E402
 from second_order import Grid2, rows_of  # noqa: E402
 
 FIT = {round(r[0], 5): r for r in np.loadtxt(ROOT / "results" / "toda_family_fit.txt")}
@@ -94,8 +94,8 @@ def main():
     f = lambda k, c, E: float(np.interp(E, fam[fam[:, 0] == k][:, 1], fam[fam[:, 0] == k][:, c]))
     S = np.loadtxt(ROOT / "results" / "stability_compare.txt")
     s10 = S[S[:, 0] == 10]
-    refs = {"Toda": (pickle.loads((ROOT / "results" / "resonance_rows.pkl").read_bytes()), False),
-            "structural": (pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes()), True)}
+    refs = {"Toda": (load_rows_file("resonance_rows.pkl"), False),
+            "structural": (load_rows_file("structural_rows.pkl"), True)}
     rows = []
     for E in ENERGIES:
         Rs_hh, Ru_hh = f(2, 5, E), f(1, 5, E)
@@ -117,7 +117,7 @@ def main():
                      p["1st"][0], p["2nd"][0], p["1st"][1], p["2nd"][1], p["2nd"][2] / p["1st"][2]]
         print("\n".join(msg), flush=True)
         rows.append(line)
-    np.savetxt(ROOT / "results" / "second_order_resonant.txt", np.array(rows), fmt="%.6g",
+    np.savetxt(ROOT / "results" / f"second_order_resonant{SUF7}.txt", np.array(rows), fmt="%.6g",
                header="E Rs_HH Ru_HH Rs_N10 Ru_N10 " + " ".join(
                    f"{q}_{n}" for n in ("toda", "struct") for q in
                    ("C_over_h", "hratio", "Gratio", "Rs1", "Rs2", "Ru1", "Ru2", "width_ratio")))

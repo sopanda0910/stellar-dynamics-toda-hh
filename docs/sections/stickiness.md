@@ -1,5 +1,7 @@
 # Stickiness, Poisson counts and real-space orbits
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/08_stickiness.md](../figures/08_stickiness.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 This section covers the part of the project that studies the **chaotic sea** of Hénon–Heiles (HH) rather than its regular islands. It answers three questions from the plan (`PLAN.md`, "Your list", items 4 and 6, plus the user's stickiness hypothesis):
 
 1. **Stickiness.** Do chaotic orbits get stuck near islands, for how long, and does this fall as the energy rises and the sea grows? (`scripts/stickiness.py`, follow-up `scripts/sticky_attribution.py`)
@@ -11,9 +13,9 @@ All three read the same data, produced once per energy by `scripts/make_data.py`
 | Script | Reads | Writes | Runtime (one core) |
 |---|---|---|---|
 | `make_data.py E` | — (computes) | `results/chaosmap_hh_E*_n120_T3000.npz`, `results/longorbits_hh_E*.npz` | ~5 min map + ~8 min orbits, per E |
-| `stickiness.py` | the two files above | `results/stickiness.txt`, `figures/stickiness.png`, `figures/sticky_zones.png` | ~25 s |
-| `poisson_counts.py` | same | `results/poisson_summary.txt`, `figures/poisson_maps.png`, `figures/poisson_summary.png` | ~35 s |
-| `sticky_attribution.py` | same + `results/periodic_families_hh.txt` | `results/sticky_attribution.txt`, `figures/sticky_attribution.png` | ~15 s |
+| `stickiness.py` | the two files above | `results/stickiness.txt`, `figures/08_stickiness/stickiness__{lyapunov,trapping}.png`, `figures/08_stickiness/sticky_zones.png` | ~25 s |
+| `poisson_counts.py` | same | `results/poisson_summary.txt`, `figures/08_stickiness/poisson_maps.png`, `figures/08_stickiness/poisson_summary.png` | ~35 s |
+| `sticky_attribution.py` | same + `results/periodic_families_hh.txt` | `results/sticky_attribution.txt`, `figures/08_stickiness/sticky_attribution.png` | ~15 s |
 | `orbit_gallery.py [E…]` | `explorer/maps.json`, chaos map, long-orbit file | `results/orbit_gallery_E*.npz` (cache), `figures/orbit_gallery_E*.png` | ~1 min per E first time, ~10 s from cache |
 | `export_explorer.py` | chaos maps, long orbits | `explorer/maps.json` | ~1 min |
 
@@ -46,7 +48,7 @@ Islands carry islands around themselves, without end, and each level adds its ow
 
 ### 1.3 Lyapunov time as the natural clock
 
-The Lyapunov exponent $\lambda$ of the sea sets how fast nearby orbits separate, so $1/\lambda$ is the natural unit of time for "how long before an orbit forgets where it was". $\lambda$ grows about ×4 across our energy range (0.028 → 0.119). A trapping time measured in raw time units therefore mixes two effects: real changes in stickiness, and the clock simply running faster. Panel (d) of `stickiness.png` removes the second effect by measuring time in units of $1/\lambda$.
+The Lyapunov exponent $\lambda$ of the sea sets how fast nearby orbits separate, so $1/\lambda$ is the natural unit of time for "how long before an orbit forgets where it was". $\lambda$ grows about ×4 across our energy range (0.028 → 0.119). A trapping time measured in raw time units therefore mixes two effects: real changes in stickiness, and the clock simply running faster. Panel (d) of `figures/08_stickiness/stickiness__{lyapunov,trapping}.png` removes the second effect by measuring time in units of $1/\lambda$.
 
 ### 1.4 Why counts should be Poisson (the null hypothesis of item 4)
 
@@ -108,9 +110,9 @@ Two things break this, and the analysis has to separate them:
 
 ### 3.2 Code
 
-`analyse(E)` computes everything for one energy and returns a dict: the row above, τ list, geometry, core, the section points of long traps, and the sorted $\lambda t_\text{chaos}$. `plot_summary(res, R)` draws `stickiness.png` and `plot_zones(res)` draws `sticky_zones.png`. Neither does any computation. `excursions`, `TAU_LONG`, `CORE_Q` and `ENERGIES` are imported by `sticky_attribution.py` and `export_explorer.py`, so changing them changes those outputs too. Run: `python scripts/stickiness.py`.
+`analyse(E)` computes everything for one energy and returns a dict: the row above, τ list, geometry, core, the section points of long traps, and the sorted $\lambda t_\text{chaos}$. `plot_summary(res, R)` draws `figures/08_stickiness/stickiness__{lyapunov,trapping}.png` and `plot_zones(res)` draws `figures/08_stickiness/sticky_zones.png`. Neither does any computation. `excursions`, `TAU_LONG`, `CORE_Q` and `ENERGIES` are imported by `sticky_attribution.py` and `export_explorer.py`, so changing them changes those outputs too. Run: `python scripts/stickiness.py`.
 
-### 3.3 Figure `figures/stickiness.png`: how to read it
+### 3.3 Figure `figures/08_stickiness/stickiness__{lyapunov,trapping}.png`: how to read it
 
 Suptitle question: *does stickiness fall as E increases and the chaotic sea grows?* Line colours encode energy, using the project-wide energy colour scale (`todahh/plotstyle.py`, colour bars beside (a) and (d)). The legends give the exact values.
 
@@ -119,7 +121,7 @@ Suptitle question: *does stickiness fall as E increases and the chaotic sea grow
 - **(c) Lyapunov exponent of the sea** against E, each point labelled with the Lyapunov time 1/λ. λ grows 0.028 → 0.119, so 1/λ shrinks 36 → 8 time units.
 - **(d) Chaos-detection survival in Lyapunov times.** x: $\lambda t_\text{chaos}$. y: fraction of sea initial conditions not yet flagged chaotic (SALI still > 10⁻⁸). The dotted line at 40 marks where the orange curve in (b) is read off. *Read:* the bulk is detected after 10–30 Lyapunov times at every E, but a tail of slow, sticky initial conditions survives much longer. The tail at 40 Lyapunov times is fattest at E = 0.115 and thinnest at 0.155. The curves end at the map's $t=3000$, which is a larger number of Lyapunov times at higher E.
 
-### 3.4 Figure `figures/sticky_zones.png`: how to read it
+### 3.4 Figure `figures/08_stickiness/sticky_zones.png`: how to read it
 
 Question: *where do chaotic orbits stick?* One panel per energy, axes $y$ and $p_y$ on the section.
 - Grey: islands (pixels not in the main sea). White: the sea. Blue contour: boundary of the core. Thin dark-grey line: edge of the energy-allowed region.
@@ -151,7 +153,7 @@ Mean τ is 25–33 (18 at E = 0.105) and median τ 14–17 at every E: most excu
 
 ## 4. Which islands cause it? `scripts/sticky_attribution.py`
 
-**Question.** Why do the stickiness measures rise again at E = 0.163? The first hypothesis was that the stable-triple family's stability changes near E ≈ 0.153–0.166 (`figures/periodic_families_hh.png`) create new sticky islands around the triple orbit. The test below rejects it.
+**Question.** Why do the stickiness measures rise again at E = 0.163? The first hypothesis was that the stable-triple family's stability changes near E ≈ 0.153–0.166 (`figures/01_hh_phase_space/periodic_families_hh.png`) create new sticky islands around the triple orbit. The test below rejects it.
 
 **Method.** The script uses the same core and long traps (τ > 300) as `stickiness.py`. Each long trap already carries the label of the island it was most often nearest to. `classify_islands` then assigns every island to the periodic orbit it belongs to. The orbit points come from `results/periodic_families_hh.txt`, interpolated to E.
 - **loop**: the island containing the loop orbit's section point $(y_\text{loop}, 0)$, with $y_\text{loop} > 0$ (family 0).
@@ -169,7 +171,7 @@ Mean τ is 25–33 (18 at E = 0.105) and median τ 14–17 at every E: most excu
 
 It reports, per class, the fraction of total orbit time in long traps and the fraction of section area covered. `analyse(E, fam)` computes, `plot(res, R)` draws. Run: `python scripts/sticky_attribution.py` (~30 s).
 
-### Figure `figures/sticky_attribution.png`: how to read it
+### Figure `figures/08_stickiness/sticky_attribution.png`: how to read it
 
 - **Five section panels** (E = 0.125 … 0.163; axes y, $p_y$).
   - Island pixels are coloured by class: dark blue loop, light blue (cyan) partner loop / crescent, red stable triple, green other. Light grey is the main sea.
@@ -210,16 +212,16 @@ All three tests use the 16 long orbits and the pixel grid of the 120 × 120 chao
 
 ### 5.2 Code
 
-`analyse(E)` → dict with `Ds` (D per m), the m = 16 counts, `Dc` map, and the distance profile (median $D_c$ in 2-pixel distance bins). `plot_maps(res)` draws `poisson_maps.png` and `plot_summary(res)` draws `poisson_summary.png`. Run: `python scripts/poisson_counts.py`.
+`analyse(E)` → dict with `Ds` (D per m), the m = 16 counts, `Dc` map, and the distance profile (median $D_c$ in 2-pixel distance bins). `plot_maps(res)` draws `figures/08_stickiness/poisson_maps.png` and `plot_summary(res)` draws `figures/08_stickiness/poisson_summary.png`. Run: `python scripts/poisson_counts.py`.
 
-### 5.3 Figure `figures/poisson_summary.png`: how to read it
+### 5.3 Figure `figures/08_stickiness/poisson_summary.png`: how to read it
 
 Suptitle question: *do section crossings fill the sea like a Poisson process (uniform and independent)?*
 - **(a)** x: thinning m (log). y: global dispersion D (log). Black line: D = 1 (Poisson). Colour and marker per energy (colour bar at the right, legend). *Read:* at m = 1, D = 1.6–4.3. Successive crossings are correlated, as expected. D falls with m and reaches 1.0–1.15 by m ≈ 32–64 for every E ≥ 0.115. E = 0.105 (17 cells) behaves erratically and is not interpretable (annotated).
 - **(b)** Histogram (grey) of the number n of crossings per interior cell at E = 0.125, m = 16 (208 cells), with the Poisson pmf of the same mean (42.3, red). *Read:* the shape and width are close to Poisson. D = 1.33 is about 3σ above 1, so a little residual correlation or non-uniformity remains at m = 16. D = 1.01 at m = 32.
 - **(c)** x: distance from cell to nearest island (units of y; pixel distance × pixel width in y). y: median local dispersion $D_c$ (log). Black line: Poisson. *Read:* $D_c$ is largest within ~0.03 of islands, up to ~30 at E = 0.163, and falls to ≈ 1.0–1.6 farther out.
 
-### 5.4 Figure `figures/poisson_maps.png`: how to read it
+### 5.4 Figure `figures/08_stickiness/poisson_maps.png`: how to read it
 
 Question: *where is the sea not Poisson?* One panel per E, axes y and $p_y$.
 - Cell colour: $D_c$ on a diverging log scale centred on $D_c = 1$ (pale yellow = Poisson). Red is over-dispersed, up to 30. Blue is under-dispersed, down to 0.3. See the colour bar in the last panel.
@@ -244,7 +246,7 @@ Question: *where is the sea not Poisson?* One panel per E, axes y and $p_y$.
 **Conclusions.**
 - Once thinned, the bulk of the sea is consistent with Poisson for E ≥ 0.115. The sea is ergodic and well mixed, and the invariant density on the section is uniform.
 - D(m = 1) falls with E (4.3 → 1.7 from 0.115 to 0.155): successive crossings decorrelate faster as λ grows. It rises again at 0.163 (3.6), the same energy where stickiness rises.
-- The non-Poisson part of the sea sits exactly at island edges: $D_c$ near islands is 1.4–18 against 1.1–1.5 far away (2.8 at E = 0.115, where even "far" cells are close to an island). This is the sticky layer seen independently in `sticky_zones.png`.
+- The non-Poisson part of the sea sits exactly at island edges: $D_c$ near islands is 1.4–18 against 1.1–1.5 far away (2.8 at E = 0.115, where even "far" cells are close to an island). This is the sticky layer seen independently in `figures/08_stickiness/sticky_zones.png`.
 
 ---
 
@@ -261,7 +263,7 @@ For each energy the explorer exporter picks example launch points ("presets") fr
 
 **Explorer** (`explorer/index.html`, a single self-contained page, published as a private artifact). Click a point on the section map, or a preset, and it integrates the HH orbit live in JavaScript with the same Yoshida-4 scheme and a tangent vector. It shows three linked views: the section, with the crossings accumulating over the SALI map; the $(x,y)$ trajectory; and a strip chart of the local (windowed) Lyapunov exponent. The strip chart shows sticky episodes directly: the local exponent drops toward 0 while the orbit is stuck. The explorer's numbers are for illustration and are not used in any result.
 
-### 6.2 Gallery figure `figures/orbit_gallery_E0.125.png`, `…_E0.155.png`: how to read it
+### 6.2 Gallery figure `figures/08_stickiness/orbit_gallery_E0.125__{chaotic,regular}.png`, `…_E0.155.png`: how to read it
 
 `compute(m)` integrates each preset with DOP853 (rtol 10⁻¹¹): t ≤ 600 sampled densely for the trace, and t ≤ 6000 for section crossings. The result is cached in `results/orbit_gallery_E*.npz`. `plot(m)` draws from the cache. Run `python scripts/orbit_gallery.py [E …]`; add `--recompute` to re-integrate.
 
@@ -293,4 +295,4 @@ For each energy the explorer exporter picks example launch points ("presets") fr
 1. **Attribution at E = 0.163 (resolved).** The first version of `sticky_attribution.py` classed islands only by containment of the loop point, so after the loop orbit's period doubling all sticky time fell into "other" and the crescent was never separated. The classifier now follows period-2 chains and uses time reversal for the partner loop (section 4); its numbers agree with those previously quoted in `PLAN.md`.
 2. *(merged into 1.)*
 3. **Poisson far-from-island dispersion.** `PLAN.md` says "≈ 1.1–1.5 far from islands". That holds for E ≥ 0.125, but at E = 0.115 the "far" median is 2.78 (`poisson_summary.txt`).
-4. **Old colour scale of `poisson_maps.png`.** The previous version plotted $\log_{10}D_c$ on `RdBu_r` from −0.5 to 1.5. The white centre of that scale was $D_c \approx 3.2$, not 1, although the colour-bar label said "0 = Poisson". The new figure centres the diverging scale on $D_c = 1$. The data are unchanged.
+4. **Old colour scale of `figures/08_stickiness/poisson_maps.png`.** The previous version plotted $\log_{10}D_c$ on `RdBu_r` from −0.5 to 1.5. The white centre of that scale was $D_c \approx 3.2$, not 1, although the colour-bar label said "0 = Poisson". The new figure centres the diverging scale on $D_c = 1$. The data are unchanged.

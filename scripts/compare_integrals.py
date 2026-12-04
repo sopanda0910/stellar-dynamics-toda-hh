@@ -30,8 +30,8 @@ Usage
   python scripts/compare_integrals.py --plot    # re-plot from saved results (~1 min)
 
 Writes results/compare_integrals.txt, results/compare_integrals_data.npz,
-figures/compare_integrals_fraction.png, figures/compare_integrals_maps.png,
-figures/compare_integrals_sections.png
+figures/04_toda_vs_oscillator/compare_integrals_fraction.png, figures/04_toda_vs_oscillator/compare_integrals_maps__{E0.083,E0.105,E0.125,E0.145,E0.163}.png,
+figures/04_toda_vs_oscillator/compare_integrals_sections.png
 """
 import sys
 from pathlib import Path
@@ -166,15 +166,20 @@ def compute():
 
 
 # ------------------------------------------------------------- plotting
-LABEL = {f"Gustavson order {N}": f"oscillator normal form, order N={N}" for N in GUST_ORDERS}
-LABEL.update({"Toda, 0th order: J1": "Toda zeroth order J₁",
-              "Toda, 1st order: J1'": "Toda first order J₁′",
-              "Hénon's I (raw)": "Hénon's Toda integral I (raw)",
-              "structural Toda member, 1st order: J1'": "structural Toda member, first order J₁′"})
-SHORT = {f"Gustavson order {N}": f"oscillator N={N}" for N in GUST_ORDERS}
-SHORT.update({"Toda, 0th order: J1": "Toda 0th order J₁", "Toda, 1st order: J1'": "Toda 1st order J₁′",
-              "Hénon's I (raw)": "Hénon's I",
-              "structural Toda member, 1st order: J1'": "structural Toda J₁′"})
+LABEL = {f"Gustavson order {N}": f"oscillator normal form, N = {N}" for N in GUST_ORDERS}
+LABEL.update({"Toda, 0th order: J1": "0th order (plain Toda): J₁",
+              "Toda, 1st order: J1'": "1st-order PT (plain Toda): J₁′",
+              "Hénon's I (raw)": "Hénon's Toda integral I (0th order)",
+              "structural Toda member, 1st order: J1'": "1st-order PT (structural member): J₁′"})
+SHORT = {f"Gustavson order {N}": f"oscillator normal form, N = {N}" for N in GUST_ORDERS}
+SHORT.update({"Toda, 0th order: J1": "0th order (plain Toda): J₁",
+              "Toda, 1st order: J1'": "1st-order PT (plain Toda): J₁′",
+              "Hénon's I (raw)": "Hénon's I (0th order Toda)",
+              "structural Toda member, 1st order: J1'": "1st-order PT (struct. member): J₁′"})
+# panel order of the maps: oscillator orders on the top row, Toda-based integrals on the bottom row
+MAP_ORDER = [f"Gustavson order {N}" for N in GUST_ORDERS] + \
+            ["Toda, 0th order: J1", "Hénon's I (raw)", "Toda, 1st order: J1'",
+             "structural Toda member, 1st order: J1'"]
 
 
 def style(nm):
@@ -203,7 +208,7 @@ def read_rows():
 
 
 def plot_fraction(rows):
-    fig, axs = plt.subplots(2, 2, figsize=(12, 9.2))
+    fig, axs = plt.subplots(2, 2, figsize=(12, 9.4))
     ax = axs.ravel()
     for nm in NAMES:
         rr = [r for r in rows if r[1] == nm]
@@ -213,82 +218,75 @@ def plot_fraction(rows):
             ax[1 + c].plot(E, [r[3 + c] for r in rr], ms=5, **style(nm))
     a = ax[0]
     a.set_yscale("log")
-    a.set(xlabel="energy E", ylabel="median spread of the integral along an orbit\n÷ spread between tori",
-          title="(a) typical conservation error on regular orbits")
-    a.text(0.98, 0.03, "lower = better conserved", transform=a.transAxes, fontsize=9, color="0.3", ha="right")
+    a.set(xlabel="HH energy E  (fraction of the section that is regular)",
+          ylabel="median spread on regular HH orbits",
+          title="(a) Typical conservation error (lower = better)")
     for c, tol in enumerate(TOLS):
         a = ax[1 + c]
-        a.set(xlabel="energy E", ylabel="fraction of regular HH orbits captured", ylim=(-0.03, 1.03),
-              title=f"({'bcd'[c]}) fraction captured: spread < {tol}")
-        a.text(0.02, 0.97, "higher = better", transform=a.transAxes, fontsize=9, color="0.3", va="top")
+        a.set(xlabel="HH energy E", ylabel="fraction of regular HH orbits with spread < tol",
+              ylim=(-0.03, 1.03),
+              title=f"({'bcd'[c]}) Fraction captured, tol = {tol}  (higher = better)")
     # regular fraction of the section, for context
     reg = sorted({(r[0], r[2]) for r in rows})
     for c, a in enumerate(ax):
         if c == 0:
             continue
         a.set_xticks([r[0] for r in reg])
-        a.set_xticklabels([f"{e:.3f}" for e, _ in reg], fontsize=8)
+        a.set_xticklabels([f"{e:.3f}" for e, _ in reg], fontsize=9)
     ax[0].set_xticks([r[0] for r in reg])
-    ax[0].set_xticklabels([f"{e:.3f}\n({f:.0%} reg.)" for e, f in reg], fontsize=8)
-    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False,
-               bbox_to_anchor=(0.5, -0.005))
-    fig.suptitle("Which approximate integral of HH is best conserved: oscillator (Birkhoff–Gustavson) "
-                 "normal form or Toda perturbation theory?\n"
-                 "spread = std of the integral along one HH orbit (T = 600) ÷ range of its orbit-means "
-                 "over all regular orbits; 'captured' = spread below the tolerance", fontsize=10.5)
-    fig.tight_layout(rect=(0, 0.075, 1, 1))
-    fig.savefig(ROOT / "figures" / "compare_integrals_fraction.png", dpi=125)
+    ax[0].set_xticklabels([f"{e:.3f}\n({f:.0%})" for e, f in reg], fontsize=9)
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False,
+               bbox_to_anchor=(0.5, -0.005), fontsize=9)
+    fig.suptitle("How well is each approximate second integral conserved along numerical HH orbits?\n"
+                 "spread = std of the integral along one orbit ÷ spread of its orbit means between tori",
+                 fontsize=11)
+    fig.tight_layout(rect=(0, 0.085, 1, 1))
+    fig.savefig(ps.figpath("compare_integrals_fraction.png"), dpi=125)
     plt.close(fig)
 
 
 def plot_maps(D):
-    show = NAMES[:-1]                   # drop Henon's raw I (it's in the fraction plot)
-    nE, nM = len(ENERGIES), len(show)
-    fig, ax = plt.subplots(nE, nM, figsize=(2.55 * nM + 1.6, 2.45 * nE + 1.2))
+    """One file per HH energy, compare_integrals_maps__E<E>.png: 2 x 4 maps (all eight integrals)."""
     cmap = plt.get_cmap("viridis_r").copy()
     cmap.set_bad("white")
     for r, E in enumerate(ENERGIES):
         Y, PY, mask, reg = (D[f"E{r}_{k}"] for k in ("Y", "PY", "mask", "reg"))
         chaos = np.zeros(Y.shape); chaos[mask] = ~reg
-        for c, nm in enumerate(show):
+        fig, ax = plt.subplots(2, 4, figsize=(14.5, 7.6), sharex=True, sharey=True, layout="constrained")
+        for a, nm in zip(ax.ravel(), MAP_ORDER):
             s = D[f"E{r}_M{NAMES.index(nm)}"]
             img = np.full(Y.shape, np.nan)
             with np.errstate(divide="ignore"):
                 img[mask] = np.log10(s)
-            a = ax[r, c]
             im = a.imshow(img, origin="lower", cmap=cmap, vmin=-4, vmax=0, aspect="auto",
                           interpolation="nearest", extent=[Y.min(), Y.max(), PY.min(), PY.max()])
-            a.contour(Y, PY, chaos, levels=[0.5], colors="r", linewidths=0.6)
+            a.contour(Y, PY, chaos, levels=[0.5], colors="r", linewidths=0.7)
             a.grid(False)
-            a.tick_params(labelsize=7)
-            if r == 0:
-                a.set_title(SHORT[nm], fontsize=9.5)
-            if c == 0:
-                a.set_ylabel(f"E = {E:.3f}\n\n" + ps.SECTION_PY, fontsize=9)
-            else:
-                a.set_yticklabels([])
-            if r == nE - 1:
-                a.set_xlabel("y (section x = 0)", fontsize=8.5)
-    fig.subplots_adjust(left=0.07, right=0.86, bottom=0.07, top=0.91, wspace=0.08, hspace=0.18)
-    cax = fig.add_axes([0.895, 0.3, 0.015, 0.45])
-    cb = fig.colorbar(im, cax=cax, extend="both")
-    cb.set_label("log₁₀ [ spread of the integral along this orbit ÷ spread between tori ]")
-    cb.ax.text(0.5, -0.06, "better\nconserved", transform=cb.ax.transAxes, ha="center", va="top", fontsize=8)
-    cb.ax.text(0.5, 1.06, "not\nconserved", transform=cb.ax.transAxes, ha="center", va="bottom", fontsize=8)
-    fig.legend(handles=[Line2D([], [], color="r", lw=1.2, label="boundary of HH's chaotic region (SALI)"),
-                        Line2D([], [], color="w", marker="s", mfc="white", mec="0.5", ms=8,
-                               label="white: outside the energy surface")],
-               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.45, 0.0))
-    fig.suptitle("Where on the HH surface of section is each approximate integral conserved?\n"
-                 "each pixel = one HH orbit launched there; yellow = integral nearly constant along the "
-                 "orbit, purple = varies as much as between tori", fontsize=11)
-    fig.savefig(ROOT / "figures" / "compare_integrals_maps.png", dpi=110)
-    plt.close(fig)
+            a.set_title(SHORT[nm], fontsize=10)
+        for a in ax[1]:
+            a.set_xlabel(ps.SECTION_Y)
+        for a in ax[:, 0]:
+            a.set_ylabel(ps.SECTION_PY)
+        cb = fig.colorbar(im, ax=ax, extend="both", shrink=0.8)
+        cb.set_label("log₁₀ spread of the integral along the orbit  (yellow = conserved, purple = not)")
+        fig.legend(handles=[Line2D([], [], color="r", lw=1.2,
+                                   label="edge of HH's chaotic region (SALI); colours inside it mean nothing"),
+                            Line2D([], [], color="w", marker="s", mfc="white", mec="0.5", ms=8,
+                                   label="white: outside the HH energy surface")],
+                   loc="outside lower center", ncol=2, frameon=False)
+        fig.suptitle(f"Where on the HH section is each approximate integral conserved?  HH energy E = {E:.3f} "
+                     f"({reg.mean():.0%} of launched orbits regular)\n"
+                     "each pixel = one numerical HH orbit launched there; top: oscillator normal form, "
+                     "bottom: Toda-based integrals", fontsize=11)
+        fig.savefig(ps.figpath(f"compare_integrals_maps__E{E:.3f}.png"), dpi=110)
+        plt.close(fig)
 
 
 def plot_sections(D):
     shown = ["Gustavson order 8", "Toda, 1st order: J1'"]
     col = {"Gustavson order 8": plt.cm.Blues(0.85), "Toda, 1st order: J1'": "#b2182b"}
+    head = {"Gustavson order 8": "oscillator normal form, N = 8 (G₈)",
+            "Toda, 1st order: J1'": "1st-order PT, plain Toda (J₁′)"}
     fig, ax = plt.subplots(2, 3, figsize=(15, 9.6), sharey="row", sharex="row")
     for r, E in enumerate(SECTION_E):
         iE = [i for i, e in enumerate(ENERGIES) if abs(e - E) < 1e-9][0]
@@ -303,26 +301,24 @@ def plot_sections(D):
             if nm:
                 Fg = np.where(ke > 0, M[nm](Wg.reshape(-1, 4)).reshape(yy.shape), np.nan)
                 a.contour(yy, pp, Fg, levels=30, linewidths=0.7, colors=[col[nm]])
-                a.set_title(f"E = {E:.4f}: level curves of {LABEL[nm]}\nover the true HH section (black)",
-                            fontsize=10)
+                a.set_title(f"HH energy E = {E:.4f}: {head[nm]}", fontsize=10)
             else:
-                a.set_title(f"E = {E:.4f}: true HH section alone", fontsize=10)
+                a.set_title(f"HH energy E = {E:.4f}: HH (numerical orbits) alone", fontsize=10)
             a.set_xlabel(ps.SECTION_Y)
             if c == 0:
                 a.set_ylabel(ps.SECTION_PY)
             a.grid(False)
-    fig.legend(handles=[Line2D([], [], color="k", marker=".", ls="", label=f"HH section points "
-                               f"(every {SECTION_EVERY}th orbit of the {N_GRID}×{N_GRID} launch grid)"),
-                        Line2D([], [], color=col[shown[0]], label="level curves of the oscillator integral G₈ "
-                               "(30 equally spaced values)"),
-                        Line2D([], [], color=col[shown[1]], label="level curves of Toda's first-order J₁′ "
-                               "(30 equally spaced values)")],
-               loc="lower center", ncol=3, frameon=False, fontsize=9)
-    fig.suptitle("What each theory predicts the HH section looks like: an integral's level curves are its "
-                 "predicted invariant curves.\nWhere they follow the black HH curves, the theory is right "
-                 "(islands, loops, X points).", fontsize=11)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(ROOT / "figures" / "compare_integrals_sections.png", dpi=110)
+    fig.legend(handles=[Line2D([], [], color="k", marker=".", ls="", label=f"HH (numerical orbits): section "
+                               f"points of every {SECTION_EVERY}th orbit of the {N_GRID}×{N_GRID} launch grid"),
+                        Line2D([], [], color=col[shown[0]], label="oscillator normal form, N = 8: "
+                               "30 level curves of G₈"),
+                        Line2D([], [], color=col[shown[1]], label="1st-order PT (plain Toda): "
+                               "30 level curves of J₁′")],
+               loc="lower center", ncol=2, frameon=False, fontsize=9)
+    fig.suptitle("Predicted invariant curves (level curves of each approximate integral) over the numerical "
+                 "HH section x = 0, p_x > 0", fontsize=12)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(ps.figpath("compare_integrals_sections.png"), dpi=110)
     plt.close(fig)
 
 

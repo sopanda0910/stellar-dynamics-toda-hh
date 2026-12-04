@@ -1,6 +1,8 @@
 # What decides the chaos, and can Toda be corrected for it?
 
-Scripts: `scripts/twist_test.py` (→ `figures/twist_test.png`, `results/twist_test.txt`) and `scripts/second_order.py` (→ `figures/second_order.png`, `results/second_order.txt`, `results/second_order_triple.txt`). High-energy Toda loop data: `results/toda_loop_highE.txt`.
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/05_origin_of_chaos.md](../figures/05_origin_of_chaos.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
+Scripts: `scripts/twist_test.py` (→ `figures/05_origin_of_chaos/twist_test.png`, `results/twist_test.txt`) and `scripts/second_order.py` (→ `figures/05_origin_of_chaos/second_order__{loop,triple}.png`, `results/second_order.txt`, `results/second_order_triple.txt`). High-energy Toda loop data: `results/toda_loop_highE.txt`.
 
 ## 1. Questions
 
@@ -33,7 +35,7 @@ For each pair the script:
 
 Run time is ~3 min on 14 processes; `--plot` redraws the figure.
 
-**Figure `figures/twist_test.png`.** Each point is one potential at one energy (colour = E, marker = family). The vertical axis is the chaotic fraction (log scale; the grey band means exactly 0). Left: against $\rho_\text{loop}$, with the 1/5, 1/4 and 1/3 positions marked. Right: against $\varepsilon$.
+**Figure `figures/05_origin_of_chaos/twist_test.png`.** Each point is one potential at one energy (colour = E, marker = family). The vertical axis is the chaotic fraction (log scale; the grey band means exactly 0). Left: against $\rho_\text{loop}$, with the 1/5, 1/4 and 1/3 positions marked. Right: against $\varepsilon$.
 
 **Results** (`results/twist_test.txt`):
 - **H0 is rejected.** The direction is the opposite of what it predicts.
@@ -73,11 +75,11 @@ To match HH's $\rho_\text{loop}$ the rescaling would need $a^2\approx4$ at E = 1
 
 ### 4.2 Action level: Toda's Hamiltonian plus the averages of Δ
 Any function of Toda's actions alone is integrable. The natural "Toda with HH's frequencies" is therefore
-$$H_\text{ref}(J)=H_T(J)+h_0(J)+\bar H_2(J),\qquad \bar H_2=-\tfrac12\sum_{k\neq0}k\cdot\partial_J\!\left(\frac{|h_k|^2}{k\cdot\Omega}\right).$$
+$$H_\text{tw}(J)=H_T(J)+h_0(J)+\bar H_2(J),\qquad \bar H_2=-\tfrac12\sum_{k\neq0}k\cdot\partial_J\!\left(\frac{|h_k|^2}{k\cdot\Omega}\right).$$
 - $h_0$ is the first-order average of Δ, already used in Phase 3.
 - $\bar H_2$ is the second-order average. It comes from a Lie transform with generator $w=\sum h_ke^{ik\cdot\theta}/(ik\cdot\Omega)$: $\bar H_2=\tfrac12\langle\{\tilde H_1,w\}\rangle$, which reduces to the expression above and needs only $|h_k|$.
 
-Using $H_\text{ref}$ as the unperturbed Hamiltonian is the same as doing second-order perturbation theory for the frequencies.
+(Called $H_\text{tw}$, the twist-corrected Toda, to keep it distinct from the *resonant* reference $H_\text{ref}=\bar H+2A\cos3\theta_2$ used from `resonant_reference.py` on, which also contains the triple-orbit island.) Using $H_\text{tw}$ as the unperturbed Hamiltonian is the same as doing second-order perturbation theory for the frequencies.
 
 **Implementation** (`scripts/second_order.py`).
 - It reuses the cached Toda tori and complex $h_k$ ($|k_1|\le3$, $|k_2|\le30$) on the (E_T, u) grid of `scripts/resonances.py`.
@@ -85,7 +87,7 @@ Using $H_\text{ref}$ as the unperturbed Hamiltonian is the same as doing second-
 - Resonant terms are left out: those whose divisor changes sign on the region used. They belong to the pendulum (resonant normal form), not to the average.
 - Run time ~2 min.
 
-**Results** (`results/second_order.txt`, `results/second_order_triple.txt`, `figures/second_order.png`):
+**Results** (`results/second_order.txt`, `results/second_order_triple.txt`, `figures/05_origin_of_chaos/second_order__{loop,triple}.png`):
 
 | E | HH ρ_loop | Toda | + h₀ | + h₀ + H̄₂ |
 |---|---|---|---|---|

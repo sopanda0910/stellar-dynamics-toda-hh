@@ -1,10 +1,12 @@
 # Toda tori and first-order perturbation theory for Hénon–Heiles (Phases 2–3)
 
+> **Figures (updated 2026-12-04).** The figures were moved into `figures/<folder>/`, relabelled, and some were split into several files (`<name>__<part>.png`). The current panel-by-panel reading guide is [docs/figures/02_toda_tori.md](../figures/02_toda_tori.md) and [docs/figures/03_first_order_toda.md](../figures/03_first_order_toda.md). Where this document refers to panel letters of a figure that has since been split, the figure guide is authoritative.
+
 Scripts covered: `scripts/toda_actions.py`, `scripts/toda_J_table.py`, `scripts/resonances.py`,
 `scripts/islands_compare.py`, `scripts/islands_phase.py`, `scripts/phase3_summary.py`.
 Core library: `todahh/toda_torus.py`.
-Figures: `figures/toda_actions.png`, `resonances_kOmega.png`, `islands_compare.png`,
-`islands_phase.png`, `phase3_summary.png`.
+Figures: `figures/02_toda_tori/toda_actions.png`, `figures/03_first_order_toda/resonances_kOmega__{pendulum,zeros}.png`, `figures/03_first_order_toda/islands_compare.png`,
+`figures/03_first_order_toda/islands_phase.png`, `figures/03_first_order_toda/phase3_summary.png`.
 
 This section implements toda.pdf: write the Hénon–Heiles (HH) potential as the integrable Toda potential
 plus a perturbation $\Delta$, expand $\Delta$ in the Toda angle variables, find where the perturbation is
@@ -122,7 +124,7 @@ that continued basis:
 * $\Omega_2$ changes sign through $I=0$.
 
 A single smooth basis cannot be "nice" at both ends: near $u=-1$ the vector that continues the fast cycle
-is the loop's fast + slow combination, which is why $\Omega_1$ in `toda_actions.png` (b) is ≈1.00–1.02 at
+is the loop's fast + slow combination, which is why $\Omega_1$ in `figures/02_toda_tori/toda_actions.png` (b) is ≈1.00–1.02 at
 $u=+1$ but 1.06–1.17 at $u=-1$.
 
 ### 1.7 The resonant torus $I=0$ and the 3-fold symmetry
@@ -229,7 +231,7 @@ for each, `torus_on_section` builds the torus and records $I, J, \Omega, \Omega^
 $\rho = \Omega_2/\omega_x$.
 
 **Data flow.** Writes `results/toda_tori_E<E>.npz` (keys `y, I, J, Om, OmI, V, omx, family`) for
-E = 0.05, 1/12, 0.105, 0.125, 0.145, 0.163. `--plot` redraws `figures/toda_actions.png` from these in
+E = 0.05, 1/12, 0.105, 0.125, 0.145, 0.163. `--plot` redraws `figures/02_toda_tori/toda_actions.png` from these in
 seconds; a full rebuild is ~1000 tori (~1 core-hour; the script uses `Pool(14)`).
 
 **Results.**
@@ -335,7 +337,7 @@ inside. Check of the phase: $\mathrm{Re}\,h_K/|h_K|$ at the centre should be −
 
 **Data flow.** Writes `results/islands_phase_line.npz` (per-point torus data: `E, py, ok, h, OmI`),
 `results/islands_phase.txt` (`E HH_in HH_out maxwidth_in maxwidth_out phase_in phase_out Re(h)/|h|_at_centre`),
-`figures/islands_phase.png`. 420 tori: ~25 min on one core, or `Pool(12)` by default; `--serial`
+`figures/03_first_order_toda/islands_phase.png`. 420 tori: ~25 min on one core, or `Pool(12)` by default; `--serial`
 avoids the pool; `--plot` redraws from the line file in seconds.
 
 **Results.**
@@ -356,7 +358,7 @@ points between them. Using the phase removes the 18% bias; width agrees to 3–8
 
 Reads `islands_phase.txt`, `islands_compare.txt`, `resonances_E*.npz`, `periodic_families_hh.txt`;
 computes the loop rotation numbers (§1.10; Toda value extrapolated to $u=1$ by a quadratic fit to
-$u>0.9$), writes `results/loop_rotation.txt` and `figures/phase3_summary.png`. Seconds.
+$u>0.9$), writes `results/loop_rotation.txt` and `figures/03_first_order_toda/phase3_summary.png`. Seconds.
 
 Loop rotation number ρ:
 
@@ -376,7 +378,7 @@ a second-order error.
 
 ## 3. How to read the figures
 
-### `figures/toda_actions.png`
+### `figures/02_toda_tori/toda_actions.png`
 All six energies overlaid; line colour = energy (colourbar). Horizontal axis in (a)–(c):
 $u = I/I_{max}$, the position across the torus family ($-1$ ccw loop, $+1$ cw loop), so energies share
 an axis.
@@ -390,7 +392,7 @@ an axis.
 * **(d)** Where the tori were launched: $u$ of each torus vs $y$ on the scan line $p_y=0$. Each $u$ is hit
   twice (both sides of each loop centre) except near the ends; extremes $u=\pm1$ are the loop orbits.
 
-### `figures/resonances_kOmega.png`
+### `figures/03_first_order_toda/resonances_kOmega__{pendulum,zeros}.png`
 * **(a)–(f)**, one per HH energy: $\mathbf k\cdot\bar\Omega$ (solid) and bare $\mathbf k\cdot\Omega$ (dashed)
   along the HH energy surface vs $u$. Line colour = $\mathbf k$ (legend). Black = $\mathbf k=(0,1)$, the slow
   frequency itself. A zero crossing is a candidate resonance; markers show the ones with
@@ -400,7 +402,7 @@ an axis.
 * **(g)** $|h_K|$ vs E per resonance (log). **(h)** $G$ vs E. **(i)** pendulum half-width
   $\Delta p = 2\sqrt{2|h_K|/|G|}$ in the resonant action (log). Same markers.
 
-### `figures/islands_compare.png`
+### `figures/03_first_order_toda/islands_compare.png`
 * Six section panels $(y, p_y)$ on $x=0$, one per E. Dark dots: unstable manifold of the HH X point; light
   blue: its mirror, the stable manifold; grey curve: energy boundary. Blue filled circle: HH X point;
   red plus: its zeroth-order Toda prediction. Green star: island centre (stable triple orbit). Blue open
@@ -410,7 +412,7 @@ an axis.
 * Right top: width vs E, HH (black) vs prediction (red dashed). Dotted line: stable triple orbit turns
   unstable (E ≈ 0.135, Phase 1).
 
-### `figures/islands_phase.png`
+### `figures/03_first_order_toda/islands_phase.png`
 * Six panels, one per E: black curve = $H_{pend}/2|h_K|$ along $y=0$ vs $p_y$. Dashed red line at 1 = separatrix
   level; red-filled region below it = predicted island interior; blue band = HH island (from
   `islands_compare`); orange crosses on the line = maximum-width prediction; green dotted line = centre
@@ -418,14 +420,12 @@ an axis.
   $-2|h_K|$ at the centre, the phase check; the plotted minimum is a little above −1 because $p\neq0$
   exactly at the nearest grid point). The rise at the
   far right is where the line approaches the energy boundary.
-* Right: island width vs E for HH, maximum-width pendulum and phase pendulum; text box lists
-  $\mathrm{Re}\,h_K/|h_K|$ at the centre.
-* **Note:** the PNG currently on disk predates the restyle (the script was refactored to save the
-  per-point data, but regenerating needs the 420 tori, ~25 min single core). Run
-  `.venv/Scripts/python scripts/islands_phase.py` once; afterwards `--plot` redraws in seconds. The old
-  PNG shows the same curves (blue) with the HH island as a blue band and the width panel at the right.
+* The island width vs E (HH, maximum-width pendulum, phase pendulum) is no longer a panel of this figure; it is
+  panel (a) of `phase3_summary.png`. The values of $\mathrm{Re}\,h_K/|h_K|$ at the centre are listed in
+  [docs/figures/03_first_order_toda.md](../figures/03_first_order_toda.md).
+* The figure is redrawn in seconds from the cached `results/islands_phase_line.npz` with `--plot`.
 
-### `figures/phase3_summary.png`
+### `figures/03_first_order_toda/phase3_summary.png`
 * **(a)** triple-orbit island width on $y=0$ vs E: HH (black), maximum-width pendulum (orange),
   pendulum with phase (red). Agreement to 3–8% to E = 0.125; failure after the stable triple orbit turns
   unstable (dotted line).

@@ -29,7 +29,7 @@ from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import ENERGIES, U, K1_MAX, K2_MAX  # noqa: E402
+from resonances import ENERGIES, U, K1_MAX, K2_MAX, load_rows_file, SUF7# noqa: E402
 from second_order import Grid2, rows_of  # noqa: E402
 
 FIT = {round(r[0], 5): r for r in np.loadtxt(ROOT / "results" / "toda_family_fit.txt")}
@@ -98,9 +98,9 @@ def predict(res, E, scale_T):
 def main():
     fam = np.loadtxt(ROOT / "results" / "periodic_families_hh.txt")
     f = lambda k, c, E: float(np.interp(E, fam[fam[:, 0] == k][:, 1], fam[fam[:, 0] == k][:, c]))
-    sc = np.loadtxt(ROOT / "results" / "second_order_resonant.txt")
-    refs = {"Toda": (pickle.loads((ROOT / "results" / "resonance_rows.pkl").read_bytes()), False),
-            "structural": (pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes()), True)}
+    sc = np.loadtxt(ROOT / "results" / f"second_order_resonant{SUF7}.txt")
+    refs = {"Toda": (load_rows_file("resonance_rows.pkl"), False),
+            "structural": (load_rows_file("structural_rows.pkl"), True)}
     table = []
     for i, E in enumerate(ENERGIES):
         hh = dict(Rs=f(2, 5, E), Ru=f(1, 5, E), Ts=f(2, 4, E), Tu=f(1, 4, E))
@@ -127,7 +127,7 @@ def main():
                 line += [s["R"], u_["R"], s["T"], u_["T"]]
         print("\n".join(msg), flush=True)
         table.append(line)
-    np.savetxt(ROOT / "results" / "asymmetric_resonance.txt", np.array(table), fmt="%.6g",
+    np.savetxt(ROOT / "results" / f"asymmetric_resonance{SUF7}.txt", np.array(table), fmt="%.6g",
                header="E Rs_HH Ru_HH Ts_HH Tu_HH  then for toda-1st, toda-2nd, struct-1st, struct-2nd: Rs Ru Ts Tu")
 
 

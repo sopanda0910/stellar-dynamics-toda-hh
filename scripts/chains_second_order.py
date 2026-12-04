@@ -26,7 +26,7 @@ from scipy.interpolate import RectBivariateSpline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import U, K1_MAX, K2_MAX  # noqa: E402
+from resonances import U, K1_MAX, K2_MAX, load_rows_file, SUF7# noqa: E402
 from second_order import Grid2, rho_loop  # noqa: E402
 from second_order_full import C_field  # noqa: E402
 from chirikov_dense import ENERGIES_D, OLD, fit_member  # noqa: E402
@@ -100,8 +100,8 @@ def surviving(zones, w03, rho, farea, rl, s_c, key):
 
 
 def main():
-    struct_old = pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes())
-    dense = pickle.loads((ROOT / "results" / "dense_rows.pkl").read_bytes())
+    struct_old = load_rows_file("structural_rows.pkl")
+    dense = load_rows_file("dense_rows.pkl")
     table = []
     for E in ENERGIES_C:
         k = round(E, 5)
@@ -123,7 +123,7 @@ def main():
         print(f"E={E:.4f}: rho_loop={rl:.3f} w03={w03:.3f} | {desc}\n"
               f"   loop-island area: 1st-order chains {L[(1.0, 'w1')][0]:.3f} | 2nd-order chains {L[(1.0, 'w2')][0]:.3f} "
               f"(s_c=1), {L[(2 / 3, 'w2')][0]:.3f} (s_c=2/3) | HH {hh:.3f}", flush=True)
-    np.savetxt(ROOT / "results" / "chains_second_order.txt", np.array(table), fmt="%.6g",
+    np.savetxt(ROOT / "results" / f"chains_second_order{SUF7}.txt", np.array(table), fmt="%.6g",
                header="E rho_loop2 w03_2 w_3m9_1 w_3m9_2 w_3m6_1 w_3m6_2 loop_area_w1_sc1 loop_area_w2_sc1 "
                       "loop_area_w2_sc23 HH_loop_area")
 

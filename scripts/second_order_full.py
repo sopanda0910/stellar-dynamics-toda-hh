@@ -16,7 +16,7 @@ the whole family for K = (0,3), the loop side u >= 0.3 for the chain).
 Selection rule of the 3-fold symmetry: h_k = 0 unless k2 - 2 k1 = 0 mod 3; it is
 linear, so it holds at every order (the 1/4 chain can only come from (3,-9)).
 
-Writes results/second_order_full.txt, figures/second_order_full.png
+Writes results/second_order_full.txt, figures/06_structural_member/second_order_full.png
 """
 import pickle
 import sys
@@ -30,7 +30,7 @@ from scipy.interpolate import RectBivariateSpline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from resonances import U, K1_MAX, K2_MAX  # noqa: E402
+from resonances import U, K1_MAX, K2_MAX, load_rows_file, SUF7# noqa: E402
 from second_order import Grid2, rho_loop  # noqa: E402
 from asymmetric_resonance import Resonant  # noqa: E402
 from chirikov_dense import ENERGIES_D, OLD, fit_member  # noqa: E402
@@ -138,8 +138,8 @@ def chain(rows, E2, K=(1, -4)):
 
 
 def main():
-    struct_old = pickle.loads((ROOT / "results" / "structural_rows.pkl").read_bytes())
-    dense = pickle.loads((ROOT / "results" / "dense_rows.pkl").read_bytes())
+    struct_old = load_rows_file("structural_rows.pkl")
+    dense = load_rows_file("dense_rows.pkl")
     fam = np.loadtxt(ROOT / "results" / "periodic_families_hh.txt")
     f = lambda kk, c, E: float(np.interp(E, fam[fam[:, 0] == kk][:, 1], fam[fam[:, 0] == kk][:, c]))
     table = []
@@ -167,7 +167,7 @@ def main():
               f"1st {2 * c['w15_1st']:.2e} 2nd {2 * c['w15_2nd']:.2e} | s_main 1st {s1:.2f} 2nd {s2:.2f} | loop rho 2nd {loop2:.4f}",
               flush=True)
     R = np.array(table)
-    np.savetxt(ROOT / "results" / "second_order_full.txt", R, fmt="%.6g",
+    np.savetxt(ROOT / "results" / f"second_order_full{SUF7}.txt", R, fmt="%.6g",
                header="E Rs_HH Ru_HH Ts_HH Tu_HH Rs_2 Ru_2 Ts_2 Tu_2 Rs_1 Ru_1 chain15_width_1 chain15_width_2 "
                       "s_main_1 s_main_2 rho_loop_2")
     plot(R)
@@ -177,36 +177,45 @@ def plot(R):
     ps.use()
     reg = np.loadtxt(ROOT / "results" / "regular_fraction_hh.txt")
     chaos = lambda E: np.interp(E, reg[:, 0], 1 - reg[:, 1])
+    c1, c2 = "#74c476", "#00441b"            # structural member: 1st order light dashed, 2nd order dark solid
     fig, ax = plt.subplots(1, 3, figsize=(17, 5.2), layout="constrained")
     a = ax[0]
-    a.plot(R[:, 0], R[:, 1], "ko-", lw=2, label="HH stable"); a.plot(R[:, 0], R[:, 2], "ko--", lw=2, label="HH unstable")
-    a.plot(R[:, 0], R[:, 9], "*-", color="C2", alpha=0.5, label="structural 1st, stable")
-    a.plot(R[:, 0], R[:, 10], "*--", color="C2", alpha=0.5, label="structural 1st, unstable")
-    a.plot(R[:, 0], R[:, 5], "h-", color="#00441b", label="structural 2nd (C(J)), stable")
-    a.plot(R[:, 0], R[:, 6], "h--", color="#00441b", label="structural 2nd (C(J)), unstable")
-    a.set(xlabel="energy E", ylabel="residue R", title="(a) triple-orbit residues (full one-resonance model)")
-    a.legend(fontsize=7)
+    for col, ttl in ((1, "HH periodic orbits (numerical)"), (2, None)):
+        a.plot(R[:, 0], R[:, col], "ko", ms=6, label=ttl)
+    a.plot(R[:, 0], R[:, 1], "k-", lw=1.2); a.plot(R[:, 0], R[:, 2], "k-", lw=1.2)
+    a.plot(R[:, 0], R[:, 9], "*--", color=c1, label="structural member, 1st-order PT (|h₀₃|)")
+    a.plot(R[:, 0], R[:, 10], "*--", color=c1)
+    a.plot(R[:, 0], R[:, 5], "h-", color=c2, label="structural member, 2nd-order PT (|h₀₃ + C₀₃|(J), H₂)")
+    a.plot(R[:, 0], R[:, 6], "h-", color=c2)
+    a.text(0.088, 0.55, "stable triple orbit (R > 0)", fontsize=9)
+    a.text(0.088, -0.55, "unstable triple orbit (R < 0)", fontsize=9)
+    a.axhline(0, color="0.5", lw=0.6)
+    a.set(xlabel="HH energy E", ylabel="Greene residue R",
+          title="(a) Triple orbits: residues, full one-resonance model")
+    a.legend(fontsize=8.5, loc="lower left")
     b = ax[1]
     cw = np.loadtxt(ROOT / "results" / "chain_width_hh.txt")   # scripts/chain_width_hh.py, through island centres
-    b.semilogy(cw[:, 0], cw[:, 4], "ko-", ms=8, lw=2, label="HH (measured through island centres)")
-    b.semilogy(R[:, 0], R[:, 11], "*-", color="C2", alpha=0.6, label="structural 1st order")
-    b.semilogy(R[:, 0], R[:, 12], "h-", color="#00441b", label="structural 2nd order")
-    b.set(xlabel="energy E", ylabel="full width of the 1/5 chain (Δρ)", title="(b) 1/5 loop chain")
-    b.legend(fontsize=8)
+    b.semilogy(cw[:, 0], cw[:, 4], "ko-", ms=7, lw=2, label="HH (numerical; ray through the island centres)")
+    b.semilogy(R[:, 0], R[:, 11], "*--", color=c1, label="structural member, 1st-order PT")
+    b.semilogy(R[:, 0], R[:, 12], "h-", color=c2, label="structural member, 2nd-order PT (|h + C|)")
+    b.set(xlabel="HH energy E", ylabel="full width of the 1/5 chain, Δρ (log scale)",
+          title="(b) 1/5 loop chain: full width in rotation number")
+    b.legend(fontsize=8.5, loc="lower right")
     c = ax[2]
-    c.plot(R[:, 13], chaos(R[:, 0]), "*-", color="C2", alpha=0.6, label="1st order")
-    c.plot(R[:, 14], chaos(R[:, 0]), "h-", color="#00441b", label="2nd order")
-    c.axvspan(2 / 3, 1, color="0.85", zorder=0)
-    c.set(xlabel="overlap s (triple island + 1/5 chain)", ylabel="HH measured chaotic fraction",
-          title="(c) effective Chirikov threshold")
-    c.legend(fontsize=8)
-    fig.suptitle("Second-order theory about the structural Toda member: action-dependent resonance correction, "
-                 "second-order chain, second-order overlap", fontsize=12)
-    fig.savefig(ROOT / "figures" / "second_order_full.png")
+    c.plot(R[:, 13], chaos(R[:, 0]), "*--", color=c1, label="structural member, 1st-order PT")
+    c.plot(R[:, 14], chaos(R[:, 0]), "h-", color=c2, label="structural member, 2nd-order PT")
+    c.axvspan(2 / 3, 1, color="0.85", zorder=0, label="Chirikov range 2/3 ≤ s ≤ 1")
+    c.set(xlabel="predicted overlap s_main (triple island + 1/5 chain)",
+          ylabel="HH chaotic fraction at the same E (numerical)",
+          title="(c) Effective Chirikov threshold")
+    c.legend(fontsize=8.5, loc="upper left")
+    fig.suptitle("Structural member at second order vs HH: triple-orbit stability, the 1/5 chain, and chaos onset",
+                 fontsize=12)
+    fig.savefig(ps.figpath(f"second_order_full{SUF7}.png"))
 
 
 if __name__ == "__main__":
     if "--plot" in sys.argv:
-        plot(np.loadtxt(ROOT / "results" / "second_order_full.txt"))
+        plot(np.loadtxt(ROOT / "results" / f"second_order_full{SUF7}.txt"))
     else:
         main()

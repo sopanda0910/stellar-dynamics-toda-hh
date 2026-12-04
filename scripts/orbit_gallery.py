@@ -11,7 +11,7 @@ Two steps:
               of the chaos map underneath the section panels.
 Usage: python scripts/orbit_gallery.py [E ...]   (default 0.125 0.155)
        python scripts/orbit_gallery.py --recompute [E ...]
-Writes figures/orbit_gallery_E<E>.png
+Writes figures/08_stickiness/orbit_gallery_E<E>__{regular,chaotic}.png
 """
 import json
 import sys
@@ -66,59 +66,64 @@ def title(p):
 
 
 def plot(m):
+    """Two figures per energy: orbit_gallery_E<E>__regular.png (orbits trapped in islands) and
+    orbit_gallery_E<E>__chaotic.png (sticky chaotic orbits and a chaotic orbit from the open sea)."""
     E, pres = m["E"], m["presets"]
     c = np.load(cache_file(E))
     d, cm = load(E)
     geo = SeaGeometry(cm, d["component"])
     ps.use()
-    n = len(pres)
-    fig, ax = plt.subplots(2, n, figsize=(3.0 * n, 7.4), layout="constrained",
-                           gridspec_kw={"height_ratios": [1.1, 1]})
     xs = np.linspace(-1, 1, 500)
     X, Y = np.meshgrid(xs, xs)
     bg = np.full(geo.shape + (3,), 1.0)
     bg[geo.mask & geo.comp] = 0.95
     bg[geo.obstacle] = 0.82
     ext = [geo.Y.min(), geo.Y.max(), geo.PY.min(), geo.PY.max()]
-    for k, p in enumerate(pres):
-        col = KIND_COLOUR[p["kind"]]
-        a = ax[0, k]
-        a.contour(X, Y, phi_hh(X, Y), levels=[E], colors="0.55", linewidths=0.8)
-        xy = c[f"xy{k}"]
-        a.plot(xy[0], xy[1], "-", color=col, lw=0.35, alpha=0.8)
-        a.set_aspect("equal"); a.set_xlim(-0.95, 0.95); a.set_ylim(-0.6, 1.0)
-        a.set_title(title(p), fontsize=9)
-        a.set_xlabel("x", fontsize=8.5); a.tick_params(labelsize=7)
-        a.grid(False)
-        b = ax[1, k]
-        b.imshow(bg, origin="lower", extent=ext, aspect="auto", interpolation="nearest")
-        sec = c[f"sec{k}"]
-        b.plot(sec[:, 0], sec[:, 1], ".", ms=1.2, color=col, mew=0)
-        b.plot(p["y"], p["py"], "+", color="m", ms=10, mew=1.5)
-        b.set_xlim(m["y0"], m["y1"]); b.set_ylim(m["p0"], m["p1"])
-        b.set_xlabel(ps.SECTION_Y, fontsize=8); b.tick_params(labelsize=7)
-        b.grid(False)
-        if p["kind"] == "trapped" and len(sec) and np.ptp(sec[:, 0]) + np.ptp(sec[:, 1]) < 0.02:
-            b.annotate("periodic orbit:\nall crossings at +", (p["y"], p["py"]),
-                       xytext=(0.5, 0.15), textcoords="axes fraction", fontsize=7.5, ha="center",
-                       arrowprops=dict(arrowstyle="->", lw=0.6))
-    ax[0, 0].set_ylabel("y", fontsize=8.5)
-    ax[1, 0].set_ylabel(ps.SECTION_PY)
-    handles = [Line2D([], [], color=KIND_COLOUR[k], lw=2, label=KIND_LABEL[k]) for k in KIND_COLOUR]
-    handles += [Line2D([], [], color="0.55", lw=1, label="zero-velocity curve Φ_HH(x, y) = E (top)"),
-                Line2D([], [], ls="", marker="+", color="m", ms=9, mew=1.5,
-                       label="launch point on the section (bottom)"),
-                Patch(color="0.82", label="regular islands of the chaos map (bottom)"),
-                Patch(color="0.95", label="main chaotic sea (bottom)")]
-    fig.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=8.5, frameon=False)
-    fig.suptitle(f"What do trapped, sticky and chaotic orbits look like?  Hénon–Heiles, E = {E}\n"
-                 f"top: orbit in the (x, y) plane for t ≤ {T_SPACE:g};  bottom: its crossings of the "
-                 f"section x = 0, p_x > 0 for t ≤ {T_SECTION:g}  (islands numbered by area, 1 = largest)",
-                 fontsize=11)
-    out = ROOT / "figures" / f"orbit_gallery_E{E}.png"
-    fig.savefig(out, dpi=130, bbox_inches="tight")
-    plt.close(fig)
-    print("wrote", out)
+    groups = [("regular", ["trapped"],
+               "Regular orbits trapped in the islands of the section (KAM tori)"),
+              ("chaotic", ["sticky", "chaotic"],
+               "Chaotic orbits: two sticky ones launched next to an island, and one from the open sea")]
+    for tag, kinds, question in groups:
+        ks = [k for k, p in enumerate(pres) if p["kind"] in kinds]
+        n = len(ks)
+        fig, ax = plt.subplots(2, n, figsize=(3.0 * n + 0.6, 7.6), layout="constrained", squeeze=False,
+                               gridspec_kw={"height_ratios": [1.1, 1]})
+        for col, k in enumerate(ks):
+            p = pres[k]
+            colour = KIND_COLOUR[p["kind"]]
+            a = ax[0, col]
+            a.contour(X, Y, phi_hh(X, Y), levels=[E], colors="0.55", linewidths=0.8)
+            xy = c[f"xy{k}"]
+            a.plot(xy[0], xy[1], "-", color=colour, lw=0.35, alpha=0.8)
+            a.set_aspect("equal"); a.set_xlim(-0.95, 0.95); a.set_ylim(-0.6, 1.0)
+            a.set_title(title(p), fontsize=9)
+            a.set_xlabel("x", fontsize=8.5); a.tick_params(labelsize=7)
+            a.grid(False)
+            b = ax[1, col]
+            b.imshow(bg, origin="lower", extent=ext, aspect="auto", interpolation="nearest")
+            sec = c[f"sec{k}"]
+            b.plot(sec[:, 0], sec[:, 1], ".", ms=1.2, color=colour, mew=0)
+            b.plot(p["y"], p["py"], "+", color="m", ms=10, mew=1.5)
+            b.set_xlim(m["y0"], m["y1"]); b.set_ylim(m["p0"], m["p1"])
+            b.set_xlabel(ps.SECTION_Y, fontsize=8); b.tick_params(labelsize=7)
+            b.grid(False)
+        ax[0, 0].set_ylabel("y", fontsize=8.5)
+        ax[1, 0].set_ylabel(ps.SECTION_PY)
+        handles = [Line2D([], [], color=KIND_COLOUR[k], lw=2, label=KIND_LABEL[k]) for k in kinds]
+        handles += [Line2D([], [], color="0.55", lw=1, label="zero-velocity curve Φ_HH(x, y) = E (top)"),
+                    Line2D([], [], ls="", marker="+", color="m", ms=9, mew=1.5,
+                           label="launch point on the section (bottom)"),
+                    Patch(color="0.82", label="regular islands of the chaos map (bottom)"),
+                    Patch(color="0.95", label="main chaotic sea (bottom)")]
+        fig.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=8.5, frameon=False)
+        fig.suptitle(f"{question}.  Hénon–Heiles, HH energy E = {E}, numerical orbits\n"
+                     f"top: orbit in the (x, y) plane for t ≤ {T_SPACE:g};  bottom: its crossings of the "
+                     f"section x = 0, p_x > 0 for t ≤ {T_SECTION:g}  (islands numbered by area, 1 = largest)",
+                     fontsize=10.5)
+        out = ps.figpath(f"orbit_gallery_E{E}__{tag}.png")
+        fig.savefig(out, dpi=130, bbox_inches="tight")
+        plt.close(fig)
+        print("wrote", out)
 
 
 def main():

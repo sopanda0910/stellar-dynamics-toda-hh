@@ -1,13 +1,13 @@
 """A 'twist-corrected Toda': Toda's Hamiltonian in its own action variables plus
 the first- and second-order averages of Delta,
 
-    H_ref(J) = H_T(J) + h_0(J) + H2(J),
+    H_tw(J) = H_T(J) + h_0(J) + H2(J),     ('twist-corrected Toda'; not the resonant H_ref of resonant_reference.py)
     H2(J)    = -1/2 sum_{k != 0} k . d/dJ ( |h_k|^2 / (k . Omega) )
              = -div_J Q,   Q_j = sum_{k in half-plane} k_j |h_k|^2 / (k . Omega).
 
 (Lie transform with generator w = sum h_k e^{ik.theta} / (i k.Omega): the
 second-order average is <{H1~, w}>/2, which reduces to the expression above.)
-H_ref depends on J only, so it is exactly integrable. It is 'Toda with the
+H_tw depends on J only, so it is exactly integrable. It is 'Toda with the
 frequencies (the twist) HH actually has', to second order in Delta.
 
 Resonant terms (k whose divisor k.Omega changes sign on the region used) are
@@ -21,7 +21,7 @@ H_T + h_0 + H2, against HH's loop residue.
 Also the rotation-number profile along the line p_y = 0 at E = 0.105, 0.125
 against the HH measurement from scripts/loop_chains.py.
 
-Writes results/second_order.txt, figures/second_order.png
+Writes results/second_order.txt, figures/05_origin_of_chaos/second_order__loop.png, second_order__triple.png
 """
 import pickle
 import sys
@@ -182,32 +182,30 @@ def main():
 
 
 def plot(R, grids, T):
+    """second_order__loop.png (loop rotation number, 3 panels) and second_order__triple.png
+    (libration rotation number about the stable triple orbit)."""
     ps.use()
-    fig, ax = plt.subplots(1, 4, figsize=(22, 5.4), layout="constrained")
-    d = ax[3]
-    d.plot(T[:, 0], T[:, 1], "ko-", lw=2, label="HH (stable triple orbit's residue)")
-    for o, (m, c, lab) in enumerate([("s--", "C0", "Toda"), ("^-", "C3", "Toda + h₀"), ("D-", "C2", "Toda + h₀ + H₂")]):
-        d.plot(T[:, 0], T[:, 2 + o], m, color=c, label=f"pendulum, twist G of {lab}")
-    d.set(xlabel="energy E", ylabel="rotation number about the stable triple orbit",
-          title="(d) Stability of the triple-orbit island centre", ylim=(0, 0.52))
-    d.text(0.03, 0.62, "ρ = √(2G|h₍₀,₃₎|) / Ω̄₁ ; HH ρ = 1/2 at E = 0.145\n(R > 1: unstable)\n"
-           "Second order changes G by only 3–7%:\nthe missing libration frequency is not twist",
-           transform=d.transAxes, fontsize=8, color="0.3")
-    d.legend(fontsize=8, loc="upper left")
+    ORD = [("s:", "C0", "0th order (Toda, H_T)"),
+           ("^--", "C3", "1st-order PT (Toda + h₀)"),
+           ("D-", "C2", "2nd-order PT (Toda + h₀ + H₂)")]
+    sup2 = ("averaged Hamiltonian H̄(J) = H_T + h₀ + H₂ of plain Toda (exactly integrable) vs "
+            "Hénon–Heiles (numerical orbits)")
+
+    # ---------------- loop side
+    fig, ax = plt.subplots(1, 3, figsize=(17.5, 5.4), layout="constrained")
     a = ax[0]
-    a.plot(R[:, 0], R[:, 1], "ko-", lw=2, label="HH (loop orbit's residue)")
-    a.plot(R[:, 0], R[:, 2], "s--", color="C0", label="Toda, H_T (zeroth order)")
-    a.plot(R[:, 0], R[:, 3], "^-", color="C3", label="Toda + h₀ (first order)")
-    a.plot(R[:, 0], R[:, 4], "D-", color="C2", label="Toda + h₀ + H₂ (second order)")
-    a.set(xlabel="energy E", ylabel="rotation number ρ about the loop orbit",
-          title="(a) Loop rotation number: HH vs integrable references")
+    a.plot(R[:, 0], R[:, 1], "ko-", lw=2, label="HH (numerical: loop orbit's residue)")
+    for o, (m, c, lab) in enumerate(ORD):
+        a.plot(R[:, 0], R[:, 2 + o], m, color=c, label=lab)
+    a.set(xlabel="HH energy E", ylabel="rotation number ρ about the loop orbit",
+          title="(a) Rotation number of the loop orbit vs energy")
     a.legend(fontsize=8)
     for k, E in enumerate((0.105, 0.125)):
         b = ax[k + 1]
         d = np.load(ROOT / "results" / f"loop_chains_E{E:.5f}.npz")
-        b.plot(d["ys"], d["rho"], "k.", ms=2, label="HH, measured (orbits on p_y = 0)")
-        b.plot(d["ys"], d["rho_T"], "--", color="C0", label="Toda")
-        b.plot(d["ys"], d["rho_B"], "-", color="C3", label="Toda + h₀")
+        b.plot(d["ys"], d["rho"], "k.", ms=2, label="HH (numerical orbits launched on p_y = 0)")
+        b.plot(d["ys"], d["rho_T"], ORD[0][0][1:], color="C0", label=ORD[0][2])
+        b.plot(d["ys"], d["rho_B"], "--", color="C3", label=ORD[1][2])
         # second order: map each line point through its Toda u, as loop_chains does for rho_B
         g = grids[E]
         us = np.linspace(U_MIN + 0.02, 0.97, 60)
@@ -218,13 +216,29 @@ def plot(R, grids, T):
         yb, rb = d["ys"][ok], d["rho_B"][ok]
         o = np.argsort(rb)
         y_of = np.interp(r1, rb[o], yb[o], left=np.nan, right=np.nan)
-        b.plot(y_of, r2, "-", color="C2", lw=2, label="Toda + h₀ + H₂")
-        b.set(xlabel="y on the line p_y = 0  (X point → loop centre)", ylabel="rotation number about the loop orbit",
-              title=f"({'bc'[k]}) Rotation-number profile, E = {E}", ylim=(0, 0.45))
+        b.plot(y_of, r2, "-", color="C2", lw=2, label=ORD[2][2])
+        b.set(xlabel="y of the launch point on the line p_y = 0 of the section  (X point → loop orbit)",
+              ylabel="rotation number about the loop orbit",
+              title=f"({'bc'[k]}) Rotation-number profile across the loop side, HH energy E = {E}",
+              ylim=(0, 0.45))
         b.legend(fontsize=8, loc="upper left")
-    fig.suptitle("A twist-corrected integrable reference: Toda's Hamiltonian plus the 1st- and 2nd-order "
-                 "averages of Δ, H_ref(J) = H_T + h₀ + H₂", fontsize=12)
-    fig.savefig(ROOT / "figures" / "second_order.png")
+    fig.suptitle("Does second-order averaging fix Toda's loop-orbit frequencies?   Section x = 0, p_x > 0\n"
+                 + sup2, fontsize=12)
+    fig.savefig(ps.figpath("second_order__loop.png"))
+    plt.close(fig)
+
+    # ---------------- stable triple orbit
+    fig, d = plt.subplots(figsize=(7.4, 5.4), layout="constrained")
+    d.plot(T[:, 0], T[:, 1], "ko-", lw=2, label="HH (numerical: stable triple orbit's residue)")
+    for o, (m, c, lab) in enumerate(ORD):
+        d.plot(T[:, 0], T[:, 2 + o], m, color=c, label=f"pendulum with the twist of {lab}")
+    d.set(xlabel="HH energy E", ylabel="rotation number about the stable triple orbit",
+          title="Libration rotation number at the triple-orbit island centre", ylim=(0, 0.52))
+    d.legend(fontsize=8, loc="upper left")
+    fig.suptitle("Does second-order averaging fix the triple-orbit island's libration frequency?\n"
+                 "pendulum model of the (0, 3) resonance on the resonant Toda torus vs HH", fontsize=11)
+    fig.savefig(ps.figpath("second_order__triple.png"))
+    plt.close(fig)
 
 
 if __name__ == "__main__":

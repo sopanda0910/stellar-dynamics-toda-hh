@@ -12,7 +12,7 @@ Re h_K = -|h_K|: a check of the predicted phase.
 
 Reads results/resonances_E*.npz and results/islands_compare.txt; writes
 results/islands_phase_line.npz (the per-point torus data),
-results/islands_phase.txt and figures/islands_phase.png
+results/islands_phase.txt and figures/03_first_order_toda/islands_phase.png
 
 Usage: python scripts/islands_phase.py           build 6 x 70 tori (Pool(12); ~3.5 s per torus,
                                                   i.e. ~25 min on one core), table + figure
@@ -117,12 +117,12 @@ def table(L):
     return R
 
 
-def plot(L, R, out=ROOT / "figures" / "islands_phase.png", energies=ENERGIES):
+def plot(L, R, out=ps.figpath("islands_phase.png"), energies=ENERGIES):
+    """Six panels, one per HH energy: first-order pendulum energy along the line y = 0.
+    The width-vs-E summary (HH, maximum width, with phase) is phase3_summary.png (a)."""
     ps.use()
-    fig = plt.figure(figsize=(17, 9.4), layout="constrained")
-    gs = fig.add_gridspec(2, 4, width_ratios=[1, 1, 1, 1.15])
-    panels = [fig.add_subplot(gs[r, c]) for r in range(2) for c in range(3)]
-    for a, E in zip(panels, energies):
+    fig, axs = plt.subplots(2, 3, figsize=(14, 9.2), layout="constrained")
+    for a, E in zip(axs.ravel(), energies):
         r = pendulum_line(E, L)
         row = R[np.argmin(abs(R[:, 0] - E))]
         y = r["Hp"] / (2 * r["hK"])
@@ -133,52 +133,25 @@ def plot(L, R, out=ROOT / "figures" / "islands_phase.png", energies=ENERGIES):
         a.plot([row[3], row[4]], [1, 1], "x", ms=8, mew=2, color="C1", zorder=5)
         a.axvline(r["pc"], color="C2", lw=1, ls=":")
         a.set_ylim(-1.5, 4)
-        a.set_title(f"E = {E:.4f}   width: HH {row[2] - row[1]:.3f}, "
-                    f"pendulum {row[6] - row[5]:.3f}", fontsize=10)
-        a.set_xlabel("p_y on the line y = 0   (section x = 0, p_x > 0)")
+        a.set_title(f"HH energy E = {E:.4f}\n"
+                    f"width on y = 0:  HH {row[2] - row[1]:.3f},  1st-order PT with phase {row[6] - row[5]:.3f}")
+        a.set_xlabel("p_y on the line y = 0 of the section")
         a.set_ylabel("pendulum energy  H_pend / 2|h_K|")
-    b = fig.add_subplot(gs[0, 3])
-    b.plot(R[:, 0], R[:, 2] - R[:, 1], "o-", color="k", label="HH measured (separatrix)")
-    b.plot(R[:, 0], R[:, 4] - R[:, 3], "x--", color="C1", mew=2, ms=8,
-           label="pendulum, maximum width (no phase)")
-    b.plot(R[:, 0], R[:, 6] - R[:, 5], "^-", color="C3", label="pendulum with resonance phase")
-    b.axvline(0.135, color="0.6", ls=":", lw=1)
-    b.text(0.1345, 0.085, "stable triple orbit\nturns unstable", ha="right", fontsize=8, color="0.35")
-    b.set(xlabel="energy E", ylabel="island width on the line y = 0  (Δp_y)",
-          title="Width of the (0,3) island vs E")
-    b.legend(loc="upper left", fontsize=8)
-    leg = fig.add_subplot(gs[1, 3])
-    leg.axis("off")
     handles = [
         plt.Line2D([], [], color="k", lw=1.6,
-                   label="H_pend = ½ G p² + 2 Re h_K  on the torus through each point"),
+                   label="1st-order PT: H_pend = ½ G p² + 2 Re h_K on the Toda torus through each point"),
         plt.Line2D([], [], color="C3", lw=1, ls="--", label="separatrix level H_pend = 2|h_K|"),
         plt.matplotlib.patches.Patch(color="C3", alpha=0.35,
-                                     label="predicted island interior (H_pend < 2|h_K|)"),
+                                     label="1st-order PT: predicted island interior (H_pend < 2|h_K|)"),
         plt.matplotlib.patches.Patch(color="C0", alpha=0.18,
-                                     label="HH island on y = 0 (from the X-point manifolds)"),
+                                     label="HH (numerical): island on y = 0, from the X-point manifolds"),
         plt.Line2D([], [], ls="none", marker="x", ms=8, mew=2, color="C1",
-                   label="edges of the maximum-width prediction"),
-        plt.Line2D([], [], color="C2", lw=1, ls=":",
-                   label="island centre p_y = √(2E)/2 (stable triple orbit)"),
+                   label="1st-order PT, maximum width (no phase): edges"),
+        plt.Line2D([], [], color="C2", lw=1, ls=":", label="island centre: stable triple orbit"),
     ]
-    leg.legend(handles=handles, loc="upper left", fontsize=8.5, title="symbols in the six panels",
-               title_fontsize=9)
-    leg.text(0.0, 0.5,
-             "p = (I − I_r) / |K·Ω^I| is the resonant action (I = Hénon's\n"
-             "integral of the point, I_r = 0 on the resonant torus).\n"
-             "Each torus is built through the point itself, so its angles\n"
-             "are 0 there and the resonant term of Δ is 2 Re h_K.\n"
-             "Re h_K / |h_K| at the island centre, E = 0.03 ... 0.145:\n  "
-             + ", ".join(f"{v:+.4f}" for v in R[:, 7]) + "\n"
-             "(−1 = stable point exactly on the line orbit).\n"
-             "Above E ≈ 0.135 the HH island breaks up: the pendulum\n"
-             "cannot follow (E = 0.145 fails).",
-             transform=leg.transAxes, va="top", fontsize=8.5, color="0.2")
-    fig.suptitle("Full pendulum with the resonance phase: where along y = 0 does the (0,3) "
-                 "triple-orbit island lie, and how wide is it?\n"
-                 "Predicted interior (red) vs HH island (blue); island width vs E on the right",
-                 fontsize=12)
+    fig.legend(handles=handles, loc="outside lower center", ncol=2, fontsize=9)
+    fig.suptitle("Triple-orbit island (K = (0,3)) along the line y = 0 of the HH section x = 0, p_x > 0: "
+                 "first-order pendulum with the resonance phase vs HH", fontsize=12)
     fig.savefig(out)
 
 
