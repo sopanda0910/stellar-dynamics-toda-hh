@@ -45,7 +45,7 @@ Run time is ~3 min on 14 processes; `--plot` redraws the figure.
   - HH has the *large* one: 0.198 at E = 1/12, 0.325 at 0.125, and above 1/2 (period-doubled) from E ≈ 0.147.
   - Adding Toda's quartic term to HH *reduces* the span steadily: at E = 0.125, β = 0, 0.1, 0.3, 0.5, 1 give $\rho_\text{loop}$ = 0.325, 0.274, 0.204, 0.154, 0.069.
 - **H1 holds as a threshold.**
-  - No potential with $\rho_\text{loop}<0.19$ has a chaotic fraction above 10⁻³. Two points at 0.15–0.16 have 5×10⁻⁴.
+  - No potential with $\rho_\text{loop}<0.188$ has a chaotic fraction above 10⁻³ (one at 0.1895 has 0.9%). Two points at 0.15–0.16 have 5×10⁻⁴.
   - Every potential with $\rho_\text{loop}>0.27$ has more than 9%.
   - In between (0.19–0.27, around the 1/5 and 1/4 resonances), the chaos ranges from 0 to 58%.
 - **The anisotropy strength decides within the threshold band.**

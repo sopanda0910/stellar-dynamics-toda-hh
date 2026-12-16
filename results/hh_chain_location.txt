@@ -1,0 +1,3 @@
+HH's own chain locations at E = 0.105 (section area, HH units): A where the fitted rho(A) of HH tori equals 1/q
+  1/5: HH 0.0672 +- 0.0001 (fits: 0.0672, 0.0671, 0.0672, 0.0672);  mapped resonant torus 0.0674
+  1/8: HH 0.1673 +- 0.0001 (fits: 0.1673, 0.1674, 0.1672, 0.1672);  mapped resonant torus 0.1675

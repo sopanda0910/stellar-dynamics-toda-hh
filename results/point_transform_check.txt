@@ -1,0 +1,11 @@
+Point transformation + n1 <= 8 vs no transformation + n1 <= 14, HH energy E = 0.105
+== 1/5: point transformation (alpha, beta, lam, gam) = (+0.0779, +0.0186, -0.0001, -0.0012); 132 modes (no transformation: 230)
+  J'_res = (0.181078, 0.162736)  [no transformation (0.181078, 0.162737)];  rms(H - <H>)/E 5.80e-05
+  |h_K| new angles 8.7164e-06;  HH barrier 8.6937e-06;  ratio 1.0026  [no transformation: 1.0024]
+  full island width 0.0334  [no transformation 0.0332];  d rho/dA -0.7832
+  HH orbits' mean distance from the image torus: elliptic 2.0e-03, hyperbolic 2.1e-03
+== 1/8: point transformation (alpha, beta, lam, gam) = (+0.0945, +0.0117, -0.0000, -0.0000); 135 modes (no transformation: 233)
+  J'_res = (0.185499, 0.139898)  [no transformation (0.185499, 0.139897)];  rms(H - <H>)/E 4.18e-05
+  |h_K| new angles 6.3706e-06;  HH barrier 6.3661e-06;  ratio 1.0007  [no transformation: 1.0012]
+  full island width 0.0296  [no transformation 0.0297];  d rho/dA -0.7533
+  HH orbits' mean distance from the image torus: elliptic 8.2e-04, hyperbolic 6.8e-04

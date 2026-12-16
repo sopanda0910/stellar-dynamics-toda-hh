@@ -1,0 +1,15 @@
+1/5 resonant torus J'_res = (0.181078, 0.162737), HH energy E = 0.105; rms(H - <H>)/E and |h_K| (toy angles) of the fitted map, with and without the point transformation
+  identity check: max |PT(z; 0) - z| = 2.2e-16
+  n1 <=  2 ( 38 modes) without PT: rms/E 1.19e-02  |h_K| 7.3114e-05  (nfev 80)
+  n1 <=  2 ( 38 modes) with PT   : rms/E 1.27e-03  |h_K| 6.7152e-06  (nfev 8)  PT (alpha, beta, lam, gam) = (+0.1129, +0.0149, -0.0101, -0.0394)
+  n1 <=  4 ( 69 modes) without PT: rms/E 6.60e-03  |h_K| 7.5028e-06  (nfev 15)
+  n1 <=  4 ( 69 modes) with PT   : rms/E 1.83e-04  |h_K| 8.2994e-06  (nfev 7)  PT (alpha, beta, lam, gam) = (+0.0935, +0.0087, -0.0005, -0.0052)
+  n1 <=  6 (100 modes) without PT: rms/E 9.13e-04  |h_K| 8.3000e-06  (nfev 6)
+  n1 <=  6 (100 modes) with PT   : rms/E 5.83e-05  |h_K| 8.3047e-06  (nfev 11)  PT (alpha, beta, lam, gam) = (+0.0891, +0.0167, -0.0000, -0.0003)
+  n1 <=  8 (132 modes) without PT: rms/E 2.95e-04  |h_K| 8.2923e-06  (nfev 6)
+  n1 <=  8 (132 modes) with PT   : rms/E 5.80e-05  |h_K| 8.3171e-06  (nfev 26)  PT (alpha, beta, lam, gam) = (+0.0779, +0.0186, -0.0001, -0.0012)
+  n1 <= 10 (165 modes) without PT: rms/E 1.02e-04  |h_K| 8.2196e-06  (nfev 6)
+  n1 <= 10 (165 modes) with PT   : rms/E 5.79e-05  |h_K| 8.3263e-06  (nfev 80)  PT (alpha, beta, lam, gam) = (+0.0523, +0.0453, -0.0001, -0.0020)
+  n1 <= 14 (230 modes) without PT: rms/E 5.81e-05  |h_K| 8.2063e-06  (nfev 7)
+  n1 <= 14 (230 modes) with PT   : rms/E 5.79e-05  |h_K| 8.3032e-06  (nfev 80)  PT (alpha, beta, lam, gam) = (+0.0804, -0.0815, -0.0002, -0.0038)
+  reference (n1 <= 14, no PT): rms/E 5.81e-05; resonant-term floor sqrt(2) |h_K| / E = 5.50e-05

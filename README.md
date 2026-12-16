@@ -14,11 +14,13 @@ Details live in:
 
 | Document | What it is |
 |---|---|
+| [r_updates/UPDATE.md](r_updates/UPDATE.md) | **Progress report (2026-12-16)**: the shortest complete account, with derivations and tests |
 | [docs/GUIDE.md](docs/GUIDE.md) | Project guide: physics primer, every figure, reproduction table, symbols, limitations |
 | [docs/EXPLAINER.md](docs/EXPLAINER.md) | One long readable walk-through of the early and middle stages |
 | [docs/sections/](docs/sections/) | One document per stage: method, code walkthrough, figures, numbers, caveats |
 | [docs/figures/README.md](docs/figures/README.md) | **Every figure**, by folder, with a guide per folder: what is numerical vs which order of perturbation theory, which energy and units, how to read each panel |
 | [docs/sections/method_checks.md](docs/sections/method_checks.md) | **Methodology audit**: independent checks of every step of the theory (§8 below) |
+| [docs/sections/torus_mapping_plan.md](docs/sections/torus_mapping_plan.md) | **Chirikov's criterion with mapped tori (done, E = 0.105–0.125).** Non-perturbative torus mapping (Toda member as toy, plus a point transformation) reproduces HH's 1/5 and 1/8 resonant amplitudes to ≤ 1.8%; s(1/5, 1/8) reaches 2/3 at E ≈ 0.119, where HH's last separating torus breaks. Also states exactly how the older code puts Toda tori into HH phase space, and the toy-potential class `todahh/toda_aa.py` |
 | [docs/sections/collaborator_comparison.md](docs/sections/collaborator_comparison.md) | Comparison with the collaborator's FrontierFellowship_Projects notebooks (cloned into the gitignored `external/`): their method, a numerical cross-check (tori, frequencies, h₀, H₂ agree to 1e-5), what each side can use |
 | [PLAN.md](PLAN.md) | The lab notebook: every result in the order it was obtained, including later corrections |
 

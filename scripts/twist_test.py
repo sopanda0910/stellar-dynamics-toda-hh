@@ -170,7 +170,7 @@ def plot(res):
     ax[0].set_ylabel("chaotic fraction of the section\n(log scale; grey band = exactly 0)")
     ax[0].set_title("(a) Chaos vs ρ_loop  (1/5, 1/4, 1/3 marked)")
     ax[1].set_title("(b) Chaos vs anisotropy ε")
-    ax[0].legend(loc="upper left", fontsize=8)
+    ax[1].legend(loc="lower right", bbox_to_anchor=(1, 0.12), fontsize=9)      # empty corner: no data underneath
     ps.energy_colorbar(fig, ax, lo=0.02, label="energy E of the potential (marker colour)")
     fig.suptitle("What decides how chaotic a potential is: the span of rotation numbers, or the size of the "
                  "anisotropy?\nEach point: one potential at one energy; all numerical (SALI chaos maps of the "

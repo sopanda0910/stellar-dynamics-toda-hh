@@ -39,6 +39,7 @@ FOLDERS = {
     "08_stickiness": ["stickiness", "sticky_zones", "sticky_attribution", "poisson_summary", "poisson_maps",
                       "orbit_gallery"],
     "09_method_checks": ["method_checks"],
+    "10_torus_mapping": ["torus_mapping"],
 }
 K7_CAPABLE = {"chirikov_overlap", "chirikov_dense", "chaotic_fraction", "second_order_full", "resonant_reference",
               "chaotic_layer", "second_order_layer", "second_order_layer_cal"}

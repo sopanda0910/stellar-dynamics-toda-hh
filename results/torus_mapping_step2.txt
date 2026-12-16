@@ -1,0 +1,14 @@
+== chain 1/5, K = (np.int64(1), np.int64(-4)): Fourier coefficients of H on the fitted resonant torus J'_res, HH energy E = 0.105 (member units)
+  new angles theta' = theta_T + dS/dJ': max |theta' - theta_T| = 2.52e-01 rad; det(d theta'/d theta_T) in [0.7300, 1.4001]; quadratic fit of the map parameters over the 15 tori: max rms 1.0e-06
+  |h_K|   new angles 8.7144e-06  (32^2 subgrid 8.7144e-06);  toy angles 8.2063e-06;  toy angles with modes n1 <= 10: 8.2196e-06
+  harmonics: |h_2K| 6.14e-08, |h_3K| 1.19e-09  (ratios to |h_K|: 0.007, 0.000)
+  five largest |h_k| of H in the new angles (k != 0): (1, -4): 8.71e-06, (1, -1): 5.46e-07, (2, -5): 5.42e-07, (1, -7): 5.41e-07, (0, 3): 5.37e-07
+  perturbative |h_K|: classical about the member's Toda tori, 1st order 1.1469e-06, 2nd order 7.9994e-06;  about H_ref, 1st order 9.2251e-06, 2nd order 7.5086e-06
+  HH's own barrier (stable/unstable q-orbit action difference / 4 T_q): |h_K| = 8.6937e-06;  ratios to it: mapped torus, new angles 1.0024; toy angles 0.9439; H_ref 2nd order 0.8637; classical 2nd order 0.9201
+== chain 1/8, K = (np.int64(1), np.int64(-7)): Fourier coefficients of H on the fitted resonant torus J'_res, HH energy E = 0.105 (member units)
+  new angles theta' = theta_T + dS/dJ': max |theta' - theta_T| = 4.22e-01 rad; det(d theta'/d theta_T) in [0.6401, 1.7420]; quadratic fit of the map parameters over the 15 tori: max rms 7.9e-07
+  |h_K|   new angles 6.3738e-06  (32^2 subgrid 6.3738e-06);  toy angles 4.9396e-06;  toy angles with modes n1 <= 10: 4.9542e-06
+  harmonics: |h_2K| 2.95e-08, |h_3K| 2.91e-08  (ratios to |h_K|: 0.005, 0.005)
+  five largest |h_k| of H in the new angles (k != 0): (1, -7): 6.37e-06, (13, 8): 1.00e-06, (1, -4): 8.66e-07, (1, -10): 8.16e-07, (11, 7): 5.75e-07
+  perturbative |h_K|: classical about the member's Toda tori, 1st order 3.9577e-09, 2nd order 6.7966e-07;  about H_ref, 1st order 5.7314e-06, 2nd order 4.8453e-06
+  HH's own barrier (stable/unstable q-orbit action difference / 4 T_q): |h_K| = 6.3661e-06;  ratios to it: mapped torus, new angles 1.0012; toy angles 0.7759; H_ref 2nd order 0.7611; classical 2nd order 0.1068

@@ -1,0 +1,15 @@
+E=0.1050 1/5: A_c 0.0674  |h_K| 8.7156e-06  HH 8.6937e-06  ratio 1.0025  d rho/dA -0.7863  full width 0.0333  fit rms/E 5.8e-05 (n1 <= 14, no PT; 0 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 1.7e-03, hyperbolic 2.1e-03 (radius 0.196)
+E=0.1050 1/8: A_c 0.1675  |h_K| 6.3740e-06  HH 6.3661e-06  ratio 1.0012  d rho/dA -0.7527  full width 0.0297  fit rms/E 4.6e-05 (n1 <= 14, no PT; 167 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 9.3e-04, hyperbolic 6.5e-04 (radius 0.302)
+E=0.1050: Chirikov s(1/5, 1/8) = 0.314
+E=0.1100 1/5: A_c 0.0834  |h_K| 1.7209e-05  HH 1.7160e-05  ratio 1.0029  d rho/dA -0.7840  full width 0.0458  fit rms/E 1.0e-04 (n1 <= 14, no PT; 1 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 2.4e-03, hyperbolic 2.8e-03 (radius 0.222)
+E=0.1100 1/8: A_c 0.1828  |h_K| 1.1270e-05  HH 1.1272e-05  ratio 0.9998  d rho/dA -0.7714  full width 0.0381  fit rms/E 7.2e-05 (n1 <= 14, no PT; 277 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 1.8e-03, hyperbolic 1.2e-03 (radius 0.321)
+E=0.1100: Chirikov s(1/5, 1/8) = 0.422
+E=0.1150 1/5: A_c 0.0994  |h_K| 3.0974e-05  HH 3.0871e-05  ratio 1.0033  d rho/dA -0.7832  full width 0.0600  fit rms/E 1.7e-04 (point transformation + n1 <= 8; 147 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 3.5e-03, hyperbolic 4.1e-03 (radius 0.250)
+E=0.1150 1/8: A_c 0.1977  |h_K| 1.9034e-05  HH 1.9253e-05 [cont]  ratio 0.9887  d rho/dA -0.7961  full width 0.0475  fit rms/E 1.0e-04 (point transformation + n1 <= 8; 330 grid points extrapolated)  HH orbits' distance from mapped torus - (radius 0.343)
+E=0.1150: Chirikov s(1/5, 1/8) = 0.547
+E=0.1200 1/5: A_c 0.1152  |h_K| 5.2083e-05  HH 5.1871e-05  ratio 1.0041  d rho/dA -0.7849  full width 0.0759  fit rms/E 2.6e-04 (point transformation + n1 <= 8; 255 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 4.4e-03, hyperbolic 5.2e-03 (radius 0.275)
+E=0.1200 1/8: A_c 0.2119  |h_K| 3.1159e-05  HH 3.1716e-05 [cont]  ratio 0.9824  d rho/dA -0.8201  full width 0.0584  fit rms/E 1.6e-04 (point transformation + n1 <= 8; 797 grid points extrapolated)  HH orbits' distance from mapped torus - (radius 0.363)
+E=0.1200: Chirikov s(1/5, 1/8) = 0.694
+E=0.1250 1/5: A_c 0.1305  |h_K| 8.3540e-05  HH 8.3189e-05  ratio 1.0042  d rho/dA -0.8026  full width 0.0924  fit rms/E 3.7e-04 (point transformation + n1 <= 8; 339 grid points extrapolated)  HH orbits' distance from mapped torus elliptic 6.9e-03, hyperbolic 5.8e-03 (radius 0.299)
+E=0.1250 1/8: A_c 0.2256  |h_K| 5.0594e-05  HH 5.0783e-05 [cont]  ratio 0.9963  d rho/dA -0.8519  full width 0.0710  fit rms/E 2.5e-04 (point transformation + n1 <= 8; 1009 grid points extrapolated)  HH orbits' distance from mapped torus - (radius 0.383)
+E=0.1250: Chirikov s(1/5, 1/8) = 0.859

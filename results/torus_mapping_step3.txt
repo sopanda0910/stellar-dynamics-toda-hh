@@ -1,0 +1,16 @@
+== chain 1/5, K = (np.int64(1), np.int64(-4)), HH energy E = 0.105  (areas in HH units)
+  resonant torus at A = 0.0674;  |h_K| = 8.7144e-06 (step 2);  section crossing frequency omega = 1.17484 (member units)
+  twist on the energy shell: d rho/dA = -0.7889 (mapped tori);  HH's own tori either side: -0.7845 (linear term of a quadratic fit, 176 tori)
+  pendulum full width (max) 2 x 4 sqrt(pi |h_K| / (omega |d rho/dA|)) = 0.0332;  angle-averaged gap (2/pi) x width = 0.0212
+     [fixed-I pendulum with G = K.H''.K = +85.0985: full width 0.0332]
+  HH measured: gap in unlocked tori at rho = p/q 0.0220  [plateau gap 0.0243];  width implied by HH's barrier and HH's shear 2 sqrt(2|dS|/(q rho')) uses the same pendulum relation
+  split of island centres and X points from d|h_K|/dp = +3.154e-03: |A_stable - A_unstable| = 0.0027; island centres outside the resonant torus
+== chain 1/8, K = (np.int64(1), np.int64(-7)), HH energy E = 0.105  (areas in HH units)
+  resonant torus at A = 0.1675;  |h_K| = 6.3738e-06 (step 2);  section crossing frequency omega = 1.13156 (member units)
+  twist on the energy shell: d rho/dA = -0.7518 (mapped tori);  HH's own tori either side: -0.7575 (linear term of a quadratic fit, 81 tori)
+  pendulum full width (max) 2 x 4 sqrt(pi |h_K| / (omega |d rho/dA|)) = 0.0297;  angle-averaged gap (2/pi) x width = 0.0189
+     [fixed-I pendulum with G = K.H''.K = +199.9678: full width 0.0297]
+  HH measured: gap in unlocked tori at rho = p/q 0.0170  [plateau gap 0.0235];  width implied by HH's barrier and HH's shear 2 sqrt(2|dS|/(q rho')) uses the same pendulum relation
+  split of island centres and X points from d|h_K|/dp = -3.235e-03: |A_stable - A_unstable| = 0.0019; island centres inside the resonant torus
+
+Chirikov parameter for 1/5 and 1/8 at E = 0.105: s = (half-width 1/5 + half-width 1/8) / separation = (0.0166 + 0.0148) / 0.1001 = 0.314

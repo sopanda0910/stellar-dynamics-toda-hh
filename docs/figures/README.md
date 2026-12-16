@@ -133,6 +133,15 @@ integrable one, Toda:
 - [`method_checks__torus_shape.png`](../../figures/09_method_checks/method_checks__torus_shape.png)
 - [`method_checks__torus_shape_scaling.png`](../../figures/09_method_checks/method_checks__torus_shape_scaling.png)
 
+### [10_torus_mapping](10_torus_mapping.md): Torus mapping for the Chirikov test
+
+- [`torus_mapping__step1.png`](../../figures/10_torus_mapping/torus_mapping__step1.png)
+- [`torus_mapping__step2.png`](../../figures/10_torus_mapping/torus_mapping__step2.png)
+- [`torus_mapping__step3.png`](../../figures/10_torus_mapping/torus_mapping__step3.png)
+- [`torus_mapping__scan.png`](../../figures/10_torus_mapping/torus_mapping__scan.png)
+- [`torus_mapping__hh_checks.png`](../../figures/10_torus_mapping/torus_mapping__hh_checks.png)
+- [`torus_mapping__sos.png`](../../figures/10_torus_mapping/torus_mapping__sos.png)
+
 ### archive_k1le3
 
 Superseded versions of the `--k7` figures made with Fourier harmonics k₁ ≤ 3 only. They are kept so the effect of the truncation can be seen ([../sections/method_checks.md](../sections/method_checks.md) §6, [../sections/better_reference.md](../sections/better_reference.md) §9). Do not use them for results.

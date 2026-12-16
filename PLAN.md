@@ -820,3 +820,66 @@ Each step was checked against something computed independently.
   - DOP853 = Yoshida-6 to 3e-10 (after fixing my own comparison: the t = 0 launch event offset the crossing lists
     by one).
 - **Gallery** (`sos_gallery.py`): `figures/01_hh_phase_space/sos_gallery__{low,high}.png`.
+
+## Toy-potential class and torus-mapping plan (2026-12-08)
+
+- **New `todahh/toda_aa.py`, class `TodaAA`.** It provides the Toda (or member κΦ_T(a x)) toy potential's
+  angle–action maps: xp(θ, J), aa(z), H(J), Ω(J), ∂Ω/∂J and ∂(x, p)/∂J.
+  - It uses one continuous basis over u ∈ (−1, 1). u < 0 is reached through the exact mirror symmetry, and the
+    π shift of the θ₁ origin there is verified.
+  - `tests/test_toda_aa.py` (12 tests) shows it reproduces the stored tori on both sides of u = 0 and round-trips
+    to 1e-8, with Ω = ∂H/∂J, a canonical map, and correct member scaling.
+- **Plan** `docs/sections/torus_mapping_plan.md`: replace classical perturbation theory's Toda-torus h_K by h_K on
+  mapped tori threading two neighbouring chains (loop 1/5 and 1/8), then the pendulum widths and Chirikov
+  overlap vs E. A numerical check closes each step.
+  - Awaiting a decision on the toy (member proposed) and the chains and energy before starting.
+- **Step 1 done** (`scripts/torus_mapping.py`, plan §4).
+  - Fitted torus maps (230 modes, n₁ ≤ 14; n₁ ≤ 6 was not converged) make H flat on the 1/5 and 1/8 resonant tori
+    to 5.8e-5 and 4.6e-5 of E, against 1.5e-3 and 3.3e-3 at first order. The residual is the resonant harmonic K
+    alone.
+  - The image tori pass through HH's island centres and X points within ~5–8% of the island half-width, 4–10×
+    closer than the first-order map.
+  - The resonant tori are at section areas 0.0674 and 0.1675 vs HH's own 0.0672 and 0.1673 (± 0.0001,
+    `hh_chain_location.py`; the 0.0665 / 0.1666 quoted earlier were H_ref's predictions, not HH measurements).
+  - The 1/5 centre/X-point split around J′_res is physical (action-dependent |h_K|).
+  - Waiting for the go-ahead on step 2.
+- **Step 2 done** (`torus_mapping.py step2`, plan §5).
+  - h_K of H in the new angles on the mapped resonant tori: 8.714e-6 (1/5) and 6.374e-6 (1/8), member units.
+  - HH's own barrier, ΔS/(4T_q κ), gives 8.694e-6 and 6.366e-6: agreement to 0.24% and 0.12%.
+  - The perturbative values are off: PT about H_ref by 6–24%; classical about Toda tori by 8% to 1600×. The toy
+    angles instead of the new angles are 6% and 22% low.
+  - Converged in grid and mode set; one dominant harmonic.
+  - Waiting for the go-ahead on step 3.
+- **Step 3 done at E = 0.105** (`torus_mapping.py step3`, plan §6).
+  - Twist dρ/dA from the mapped tori matches HH's tori to 0.5–0.8%.
+  - Island full widths 0.0332 and 0.0297 vs HH barrier widths 0.0332 and 0.0298.
+  - Centre/X-point splits +0.0027 / −0.0019 predicted vs +0.0028 / −0.0015 measured.
+  - Chirikov s(1/5, 1/8) = 0.31 (no overlap, as in HH).
+  - Proposed next: an energy scan (~2 h) for the s = 2/3 and 1 crossings vs HH's breakup of the last separating
+    torus.
+- **Point transformation in front of the toy** (`scripts/point_transform.py`, plan §7).
+  - r = R(1 + αR² + βR⁴ + λR sin3Φ), φ = Φ + γR² cos3Φ, momenta by the transpose-inverse Jacobian, so canonical.
+  - Fitted jointly with S. It reaches the residual floor at n₁ ≤ 6–8 (100–132 modes) instead of n₁ ≤ 14 (230).
+    The fitted transformation is a radial stretch, α ≈ 0.08–0.09.
+  - At E = 0.105 the h_K ratios and widths are unchanged (1/5: 1.0026 vs 1.0024; 1/8: 1.0007 vs 1.0012).
+- **Energy scan done** (`scripts/torus_mapping_scan.py`, plan §8, figure `10_torus_mapping/torus_mapping__scan.png`).
+  - E = 0.105–0.125; point transformation + n₁ ≤ 8 at E ≥ 0.115.
+  - Mapped h_K matches HH's barrier to ≤ 0.4% (1/5) and ≤ 1.8% (1/8) at every energy.
+  - Chirikov s(1/5, 1/8) = 0.31, 0.42, 0.55, 0.69, 0.86. s = 2/3 at E ≈ 0.119; s = 1 at E ≈ 0.129 (extrapolated).
+  - HH's last torus between the chains breaks at E ≈ 0.119 ± 0.0015 (`--breakup`, 400 launches per energy).
+  - So the empirical 2/3 threshold matches; s = 1 overshoots, as expected with only two chains.
+  - HH's 1/8 pair at E ≥ 0.115 needed energy continuation (`scripts/hh_chain_continuation.py`). The scan's
+    torus-seeded search missed the high-trace unstable orbit, and at 0.125 the centre has period-doubled
+    (trace −3.12).
+  - Open: in-between chains (2/11, 1/6, 2/13, 1/7) for a threshold-free test; wider toy grid for 1/8 above 0.12.
+
+## Update for Binney (2026-12-16, `r_updates/`)
+
+- `r_updates/UPDATE.md` (report), `DERIVATIONS.md` (proofs), `code/worked_example.py`, `figures/` (copies).
+- New checks made for it:
+  - `pendulum_stability_check.py`: pendulum from mapped tori vs the traces of HH's 1/5 and 1/8 orbits.
+  - `hh_chain_location.py`: HH's own chain areas.
+  - `torus_mapping_sos.py`: mapped tori on HH's section.
+  - A 120-degree rotation shifts both Toda angles by 2 pi/3, which proves the rule k1 + k2 = 0 (mod 3).
+- Corrected: the 1/8 stable orbit does have points on p_y = 0; true toy-grid extrapolation counted (plan section 8).
+- `torus_mapping*.py` and `point_transform.py` commented; steps 2-3 and the E = 0.105 scan reproduce the stored results.

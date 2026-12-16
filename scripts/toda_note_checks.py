@@ -257,7 +257,7 @@ def fig_stepping(tors):
     a.set(aspect="equal", xlabel="x", ylabel="y",
           title=f"the cuts on one Toda torus (Toda energy E_T = 1/12, I = {show.I:+.3f})\n"
                 "solid: the cut wraps the torus; dotted: a contractible loop (∮p·dq = 0); ★ = start")
-    a.legend(fontsize=7.3, loc="lower left", framealpha=0.92)
+    a.legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)      # below the axes: off the data
     b = ax[1]
     for name in CUTS:
         for kind, mk in (("wrap", "o"), ("contr", "x")):
