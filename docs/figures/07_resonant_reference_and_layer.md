@@ -222,3 +222,62 @@ uncalibrated vs HH):
 actions), so agreement *at the island centre* is not a prediction; the rotation profile away from the centre,
 the chains and the edges are. Same series-validity caveat near the separatrix as the uncalibrated figures (at
 0.125 the red fans reach area 0.14 on the island side, past the separatrix at 0.092).
+
+## separatrix_three_ways.png
+
+**Made by:** `scripts/separatrix_three_ways.py` (a few minutes; curves cached in `results/separatrix_three_ways.pkl`).
+
+**What is computed.** The edge of the triple-orbit island at HH energy E = 0.105, section x = 0, p_x > 0, HH units.
+- **(a) HH (numerical):** the separatrix, i.e. the manifolds of the unstable triple orbit (`islands_compare.py`), with the
+  stable triple orbits.
+- **(b) Toda, fitted member (zeroth order):** its tori u = ±0.25, ±0.5, ±0.8 and u = 0, each at the Toda energy where the
+  second-order averaged Hamiltonian equals E.
+- **(c) H_ref, second order:** its separatrix and one torus on each side, drawn with Toda's (θ, J) as coordinates.
+HH's separatrix is repeated faintly in (b) and (c).
+
+**What it shows.** Toda has one family of tori and no island. H_ref's separatrix lies on HH's.
+
+**Caveat.** H_ref's curves are drawn without the generator, as in `method_checks__torus_shape.png`.
+
+## resonance_staircase.png
+
+**Made by:** `scripts/resonance_staircase.py` (seconds; from `second_order_layer_k7_E*.pkl`, `hh_rho_area_E*.npz` and
+`resonance_overlap_E*.pkl`).
+
+**What is computed.** ρ against enclosed area at E = 0.0833, 0.105 and 0.125, loop side (left) and island side (right).
+- **HH (numerical):** regular tori (grey), orbits locked in chains (orange), last regular torus (dotted).
+- **Theory:** H_ref's ρ(A) (green). Every primary chain about H_ref (second order, k₁ ≤ 7) is a bar at ρ = p/q as wide as
+  its islands: blue if isolated, red if it overlaps a neighbour (2/3 rule). Thin bars are p ≥ 2 chains, shown but not used in
+  the rule. Boxes are the 1/5, 2/13 and 1/8 widths from torus mapping. Pink is the predicted chaotic layer.
+
+**What it shows.** Where the bars are separated HH has tori between them; where they overlap HH has none. At E = 0.125
+the overlap reaches the 1/5 chain on the loop side.
+
+**Caveat.** At E = 0.125 the island side is predicted too chaotic (edge 0.051 vs HH 0.022): uncalibrated H_ref.
+
+## overlap_chaos_map__E0.105.png, overlap_chaos_map__E0.125.png
+
+**Made by:** `scripts/overlap_chaos_map.py` (about 80 s per energy with 8 workers, `NPROC` sets the number; below-normal
+priority). It needs `results/structural_rows_k7_ext_E{E}.pkl` from `scripts/extend_rows.py` for pixels near y ≈ 0, whose
+Toda energy is above the stored grid.
+
+**What is computed.** A pixel-by-pixel test on the 120 × 120 HH SALI chaos map.
+- Each pixel is mapped to the member's coordinates, then to its Toda torus (seeded from the grid frequencies) and angles.
+- That gives its H_ref energy, and from it its side of the separatrix and its enclosed area.
+- **Class:** predicted chaotic if the area is beyond the 2/3-rule layer edge; island band if inside an isolated chain;
+  regular otherwise.
+- Mirror symmetry p_y → −p_y halves the work.
+
+**How to read it.**
+- (a) Theory classes.
+- (b) HH SALI (chaotic below 1e-8 at t = 3000), with the predicted-zone outline.
+- (c), (d) Every chain as the band of area its islands take, with the edges.
+
+**Key numbers.**
+
+| E | pixels classed alike | HH-chaotic pixels inside the predicted zone | predicted-zone pixels HH finds chaotic |
+|---|---|---|---|
+| 0.105 | 91% | 94% | 66% |
+| 0.125 | 77% | 79% | 80% |
+
+**Caveat.** At 0.125 uncalibrated H_ref under-predicts the island-side regular core.

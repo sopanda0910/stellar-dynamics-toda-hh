@@ -18,6 +18,7 @@ All commands are run from the repository root with the venv interpreter.
 | `chaos_maps_hh.png` | Where on the HH section is the motion chaotic, at five energies? |
 | `regular_fraction_hh.png` | How does the regular fraction fall with E, and how much does integration time matter? |
 | `periodic_orbits_hh.png` | What do the HH period-1 orbits look like in (x, y)? |
+| `chain_orbits__loop.png`, `chain_orbits__more.png` | What do the orbits of the 1/5, 1/8, 2/13 and 1/6 island chains look like? |
 | `periodic_families_hh.png` | At what energies does each period-1 family change stability? |
 
 ---
@@ -297,3 +298,26 @@ period T, and the Greene residue R = (2 − Tr M)/4 of the 2 × 2 monodromy M of
 - **The HH loop island** (right) shrinks and at 0.163 splits into the period-2 pair described in folder 08.
 
 **Caveats.** t = 1500 is short. Sticky orbits can look regular, and thin chains are only partly filled.
+
+## chain_orbits__loop.png, chain_orbits__more.png
+
+**Made by:** `scripts/chain_orbits.py`: `.venv/Scripts/python scripts/chain_orbits.py` (about a minute; periodic orbits from
+`results/chain_barrier.txt`).
+
+**What is computed.** HH orbits (numerical) at HH energy E = 0.105, one row per island chain: 1/5 and 1/8 (`__loop`), 2/13 and
+the 1/6 chain inside the triple-orbit island (`__more`).
+- The chain's stable and unstable q-periodic orbits (Newton-converged).
+- An orbit trapped in the chain, launched a quarter of the way from a stable point towards the nearest unstable one.
+
+**How to read it.**
+- **Left:** section x = 0, p_x > 0. Grey: HH orbits for context. Blue circles: the stable periodic orbit, i.e. the island
+  centres. Red crosses: the unstable one, i.e. the X points. Green: crossings of the trapped orbit, which ring the q islands.
+- **Middle:** the stable periodic orbit in the (x, y) plane over one period, coloured by time / period. Blue circles: its q
+  upward crossings of x = 0 (the same points as on the left). Red dashed: the unstable periodic orbit. Black: zero-velocity
+  curve.
+- **Right:** the trapped orbit in (x, y): a thickened copy of the stable orbit.
+
+**What it shows.** A 1/q chain about the loop orbit is a rosette that closes after q section crossings while turning once round
+the loop orbit. The 1/6 chain lives inside the triple-orbit island, so its orbit is a narrow band along one symmetry axis.
+
+**Caveat.** One energy only.

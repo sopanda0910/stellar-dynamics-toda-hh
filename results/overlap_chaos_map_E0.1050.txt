@@ -1,0 +1,5 @@
+HH energy E = 0.105: theory (H_ref, 2nd order, 2/3 rule) against HH's SALI chaos map, 10420 pixels
+  pixels classified the same (chaotic / not): 0.910
+  HH-chaotic pixels inside the predicted overlap zone: 0.941
+  predicted-overlap pixels that HH finds chaotic: 0.661
+  loop side: layer edge 0.2014, separatrix 0.2467;  island side: layer edge 0.0432, separatrix 0.0650 (areas, HH units)

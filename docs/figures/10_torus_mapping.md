@@ -96,3 +96,120 @@ only there.
 **Made by.** `scripts/torus_mapping_sos.py` (curves cached). Grey: numerical HH orbits. Blue, red: section curves of the mapped
 1/5 and 1/8 resonant tori. At E = 0.105 tori separate the chains; at 0.120 chaotic orbits fill the gap. The small kink in the
 red curve near y = -0.1 at E = 0.120 is where the map extrapolates beyond its toy grid.
+
+## `torus_mapping__breakup_sections.png`, `torus_mapping__breakup_rho.png`: Chirikov's criterion in action
+
+**Made by.** `scripts/chirikov_sequence.py` (orbits cached in `results/chirikov_sequence.pkl`; `--recompute`).
+
+**What is computed.** HH (numerical) at E = 0.105, 0.110, 0.115, 0.1175, 0.120 and 0.125. 220 orbits per energy are launched
+on p_y = 0 between the left edge of the section and the loop orbit, integrated to t = 3000. Each is classified as a surviving
+torus round the loop orbit, locked in a chain (ρ within 2e-5 of p/q with q ≤ 60), or chaotic (SALI < 1e-6).
+
+- **`__breakup_sections`:** the section at each energy. Tori are coloured by ρ, locked orbits orange, chaotic orbits black.
+  The panel title counts the tori with 1/8 < ρ < 1/5.
+- **`__breakup_rho`:** ρ against enclosed area for the surviving tori, with the 1/5 and 1/8 chains from torus mapping.
+  - Light band: the maximum width W used in s.
+  - Dark band: the angle-averaged width (2/π)W, the area the islands take from the tori.
+  - The theory at 0.1175 is interpolated between the scan energies.
+
+**What it shows.** The tori between the chains thin out and vanish between E = 0.1175 and 0.120. At every energy HH's tori end
+at the edges of the dark bands.
+
+**Caveat.** Finite sampling (220 orbits) and finite time; the counts differ from `torus_mapping_breakup.txt` (400 orbits).
+
+## `torus_mapping__widths.png`: island widths by method
+
+**Made by.** `scripts/width_comparison.py` (seconds; from stored results).
+
+**What is computed.** HH energy E = 0.105, areas in HH units.
+- **Top:** HH's tori near the 1/5 and 1/8 chains (numerical), with the gap each chain cuts.
+- **Bottom:** the full island width W from each method, centred on HH's chain location so that only widths are compared.
+- **Dashed lines:** HH's full width from its periodic orbits. **Dotted lines:** (2/π) of it, the expected gap in the tori.
+- **Starred 1/8 values:** these come from |h_K| with HH's twist assumed.
+
+**What it shows.** Perturbation theory about Toda's own tori makes both chains far too thin; about H_ref it is within 5–13%;
+torus mapping matches HH.
+
+## `torus_mapping__toys.png`: Toda toy against harmonic-oscillator toy
+
+**Made by.** `scripts/toy_comparison.py` (about an hour; `--plot` redraws from `results/toy_comparison.pkl`).
+
+**What is computed.** The resonant tori of the 1/5 and 1/8 chains at E = 0.105, mapped with the Toda toy and with the isotropic
+oscillator, with and without the point transformation and with |n₂| ≤ 24 or 40. Everything else is identical. The vertical axis
+is the rms of H − ⟨H⟩ over E; the dotted floor is the chain's own term √2|h_K|/E. Crosses mark fits that need J₊ < 0, i.e. tori
+the oscillator does not have.
+
+**What it shows.** Toda reaches the floor with about 230 vectors. The oscillator fails for 1/5, and for 1/8 stalls 4× above
+the floor; its h_K is 0.25 of HH's (`results/toy_comparison.txt`).
+
+**Caveat.** One oscillator only, started from S = θ·J′.
+
+## `torus_mapping__overlap_vs_chaos.png`: chaos against the predicted overlap
+
+**Made by.** `scripts/overlap_vs_chaos.py` (zone runs cached in `results/overlap_vs_chaos.pkl`; `--recompute`).
+
+**What is computed.**
+- **(a)** Separating tori (`torus_mapping_breakup.txt`) against s(1/5, 1/8) from torus mapping, interpolated in E.
+- **(b)** Chaotic fraction (SALI < 1e-6 by t = 3000) of 120 orbits per energy, launched on p_y = 0 between the 1/8 chain's
+  island centre and the 1/5 chain's X point (HH periodic orbits from `hh_chain_continuation_1-{5,8}.pkl`), at
+  E = 0.105–0.125 in steps of 0.00125.
+- **(c)** Chaotic fraction of the whole section (`regular_fraction_hh.txt`) against the first-order s_main and s_max of the
+  fitted Toda (`chirikov_dense_k7.txt`).
+
+**What it shows.** Between the chains, chaos switches on through s ≈ 0.5–0.65 and fills the zone above 2/3. Globally, the
+chaotic fraction rises where s_main passes 2/3–1.
+
+## `torus_mapping__chaotic_orbit.png`: one chaotic orbit visiting both chains
+
+**Made by.** `scripts/chaotic_orbit_overlap.py` (a minute).
+
+**What is computed.** HH (numerical) at E = 0.125. One orbit started at y = −0.0845, p_y = 0, between the chains, followed to
+t = 40000. It was chosen from 24 launches at E = 0.120 and 0.125 as one that visits both chains.
+- **Panels.** (a) Section coloured by running ρ (mean over 24 crossings). (b) Running ρ against time. (c) Time spent at
+  each ρ. (d) Divergence from an orbit started 1e-9 away. (e), (f) The orbit in (x, y) near 1/5 and near 1/8, against the
+  periodic orbit at each chain's island centres.
+- **ρ ≈ 0** means the orbit is in the outer chaotic sea round the triple-orbit islands, not circling the loop orbit.
+
+**What it shows.** The orbit sticks near the 1/5 chain, near the 1/8 chain and near the thin 2/13 and 1/6 chains between
+them, and in between it escapes to the outer sea. It is chaotic: neighbouring orbits separate at about 0.02 per time unit.
+
+**Caveat.** At E = 0.120 no launch crossed between the two chains' neighbourhoods within t = 40000.
+
+
+## `torus_mapping__overlap_theory_vs_hh.png`: the predicted bands and overlap zone on HH's section
+
+**Made by.** `scripts/resonance_overlap_figs.py` (torus mapping from `scripts/resonance_overlap_map.py`, results in
+`results/resonance_overlap_E{E}.pkl`; curves cached in `results/resonance_overlap_curves.pkl`).
+
+**What is computed.** At E = 0.105 and 0.125:
+- **Left (theory):** the overlap zone from `overlap_chaos_map.py` (pink). On top, the bands of tori destroyed by the 1/5,
+  2/13 and 1/8 chains: torus mapping, band edges drawn as fitted tori at ΔA = ±W/2.
+- **Right (HH, numerical):** the SALI map, tori, locked orbits and the theory outlines.
+
+**What it shows.** At 0.105 the three bands are separate and HH has tori between them. At 0.125 they overlap, and the
+region they cover is chaotic.
+
+| E | W(1/5) | W(2/13) | W(1/8) | s(1/5, 2/13) | s(2/13, 1/8) | s(1/5, 1/8) |
+|---|---|---|---|---|---|---|
+| 0.105 | 0.0333 | 0.0050 | 0.0296 | 0.31 | 0.45 | 0.32 |
+| 0.125 | 0.0913 | 0.0265 | 0.0701 | 0.99 | 1.37 | 0.85 |
+
+**Caveat.** Above s ≈ 1 the bands mark destroyed tori, not island shapes.
+
+## `torus_mapping__overlap_bounce.png`: one chaotic orbit moving between resonances
+
+**Made by.** `scripts/resonance_overlap_figs.py` (`plot_bounce`).
+
+**What is computed.** One HH orbit at E = 0.125 (the orbit of `torus_mapping__chaotic_orbit.png`), to t = 40000.
+- **Left:** its section points over the predicted bands, coloured by region.
+- **Right:** running ρ (mean over 24 crossings) against time.
+
+**What it shows.** The orbit sticks at ρ = 1/5, 2/13 and 1/8 in turn. Its time splits as follows:
+
+| where | time fraction |
+|---|---|
+| near 1/5 | 0.04 |
+| near 2/13 | 0.09 |
+| near 1/8 | 0.08 |
+| between the chains | 0.32 |
+| outer sea | 0.47 |

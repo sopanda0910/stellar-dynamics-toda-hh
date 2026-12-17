@@ -883,3 +883,52 @@ Each step was checked against something computed independently.
   - A 120-degree rotation shifts both Toda angles by 2 pi/3, which proves the rule k1 + k2 = 0 (mod 3).
 - Corrected: the 1/8 stable orbit does have points on p_y = 0; true toy-grid extrapolation counted (plan section 8).
 - `torus_mapping*.py` and `point_transform.py` commented; steps 2-3 and the E = 0.105 scan reproduce the stored results.
+
+## Toda toy against harmonic-oscillator toy, and new figures (2026-12-17)
+
+- `toy_comparison.py`: the same torus mapping at E = 0.105 with the isotropic oscillator as toy.
+  - 1/5: the fits never converge (1.8–3.6e-2 of E); the map needs J+ < 0. This persists with the point transformation and |n2| <= 40.
+  - 1/8: the best fit is 1.8e-4 (floor 4.3e-5), giving h_K = 0.25 x HH and W = 0.0158 (HH 0.0298).
+  - Toda: floor at about 230 vectors; h_K 1.003 / 1.001 x HH.
+- New figures:
+  - `chain_orbits__{loop,more}`: orbits of the 1/5, 1/8, 2/13 and 1/6 chains.
+  - `separatrix_three_ways`: HH, Toda and H_ref at E = 0.105.
+  - `torus_mapping__breakup_{sections,rho}`: the tori between the 1/5 and 1/8 chains vanish between 0.1175 and 0.120. HH's
+    tori end at the (2/pi)W edges of the predicted islands.
+  - `torus_mapping__widths`: island widths by method.
+- Correction: the old ray-and-plateau HH width of the 1/5 chain (`chain_width_hh.py`, 0.037 in rho at 0.105) is about 1.4x the
+  width from HH's action difference (0.026). The fitted Toda second-order width is then 0.96 x HH, not 0.68.
+- Overlap and chaos (2026-12-17):
+  - `overlap_vs_chaos.py`: the chaotic fraction between the 1/5 and 1/8 chains is 0 below s ~ 0.45, 0.35 at s = 0.62 and
+    0.56–0.73 at s = 0.66–0.69.
+  - `chaotic_orbit_overlap.py`: one orbit at E = 0.125 sticks near 1/5 (~800 time units), 1/8, 2/13 and 1/6, and spends ~47% of
+    its time in the outer sea; divergence rate ~0.02. At 0.120 no orbit (12 tried) crossed between the chains within t = 40000.
+
+
+## Resonance-overlap explainer (2026-12-17)
+
+- `docs/resonance_overlap/README.md`: step-by-step argument that HH's chaos is where resonances overlap, with 12 figures
+  copied into `docs/resonance_overlap/figures/` (`scripts/collect_overlap_story.py` refreshes them). The steps:
+  1. a single resonance;
+  2. s along the chain sequence;
+  3. the staircase;
+  4. pixel maps;
+  5. the 1/5–1/8 breakup with E;
+  6. an orbit bouncing between resonances.
+- New figure folder `figures/11_resonance_overlap/` (`scripts/overlap_story.py`): `overlap_story__one_resonance` and
+  `overlap_story__s_along_chains`.
+- Key result: s between neighbouring primary chains rises without bound towards H_ref's separatrix. The 2/3-rule edge vs
+  HH's last torus, in enclosed area:
+
+  | E | loop side: rule / HH | island side: rule / HH |
+  |---|---|---|
+  | 0.0833 | 0.2040 / 0.2035 | 0.0425 / 0.0428 |
+  | 0.105 | 0.2014 / 0.2013 | 0.0432 / 0.0456 |
+  | 0.125 | 0.0859 / 0.1006 | 0.0514 / 0.0218 |
+
+  The last entry misses because H_ref is uncalibrated.
+- Pixel maps (`overlap_chaos_map.py`, with `extend_rows.py` for E_T above the grid): 94% (E = 0.105) and 79% (0.125) of HH's
+  chaotic pixels lie in the predicted overlap zone.
+- Animation: `docs/resonance_overlap/animation/` (`index.html`, `data.json` from `scripts/overlap_animation_data.py`), also a
+  private claude.ai artifact "Resonance overlap orbits". It has 4 orbits at E = 0.105 (torus, trapped 1/5, 1/5 X-point layer,
+  trapped 1/8) and 2 at 0.125 (1/5 X-point start that escapes, the bouncing orbit).

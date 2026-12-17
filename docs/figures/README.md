@@ -46,6 +46,8 @@ integrable one, Toda:
 - [`note_potential_contours.png`](../../figures/01_hh_phase_space/note_potential_contours.png)
 - [`periodic_families_hh.png`](../../figures/01_hh_phase_space/periodic_families_hh.png)
 - [`periodic_orbits_hh.png`](../../figures/01_hh_phase_space/periodic_orbits_hh.png)
+- [`chain_orbits__loop.png`](../../figures/01_hh_phase_space/chain_orbits__loop.png)
+- [`chain_orbits__more.png`](../../figures/01_hh_phase_space/chain_orbits__more.png)
 - [`regular_fraction_hh.png`](../../figures/01_hh_phase_space/regular_fraction_hh.png)
 - [`sos_compare.png`](../../figures/01_hh_phase_space/sos_compare.png)
 - [`sos_gallery__high.png`](../../figures/01_hh_phase_space/sos_gallery__high.png)
@@ -108,10 +110,14 @@ integrable one, Toda:
 - [`chaotic_layer__island.png`](../../figures/07_resonant_reference_and_layer/chaotic_layer__island.png)
 - [`chaotic_layer__loop.png`](../../figures/07_resonant_reference_and_layer/chaotic_layer__loop.png)
 - [`resonant_reference.png`](../../figures/07_resonant_reference_and_layer/resonant_reference.png)
+- [`separatrix_three_ways.png`](../../figures/07_resonant_reference_and_layer/separatrix_three_ways.png)
 - [`second_order_layer__island.png`](../../figures/07_resonant_reference_and_layer/second_order_layer__island.png)
 - [`second_order_layer__loop.png`](../../figures/07_resonant_reference_and_layer/second_order_layer__loop.png)
 - [`second_order_layer_cal__island.png`](../../figures/07_resonant_reference_and_layer/second_order_layer_cal__island.png)
 - [`second_order_layer_cal__loop.png`](../../figures/07_resonant_reference_and_layer/second_order_layer_cal__loop.png)
+- [`resonance_staircase.png`](../../figures/07_resonant_reference_and_layer/resonance_staircase.png)
+- [`overlap_chaos_map__E0.105.png`](../../figures/07_resonant_reference_and_layer/overlap_chaos_map__E0.105.png)
+- [`overlap_chaos_map__E0.125.png`](../../figures/07_resonant_reference_and_layer/overlap_chaos_map__E0.125.png)
 
 ### [08_stickiness](08_stickiness.md): Stickiness and statistics of the chaotic sea
 
@@ -141,6 +147,21 @@ integrable one, Toda:
 - [`torus_mapping__scan.png`](../../figures/10_torus_mapping/torus_mapping__scan.png)
 - [`torus_mapping__hh_checks.png`](../../figures/10_torus_mapping/torus_mapping__hh_checks.png)
 - [`torus_mapping__sos.png`](../../figures/10_torus_mapping/torus_mapping__sos.png)
+- [`torus_mapping__widths.png`](../../figures/10_torus_mapping/torus_mapping__widths.png)
+- [`torus_mapping__toys.png`](../../figures/10_torus_mapping/torus_mapping__toys.png)
+- [`torus_mapping__overlap_vs_chaos.png`](../../figures/10_torus_mapping/torus_mapping__overlap_vs_chaos.png)
+- [`torus_mapping__chaotic_orbit.png`](../../figures/10_torus_mapping/torus_mapping__chaotic_orbit.png)
+- [`torus_mapping__breakup_sections.png`](../../figures/10_torus_mapping/torus_mapping__breakup_sections.png)
+- [`torus_mapping__breakup_rho.png`](../../figures/10_torus_mapping/torus_mapping__breakup_rho.png)
+- [`torus_mapping__overlap_theory_vs_hh.png`](../../figures/10_torus_mapping/torus_mapping__overlap_theory_vs_hh.png)
+- [`torus_mapping__overlap_bounce.png`](../../figures/10_torus_mapping/torus_mapping__overlap_bounce.png)
+
+### [11_resonance_overlap](11_resonance_overlap.md): How resonance overlap makes HH chaotic
+
+The step-by-step explainer is [../resonance_overlap/README.md](../resonance_overlap/README.md); it uses these and figures from 01, 07 and 10.
+
+- [`overlap_story__one_resonance.png`](../../figures/11_resonance_overlap/overlap_story__one_resonance.png)
+- [`overlap_story__s_along_chains.png`](../../figures/11_resonance_overlap/overlap_story__s_along_chains.png)
 
 ### archive_k1le3
 

@@ -25,7 +25,7 @@ import numpy as np
 FIG_ROOT = Path(__file__).resolve().parents[1] / "figures"
 FOLDERS = {
     "01_hh_phase_space": ["chaos_maps_hh", "regular_fraction_hh", "periodic_orbits_hh", "periodic_families_hh",
-                          "sos_compare", "sos_gallery", "note_potential_contours"],
+                          "sos_compare", "sos_gallery", "note_potential_contours", "chain_orbits"],
     "02_toda_tori": ["toda_actions", "note_actions_stepping", "note_check1_spectrum", "note_check2_angles"],
     "03_first_order_toda": ["resonances_kOmega", "islands_compare", "islands_phase", "phase3_summary"],
     "04_toda_vs_oscillator": ["compare_integrals_fraction", "compare_integrals_maps", "compare_integrals_sections",
@@ -34,12 +34,13 @@ FOLDERS = {
                            "harmonic_channels", "harmonic_channels_maps", "twist_test", "second_order"],
     "06_structural_member": ["reference_comparison", "chirikov_overlap", "chirikov_dense", "chaotic_fraction",
                              "second_order_full"],
-    "07_resonant_reference_and_layer": ["resonant_reference", "chaotic_layer", "second_order_layer",
+    "07_resonant_reference_and_layer": ["resonant_reference", "separatrix_three_ways", "overlap_chaos_map", "resonance_staircase", "chaotic_layer", "second_order_layer",
                                         "second_order_layer_cal"],
     "08_stickiness": ["stickiness", "sticky_zones", "sticky_attribution", "poisson_summary", "poisson_maps",
                       "orbit_gallery"],
     "09_method_checks": ["method_checks"],
     "10_torus_mapping": ["torus_mapping"],
+    "11_resonance_overlap": ["overlap_story"],
 }
 K7_CAPABLE = {"chirikov_overlap", "chirikov_dense", "chaotic_fraction", "second_order_full", "resonant_reference",
               "chaotic_layer", "second_order_layer", "second_order_layer_cal"}

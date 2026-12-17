@@ -94,6 +94,11 @@ $$h_{\mathbf k}\neq0\quad\text{only if}\quad k_1+k_2\equiv0\pmod 3 .$$
 - **About the loop orbit**, the rotation number is ρ = Ω₂/(Ω₁ + Ω₂), and a 1/q chain has K = (1, 1 − q). The rule requires q ≡ 2 (mod 3): **1/5, 1/8, 1/11, …**
 - **2/13** is allowed through K = (2, −11), but it involves the second fast harmonic and is much weaker at first order.
 - **1/6 and 1/7** are forbidden at K = (1, −5) and (1, −6). They enter only through 3K, so they are very thin.
+- **Scope of the rule.** It holds for tori that circulate round the loop orbit, which the rotation maps to themselves.
+  It does not apply *inside* the triple-orbit island. There the rotation carries the island round one stable triple orbit
+  onto the island round the next, so it is not a symmetry of any single island torus. Those tori also have their own
+  angles (from H_ref), with ρ measured about the stable triple orbit. So the 1/6 chain inside the island (Figure 8,
+  `chain_barrier.txt` side 1), with K = (1, −6) in the island's basis, is allowed and is not thin.
 
 *Test:* forbidden coefficients are about 1e-16 on the angle grid.
 
